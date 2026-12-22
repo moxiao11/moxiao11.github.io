@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW0 · 深度学习系统 · Moxiao 的 CS 手记</title>
+<meta name="description" content="Moxiao 的校内与自学课程笔记、大学生活、比赛分享和科研经历。">
+<link rel="icon" href="../../assets/plane.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-base="../../">
+<header class="top"><div class="wrap bar">
+<a href="../../index.html" class="brand"><img width="36" height="36" alt="" src="../../assets/plane.svg">Moxiao</a>
+<nav id="nav" aria-label="主导航"><a href="../../campus/hello/index.html" >前言</a><a href="../../courses/index.html" aria-current="page">课程学习</a><a href="../../campus/index.html" >生活分享</a><a href="../../contests/index.html" >比赛分享</a><a href="../../research/index.html" >科研经历</a><a href="../../about/index.html" >关于我</a></nav>
+<div class="tools">
+<button id="search" aria-label="搜索文章"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>搜索文章</span><kbd>Ctrl K</kbd></button>
+<button id="theme" aria-label="切换深色模式"><svg aria-hidden="true"
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</button>
+<a class="github" href="https://github.com/moxiao11" aria-label="Moxiao 的 GitHub" target="_blank" rel="noopener"><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-mark-github" aria-hidden="true" data-component="Octicon"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button>
+</div></div></header>
+<main class="wrap"><div class="reader"><article>
+    <div class="crumb"><a href="../../courses/dlsys/index.html">10-414/714 · 深度学习系统</a><svg aria-hidden="true"
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</div>
+    <h1>HW0 · 深度学习系统</h1><div class="meta">Moxiao<i></i>2026-12-21<i></i>自学课程</div>
+    <div class="actions notebook-links">
+    <a class="primary" href="https://colab.research.google.com/github/moxiao11/CMU10-414-714/blob/main/hw0/hw0-mograde.ipynb" target="_blank" rel="noopener"><svg aria-hidden="true"
+  class="lucide lucide-external-link"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+在 Colab 中打开</a>
+    <a href="https://github.com/moxiao11/CMU10-414-714/raw/refs/heads/main/hw0/hw0-mograde.ipynb" data-notebook-download><svg aria-hidden="true"
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+下载中文版</a>
+    <a href="https://github.com/moxiao11/CMU10-414-714" target="_blank" rel="noopener"><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-mark-github" aria-hidden="true" data-component="Octicon"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></svg>作业仓库</a>
+  </div>
+    <div class="prose"><p>上方打开的是 CMU 10-414/714《深度学习系统》作业 0 的 <strong>MoGrade 自测版</strong>。六道题都已接好提交单元，在 Colab 里就能看结果。</p>
+<h2 id="第一次提交" tabindex="-1">第一次提交</h2>
+<ol>
+<li>在 Colab 里将副本保存到 Google 云端硬盘，运行开头的两个准备单元。已经写过的 <code>10714/hw0</code> 目录会继续使用。</li>
+<li>按题目说明编辑 <code>src/simple_ml.py</code>，保存后运行第 1 题的 <code>pytest</code> 单元。</li>
+<li><a href="https://mograde-hw0.mograde-hw0.workers.dev/#key">获取 MoGrade 密钥</a>，回到第 1 题运行 <code>mograde.login()</code>，在隐藏输入框里粘贴密钥。看到「已连接」后运行下一格提交。</li>
+</ol>
+<p>后面的题直接运行各自的本地测试和提交单元即可。第 6 题在 <code>src/simple_ml_ext.cpp</code> 里写，测试单元会先编译。最后一格可以查原题进度，也可以<a href="https://mograde-hw0.mograde-hw0.workers.dev/">查看每次提交记录</a>。</p>
+<p>密钥有效期为 24 小时，重连运行时后需要重新运行准备和连接单元。访客成绩关联当前浏览器，有效期 30 天。</p>
+<h2 id="可选加测" tabindex="-1">可选加测</h2>
+<p>在自测版末尾任选一组，检查数组相加时的广播、Softmax 损失和 SGD 对最后一个不完整批次的处理。3 组共 9 个检查点，沿用原来的密钥，单独计分。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=hw0&amp;track=extra">查看加测成绩和记录</a>。</p>
+<h2 id="其他版本" tabindex="-1">其他版本</h2>
+<p><a href="https://colab.research.google.com/github/moxiao11/CMU10-414-714/blob/main/hw0/hw0-zh.ipynb">中文直译版</a> 保留了 <a href="https://github.com/dlsyscourse/hw0/blob/64862053e2d82ca465307a76b25ef0bd30dd08fb/hw0.ipynb">CMU 英文原版</a> 的提交方式。MoGrade 是独立自测服务，使用自己的密钥，不向 CMU 提交作业。</p>
+</div>
+    <div class="adjacent"><span></span><a href="../../courses/dlsys-hw1/index.html"><small>下一篇</small>HW1 · 自动微分</a></div></article>
+    <aside class="toc"><b>本页目录</b>
+    <a href="#%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%8F%90%E4%BA%A4">第一次提交</a><a href="#%E5%8F%AF%E9%80%89%E5%8A%A0%E6%B5%8B">可选加测</a><a href="#%E5%85%B6%E4%BB%96%E7%89%88%E6%9C%AC">其他版本</a>
+    <b>10-414/714 · 深度学习系统</b>
+    <a href="../../courses/dlsys-hw0/index.html" aria-current="page">HW0 · 深度学习系统</a><a href="../../courses/dlsys-hw1/index.html" >HW1 · 自动微分</a><a href="../../courses/dlsys-hw2/index.html" >HW2 · 神经网络库</a><a href="../../courses/dlsys-hw3/index.html" >HW3 · NDArray 与 CUDA</a><a href="../../courses/dlsys-hw4/index.html" >HW4 · 卷积与序列模型</a>
+    </aside></div></main>
+<footer class="wrap">© 2026 Moxiao<a href="#" aria-label="返回顶部">回到顶部 <svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</a></footer>
+<dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" placeholder="搜索栏目、文章或正文…" aria-label="搜索内容" autocomplete="off"><button aria-label="关闭搜索"><svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+<div id="results"></div></dialog>
+</body></html>

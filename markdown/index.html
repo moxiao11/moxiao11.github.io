@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markdown 写作指南 · Moxiao 的 CS 手记</title>
+<meta name="description" content="Moxiao 的校内与自学课程笔记、大学生活、比赛分享和科研经历。">
+<link rel="icon" href="../assets/plane.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/katex.min.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-base="../">
+<header class="top"><div class="wrap bar">
+<a href="../index.html" class="brand"><img width="36" height="36" alt="" src="../assets/plane.svg">Moxiao</a>
+<nav id="nav" aria-label="主导航"><a href="../campus/hello/index.html" >前言</a><a href="../courses/index.html" >课程学习</a><a href="../campus/index.html" >生活分享</a><a href="../contests/index.html" >比赛分享</a><a href="../research/index.html" >科研经历</a><a href="../about/index.html" >关于我</a></nav>
+<div class="tools">
+<button id="search" aria-label="搜索文章"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>搜索文章</span><kbd>Ctrl K</kbd></button>
+<button id="theme" aria-label="切换深色模式"><svg aria-hidden="true"
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</button>
+<a class="github" href="https://github.com/moxiao11" aria-label="Moxiao 的 GitHub" target="_blank" rel="noopener"><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-mark-github" aria-hidden="true" data-component="Octicon"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button>
+</div></div></header>
+<main class="wrap"><article class="single prose">
+  <h1>Markdown 写作指南</h1>
+<p>把示例复制到文章开头第二条 <code>---</code> 之后。标题已经由 <code>title</code> 生成，正文从二级标题开始。段落之间留一行空白。</p>
+<h2 id="分节和强调" tabindex="-1">分节和强调</h2>
+<pre class="example"><code>## 关于学习
+
+**先自己写一遍。** 遇到 `IndexError` 时，试着画出数组，标上每个元素的下标。
+
+记住，==长度为 n 的数组，最后一个下标是 n − 1==。
+</code></pre><div class="preview"><h2 id="关于学习" tabindex="-1">关于学习</h2>
+<p><strong>先自己写一遍。</strong> 遇到 <code>IndexError</code> 时，试着画出数组，标上每个元素的下标。</p>
+<p>记住，<mark>长度为 n 的数组，最后一个下标是 n − 1</mark>。</p>
+</div><h2 id="引用与落款" tabindex="-1">引用与落款</h2>
+<p>在引用的最后一行写下横线和名字，署名会靠右显示。短横线后紧接名字，以免被识别成列表。</p>
+<pre class="example"><code>&gt; 有些问题，去操场跑一圈再回来，突然就想通了。
+&gt; -小林
+
+---
+
+写于周五晚，自习室靠窗的位置。
+</code></pre><div class="preview"><blockquote>
+<p>有些问题，去操场跑一圈再回来，突然就想通了。<span class="quote-credit">-小林</span></p>
+</blockquote>
+<hr>
+<p>写于周五晚，自习室靠窗的位置。</p>
+</div><h2 id="笔记、提示和易错点" tabindex="-1">笔记、提示和易错点</h2>
+<p><code>::: note</code>、<code>::: tip</code> 和 <code>::: warning</code> 后面都可以加一个小标题，再用单独一行 <code>:::</code> 收尾。</p>
+<pre class="example"><code>::: note 术语对照
+**Stack** 译作「栈」，遵循后进先出原则。
+:::
+
+::: tip
+想象一摞盘子，最后放上去的那只最先拿走。
+:::
+
+::: warning 易错点
+在 Python 中，对空列表调用 `pop()` 会抛出 `IndexError`。
+:::
+</code></pre><div class="preview"><aside class="callout note"><div><svg aria-hidden="true"
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+术语对照</div>
+<p><strong>Stack</strong> 译作「栈」，遵循后进先出原则。</p>
+</aside>
+<aside class="callout tip"><div><svg aria-hidden="true"
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+提示</div>
+<p>想象一摞盘子，最后放上去的那只最先拿走。</p>
+</aside>
+<aside class="callout warning"><div><svg aria-hidden="true"
+  class="lucide lucide-triangle-alert"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" />
+</svg>
+易错点</div>
+<p>在 Python 中，对空列表调用 <code>pop()</code> 会抛出 <code>IndexError</code>。</p>
+</aside>
+</div><h2 id="折叠题解" tabindex="-1">折叠题解</h2>
+<pre class="example"><code>依次把 A、B、C 压入栈，再弹出两次，栈顶是什么？
+
+::: details 展开看思路
+第一次弹出 **C**，第二次弹出 **B**。现在栈里只剩 **A**。
+
+```python
+stack = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]
+stack.pop()
+stack.pop()
+print(stack[-1])
+```
+:::
+</code></pre><div class="preview"><p>依次把 A、B、C 压入栈，再弹出两次，栈顶是什么？</p>
+<details><summary>展开看思路</summary>
+<p>第一次弹出 <strong>C</strong>，第二次弹出 <strong>B</strong>。现在栈里只剩 <strong>A</strong>。</p>
+<pre><code class="language-python">stack = [<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;C&quot;</span>]
+stack.<span class="hljs-title function_ invoke__">pop</span>()
+stack.<span class="hljs-title function_ invoke__">pop</span>()
+<span class="hljs-built_in">print</span>(stack[-<span class="hljs-number">1</span>])
+</code></pre>
+</details>
+</div><h2 id="表格和公式" tabindex="-1">表格和公式</h2>
+<pre class="example"><code>| 操作 | 时间复杂度 |
+| :--- | :---: |
+| 按下标访问数组 | $O(1)$ |
+| 有序数组二分查找 | $O(\log n)$ |
+
+每轮把搜索范围缩小一半。经过 $k$ 轮，剩余元素个数至多为
+
+$$
+\left\lfloor \frac{n}{2^k} \right\rfloor
+$$
+</code></pre><div class="preview"><table>
+<thead>
+<tr>
+<th style="text-align:left">操作</th>
+<th style="text-align:center">时间复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">按下标访问数组</td>
+<td style="text-align:center"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td style="text-align:left">有序数组二分查找</td>
+<td style="text-align:center"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody>
+</table>
+<p>每轮把搜索范围缩小一半。经过 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 轮，剩余元素个数至多为</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">⌊</mo><mfrac><mi>n</mi><msup><mn>2</mn><mi>k</mi></msup></mfrac><mo fence="true">⌋</mo></mrow><annotation encoding="application/x-tex">\left\lfloor \frac{n}{2^k} \right\rfloor
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.836em;vertical-align:-0.686em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">⌊</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7751em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">⌋</span></span></span></span></span></span></span></p>
+</div><h2 id="赛后复盘" tabindex="-1">赛后复盘</h2>
+<pre class="example"><code>### 再做一遍这道题
+
+1. 手算一组只有两个元素的输入。
+2. 对照程序输出，找出第一次出现差异的位置。
+3. 把这组输入加入回归测试。
+
+- **原来的判断**　序列始终递增。
+- **漏掉的情况**　相邻元素可能相等。
+</code></pre><div class="preview"><h3 id="再做一遍这道题" tabindex="-1">再做一遍这道题</h3>
+<ol>
+<li>手算一组只有两个元素的输入。</li>
+<li>对照程序输出，找出第一次出现差异的位置。</li>
+<li>把这组输入加入回归测试。</li>
+</ol>
+<ul>
+<li><strong>原来的判断</strong>　序列始终递增。</li>
+<li><strong>漏掉的情况</strong>　相邻元素可能相等。</li>
+</ul>
+</div></article></main>
+<footer class="wrap">© 2026 Moxiao<a href="#" aria-label="返回顶部">回到顶部 <svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</a></footer>
+<dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" placeholder="搜索栏目、文章或正文…" aria-label="搜索内容" autocomplete="off"><button aria-label="关闭搜索"><svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+<div id="results"></div></dialog>
+</body></html>
