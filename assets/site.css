@@ -292,6 +292,18 @@ kbd {
 .notebook-links .octicon {
   fill: currentColor;
 }
+.notebook-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.notebook-files a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
 @media (max-width: 535px) {
   .reader article:has(.notebook-links) h1 {
     font-size: clamp(23px, 6.3vw, 27px);

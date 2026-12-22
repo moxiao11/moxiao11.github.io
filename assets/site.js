@@ -7,6 +7,44 @@ const dialog = $('dialog')
 const input = $('dialog input')
 const base = document.body.dataset.base
 
+// 优先建议保存到桌面，其他浏览器仍然使用普通下载链接。
+const homework = $('[data-homework]')
+if (homework && typeof window.showSaveFilePicker === 'function') {
+  const status = $('[data-download-status]')
+  homework.addEventListener('click', async (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (homework.ariaBusy === 'true') return
+    homework.ariaBusy = 'true'
+    status.textContent = ''
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: homework.download,
+        startIn: 'desktop',
+        types: [{ description: 'ZIP 作业包', accept: { 'application/zip': ['.zip'] } }],
+      })
+      status.textContent = '正在下载…'
+      const response = await fetch(homework.href)
+      if (!response.ok) throw Error('下载失败')
+      const data = await response.blob()
+      if ((await data.slice(0, 4).text()) !== 'PK\x03\x04') throw Error('无效的作业包')
+      const stream = await handle.createWritable()
+      await stream.write(data)
+      await stream.close()
+      status.textContent = '已保存，解压到桌面即可。'
+    } catch (error) {
+      if (error.name === 'AbortError') return
+      status.textContent = '已切换到浏览器下载，请查看下载列表。'
+      const link = document.createElement('a')
+      link.href = homework.href
+      link.download = homework.download
+      link.click()
+    } finally {
+      homework.ariaBusy = 'false'
+    }
+  })
+}
+
 // GitHub 的原始文件可能会在浏览器内显示为纯文本。
 const notebook = $('[data-notebook-download]')
 if (notebook) {
