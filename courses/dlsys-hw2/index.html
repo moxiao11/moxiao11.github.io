@@ -168,23 +168,22 @@
 <h2 id="在电脑上写" tabindex="-1">在电脑上写</h2>
 <p>在 Colab 跑测试，下载默认作业包就够了，运行时会自动准备 MNIST。要在本机离线读数据，可以选上方的完整包。</p>
 <p>将作业包解压到桌面，打开 <code>CSer/Lectures/CMU10714</code>。如果已有这份作业，直接编辑原文件，避免解压时覆盖自己的代码。</p>
-<details><summary>第一次连接 Google Drive（Ubuntu）</summary>
-<p>按 Alt + F2，输入 <code>gnome-control-center online-accounts</code>，回车。选择 Google，登录和 Colab 相同的账号，启用「文件」。如果有多个账号，请在文件管理器中只连接目标账号。</p>
-<p>在终端运行下面两行。已经配置了后台同步的电脑可以跳过。</p>
+<details><summary>首次绑定电脑到 MoGrade</summary>
+<p>用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=hw2">MoGrade</a>，展开「代码同步」，点击「生成设备密钥」。在课程目录执行下列命令，按提示粘贴设备密钥。已配置后台同步的电脑可以跳过。</p>
 <pre><code class="language-bash"><span class="hljs-built_in">cd</span> ~/Desktop/CSer/Lectures/CMU10714
-/usr/bin/python3 sync.py hw2 <span class="hljs-attr">--watch</span>
+python3 sync.py <span class="hljs-attr">--bind</span>
+python3 sync.py hw2 <span class="hljs-attr">--backend</span> mograde <span class="hljs-attr">--watch</span>
 </code></pre>
-<p>每 4 秒检查一次改动，只向个人 Drive 上传清单内的源码。终端或课程目录的 <code>同步状态.txt</code> 显示「已校验」即同步成功，按 Ctrl+C 停止。若只传一次，把 <code>--watch</code> 换成 <code>--push</code>。</p>
+<p>需要 Python 3 和 requests。首次上传后会监听保存，只同步清单内的课程源码，不要将密钥写进源码。按 Ctrl+C 停止。单次同步用 <code>--push</code> 替换 <code>--watch</code>。每份作业保留最近 10 个版本，可以在「代码同步」下载或切换，下一次上传不同内容会恢复到最新版本。</p>
 </details>
 <h2 id="在-Colab-测试和提交" tabindex="-1">在 Colab 测试和提交</h2>
 <ol>
-<li>点上方「打开 Colab」，保存副本。运行「环境准备」和「载入代码」，选择「读取自动同步」，首次按提示连接 Google Drive。这份作业用 CPU 就能开始。</li>
-<li>核对版本号后，按题面运行测试。每次本地修改后，等同步完成，再运行一次「载入代码」。</li>
-<li><a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=hw2#key">用 GitHub 登录 MoGrade 并获取密钥</a>，运行开头的 <code>mograde.login(hw=&quot;hw2&quot;)</code>，把密钥粘贴到隐藏输入框。密钥 24 小时内可在各份作业共用。</li>
-<li>运行题目对应的提交单元，结果会显示在下方。点页首「查看成绩」可以回看历史和每项最佳成绩。</li>
+<li>保存文件，等 <code>MoGrade同步状态.txt</code> 显示「已校验」。点上方「打开 Colab」，运行「环境准备」和「载入代码」，默认使用「MoGrade 云端同步」。这份作业用 CPU 就能开始。</li>
+<li><a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=hw2#key">用同一 GitHub 账号获取 Colab 密钥</a>，勾选允许读取源码，粘贴到隐藏输入框。五份作业共用，有效期 24 小时。切换 Google 账号也能用。设备密钥只在电脑上使用。</li>
+<li>运行题目测试，核对 12 位版本号后运行提交单元。测试、提交和加测前会自动拉取代码。改完等同步完成即可再测。点页首「查看成绩」回看历史和每项最佳成绩。</li>
 </ol>
-<details><summary>没连上 Drive，也能提交吗？</summary>
-<p>在课程目录运行 <code>python3 sync.py hw2</code>。在「载入代码」里选择「只从电脑上传」，选中 <code>upload/hw2.zip</code>。网站下载的完整作业包只用于初始化，不能直接提交。</p>
+<details><summary>使用 Google Drive 备份或手动上传</summary>
+<p>配置过独立 Drive 备份的电脑可以选择「读取自动同步」，用同一 Google 账号读取备份。也可在课程目录运行 <code>python3 sync.py hw2</code>，选择「只从电脑上传」，上传 <code>upload/hw2.zip</code>。两种备用方式都需要在修改后重跑「载入代码」，提交前运行笔记本的连接单元。</p>
 </details>
 <h2 id="可选加测" tabindex="-1">可选加测</h2>
 <p>在自测版末尾任选一组，检查 LogSumExp 数值稳定性、展平操作和图像变换。3 组共 9 个检查点，沿用原来的密钥，单独计分。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=hw2&amp;track=extra">查看加测成绩和记录</a>。</p>
