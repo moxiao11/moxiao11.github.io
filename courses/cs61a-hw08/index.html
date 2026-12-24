@@ -153,6 +153,7 @@ python3 mograde.py status
 </code></pre>
 <p>把数字换成题号。省略题号测全部必做编程题，<code>--all</code> 包含选做题。提交会重新运行测试，只回传检查点结果。即使部分失败也会记录。课程原有面试、问卷和 Gradescope 提交不在自测范围内。</p>
 </details>
+<p><a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw08&amp;track=extra">MoGrade 加测 · 321 个检查点</a>覆盖嵌套表达式、变量绑定和函数参数错误。在本机运行 <code>python3 mograde.py test --extra</code>，用 <code>python3 mograde.py submit --extra</code> 单独记录成绩。</p>
 <p>在 <code>src/hw08.gleam</code> 里实现一个算术表达式解释器。表达式 <code>Expr</code> 有三种形式，分别是变量 <code>Var</code>、整数 <code>N</code> 和二元运算 <code>Binary</code>。变量名是从 a 到 z 的单个小写字母。二元运算按运算符、左表达式、右表达式的顺序存储。</p>
 <p>例如，<code>x * (2 + 3)</code> 在程序中表示为 <code>Binary(Mul, Var(&quot;x&quot;), Binary(Add, N(2), N(3)))</code>。已给出的 <code>symbol</code> 返回运算符的符号，<code>calculate</code> 对两个整数执行指定运算。</p>
 <h2 id="Q1-表达式转字符串" tabindex="-1">Q1 表达式转字符串</h2>

@@ -153,6 +153,7 @@ python3 mograde.py status
 </code></pre>
 <p>把数字换成题号。省略题号测全部必做编程题，<code>--all</code> 包含选做题。提交会重新运行测试，只回传检查点结果。即使部分失败也会记录。课程原有面试、问卷和 Gradescope 提交不在自测范围内。</p>
 </details>
+<p><a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw04&amp;track=extra">MoGrade 加测 · 300 个检查点</a>覆盖多层吊饰的平衡、链表交织和背包最优解。在本机运行 <code>python3 mograde.py test --extra</code>，用 <code>python3 mograde.py submit --extra</code> 单独记录成绩。</p>
 <p><a href="https://composingprograms.com/3ed/compound-data/">教材 2.3</a> · <a href="https://www.youtube.com/playlist?list=PLX91PFJCQ5TI">讲解视频（可能需要校内账号）</a></p>
 <h2 id="Q1-行星吊饰" tabindex="-1">Q1 行星吊饰</h2>
 <p>这道题取材于《计算机程序的构造和解释》第 2.2.2 节。想象一件悬挂的天体模型。吊饰 <code>Mobile</code> 有左右两根臂，每根 <code>Arm</code> 都有正的长度 <code>length</code>，末端 <code>end</code> 悬挂一个结构 <code>Structure</code>。结构可以是一颗质量 <code>mass</code> 为正的行星 <code>Planet</code>，也可以是另一件吊饰。相关数据类已经定义好了。</p>
