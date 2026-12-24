@@ -1179,3 +1179,26 @@ html:has(dialog[open]) {
   .study-row small { font-size: 12px; }
   .study-row strong { font-size: 15px; }
 }
+
+.subjects [data-list="project"] .study-row span { flex-basis: 78px; }
+.variants a {
+  color: var(--blue);
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+.variants a:hover { text-decoration: underline; }
+@media (max-width: 650px) {
+  .subjects [role="navigation"] { gap: 0; justify-content: space-between; }
+  .subjects [data-topic] small { display: none; }
+  .subjects [data-topic] { font-size: clamp(12px, 3.65vw, 15px); }
+  .subjects [data-list="project"] .study-row span { flex-basis: 66px; }
+  .variants { flex-wrap: wrap; }
+  .variants a { font-size: 13px; padding: 6px; }
+  .project-links .primary { grid-column: auto; }
+}
+@media (max-width: 385px) {
+  .variants strong { flex-basis: calc(100% - 85px); }
+  .variants a:first-of-type { margin-left: 75px; }
+}

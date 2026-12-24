@@ -203,7 +203,8 @@ if (subjects) {
       else tab.removeAttribute('aria-current')
     }
     const url = new URL(grades.href)
-    url.searchParams.set('hw', selected.dataset.topic === 'lab' ? 'cs61a-lab00' : 'cs61a-hw01')
+    const first = { lab: 'lab00', project: 'hog', contest: 'hog-contest' }
+    url.searchParams.set('hw', 'cs61a-' + (first[selected.dataset.topic] || 'hw01'))
     grades.href = url.href
     for (const list of all('[data-list]')) list.hidden = list.dataset.list !== selected.dataset.topic
   }
