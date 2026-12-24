@@ -177,29 +177,66 @@
 查看原文</a>
     </div>
     <div class="prose"><p>解压原版文件，打开 <code>hog</code> 文件夹，先从 <code>hog.py</code> 写起。把上方下载的 <code>mograde.py</code> 放到 <code>grader.json</code> 旁边。已经下载整套作业的话，直接复制 <code>Projects/mograde.py</code> 即可。</p>
-<h2 id="第一阶段-·-跑通一局" tabindex="-1">第一阶段 · 跑通一局</h2>
-<p><a href="https://cs61a.org/fa26/projects/hog/#phase-1-rules-of-the-game">Q0–Q5 的原题</a>从读懂骰子函数开始。先做 Q0，熟悉测试用的骰子，再依次处理一次掷骰、零骰规则、轮次得分和分数更新。最后在 Q5 里把两位玩家的一轮轮操作连起来。</p>
-<pre><code class="language-bash">python3 mograde.py unlock 0
-python3 mograde.py <span class="hljs-built_in">test</span> 0
-</code></pre>
-<h2 id="第二阶段-·-比较策略" tabindex="-1">第二阶段 · 比较策略</h2>
-<p><a href="https://cs61a.org/fa26/projects/hog/#phase-2-strategies">Q6–Q12</a>里，策略本身就是函数。先检查固定策略，再比较不同选择的平均得分。Q10 和 Q11 需要结合当前比分，Q12 留给你自己试一种策略。</p>
-<p>想让自己的策略跟别人比一场，可以接着看 <a href="../cs61a-hog-contest/index.html">Hog 策略赛</a>。比赛有单独的提交文件和格式检查。</p>
+<p><strong>参考资料</strong>　<a href="https://cs61a.org/fa26/projects/hog/#phase-1-rules-of-the-game">规则</a> · <a href="https://cs61a.org/fa26/projects/hog/#phase-2-strategies">策略</a></p>
+<p>遇到交互题，先用 <code>python3 mograde.py unlock 0</code> 作答，把末尾的数字换成当前题号。</p>
+<h2 id="Q0-熟悉骰子" tabindex="-1">Q0 熟悉骰子</h2>
+<p>读一遍 <code>dice.py</code>，用 <code>make_test_dice</code> 构造一组固定的点数，看看连续调用会得到什么。</p>
+<p>单题测试　<code>python3 mograde.py test 0</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-0-0-pt">原题示例</a></p>
+<h2 id="Q1-掷骰子" tabindex="-1">Q1 掷骰子</h2>
+<p>补全 <code>roll_dice</code>。这一轮只要出现过 1，就得 1 分。其余情况把点数相加。</p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-1-2-pt">原题示例</a></p>
+<h2 id="Q2-零骰规则" tabindex="-1">Q2 零骰规则</h2>
+<p>在 <code>boar_brawl</code> 里比较自己分数的个位和对手分数的十位。按零骰规则算出得分，最低为 1。</p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-2-2-pt">原题示例</a></p>
+<h2 id="Q3-一个回合" tabindex="-1">Q3 一个回合</h2>
+<p>让 <code>take_turn</code> 根据骰子数选择计分规则，返回这一轮得到的分数。</p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-3-2-pt">原题示例</a></p>
+<h2 id="Q4-更新分数" tabindex="-1">Q4 更新分数</h2>
+<p>先数因数，再用 <code>sus_points</code> 处理有 3 或 4 个因数的总分。<code>sus_update</code> 返回更新后的总分。</p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-4-2-pt">原题示例</a></p>
+<h2 id="Q5-模拟对局" tabindex="-1">Q5 模拟对局</h2>
+<p>用 <code>play</code> 把两名玩家的回合串起来。有人达到目标分，就按玩家编号返回双方分数。</p>
+<p>单题测试　<code>python3 mograde.py test 5</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-5-4-pt">原题示例</a></p>
+<h2 id="Q6-固定策略" tabindex="-1">Q6 固定策略</h2>
+<p><code>always_roll(n)</code> 返回一个策略函数，无论比分是多少，它都选择掷 <code>n</code> 枚骰子。</p>
+<p>单题测试　<code>python3 mograde.py test 6</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-6-2-pt">原题示例</a></p>
+<h2 id="Q7-判断固定策略" tabindex="-1">Q7 判断固定策略</h2>
+<p><code>is_always_roll</code> 要判断所有可能的比分组合下，策略是否总做出同一个选择。</p>
+<p>单题测试　<code>python3 mograde.py test 7</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-7-2-pt">原题示例</a></p>
+<h2 id="Q8-多次取平均" tabindex="-1">Q8 多次取平均</h2>
+<p>写一个 <code>make_averaged</code>，让返回的函数能接收任意多个位置参数，重复调用后取平均。</p>
+<p>单题测试　<code>python3 mograde.py test 8</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-8-2-pt">原题示例</a></p>
+<h2 id="Q9-实验比较" tabindex="-1">Q9 实验比较</h2>
+<p>比较掷 1 到 10 枚骰子的平均分。最高分并列时，<code>max_scoring_num_rolls</code> 选骰子较少的那个。</p>
+<p>单题测试　<code>python3 mograde.py test 9</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-9-2-pt">原题示例</a></p>
+<h2 id="Q10-零骰策略" tabindex="-1">Q10 零骰策略</h2>
+<p>在 <code>boar_strategy</code> 中比较零骰得分和阈值。这里先不用考虑总分调整。</p>
+<p>单题测试　<code>python3 mograde.py test 10</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-10-2-pt">原题示例</a></p>
+<h2 id="Q11-综合策略" tabindex="-1">Q11 综合策略</h2>
+<p><code>sus_strategy</code> 比较的是调整后的实际涨分。刚好达到阈值也算达到。</p>
+<p>单题测试　<code>python3 mograde.py test 11</code> · <a href="https://cs61a.org/fa26/projects/hog/#problem-11-2-pt">原题示例</a></p>
+<h2 id="Q12-自选策略（选做）" tabindex="-1">Q12 自选策略（选做）</h2>
+<p>把自己的想法写进 <code>final_strategy</code>，返回 0 到 10 之间的整数。想继续试策略，可以去看 <a href="../cs61a-hog-contest/index.html">Hog 策略赛</a>。</p>
+<p>单题测试　<code>python3 mograde.py test 12</code> · <a href="https://cs61a.org/fa26/projects/hog/#optional-problem-12-0-pt">原题示例</a></p>
 <h2 id="测试整个项目" tabindex="-1">测试整个项目</h2>
-<p>用 Python 3.12 或更高版本，在 <code>hog</code> 目录打开终端。带交互题的部分，先用 <code>python3 mograde.py unlock 题号</code> 按提示作答。未答完的题会暂时跳过。</p>
+<p>在 <code>hog</code> 目录打开终端，保存代码后运行下面的命令。去掉 <code>--all</code> 就只跑必做题。原题里的交互题要先用 <code>unlock</code> 答完，加测可以直接跑。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>去掉 <code>--all</code> 就只测必做题。</p>
-<h2 id="保存测评记录" tabindex="-1">保存测评记录</h2>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>。HW、Lab 和项目共用同一个账号和密钥。如果已经登录，直接运行下面两条命令。</p>
-<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 365 个加测点。从 Q1 开始。即使第一枚骰子掷出了 1，也要掷完这一轮。还会测刚好达到目标分和策略阈值的情况。Q12 只看返回值范围。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>提交会重新运行本地测试，只记录每项是否通过。可以在<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hog#history">我的测评记录</a>回看结果。MoGrade 不会把代码交给 Gradescope。</p>
+<p>只想测 Q1，用 <code>python3 mograde.py test 1 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hog#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hog&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><span></span><a href="../../courses/cs61a-cats/index.html"><small>下一篇</small>Project 2 · Cats</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5-%C2%B7-%E8%B7%91%E9%80%9A%E4%B8%80%E5%B1%80">第一阶段 · 跑通一局</a><a href="#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5-%C2%B7-%E6%AF%94%E8%BE%83%E7%AD%96%E7%95%A5">第二阶段 · 比较策略</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE">测试整个项目</a><a href="#%E4%BF%9D%E5%AD%98%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95">保存测评记录</a>
+    <a href="#Q0-%E7%86%9F%E6%82%89%E9%AA%B0%E5%AD%90">Q0 熟悉骰子</a><a href="#Q1-%E6%8E%B7%E9%AA%B0%E5%AD%90">Q1 掷骰子</a><a href="#Q2-%E9%9B%B6%E9%AA%B0%E8%A7%84%E5%88%99">Q2 零骰规则</a><a href="#Q3-%E4%B8%80%E4%B8%AA%E5%9B%9E%E5%90%88">Q3 一个回合</a><a href="#Q4-%E6%9B%B4%E6%96%B0%E5%88%86%E6%95%B0">Q4 更新分数</a><a href="#Q5-%E6%A8%A1%E6%8B%9F%E5%AF%B9%E5%B1%80">Q5 模拟对局</a><a href="#Q6-%E5%9B%BA%E5%AE%9A%E7%AD%96%E7%95%A5">Q6 固定策略</a><a href="#Q7-%E5%88%A4%E6%96%AD%E5%9B%BA%E5%AE%9A%E7%AD%96%E7%95%A5">Q7 判断固定策略</a><a href="#Q8-%E5%A4%9A%E6%AC%A1%E5%8F%96%E5%B9%B3%E5%9D%87">Q8 多次取平均</a><a href="#Q9-%E5%AE%9E%E9%AA%8C%E6%AF%94%E8%BE%83">Q9 实验比较</a><a href="#Q10-%E9%9B%B6%E9%AA%B0%E7%AD%96%E7%95%A5">Q10 零骰策略</a><a href="#Q11-%E7%BB%BC%E5%90%88%E7%AD%96%E7%95%A5">Q11 综合策略</a><a href="#Q12-%E8%87%AA%E9%80%89%E7%AD%96%E7%95%A5%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q12 自选策略（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE">测试整个项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Project</b>
     <a href="../../courses/cs61a-hog/index.html" aria-current="page">Project 1 · Hog</a><a href="../../courses/cs61a-cats/index.html" >Project 2 · Cats</a><a href="../../courses/cs61a-ants/index.html" >Project 3 · Ants</a><a href="../../courses/cs61a-animator/index.html" >Project 4 · Animator · Gleam</a><a href="../../courses/cs61a-animator-ts/index.html" >Project 4 · Animator · TypeScript</a>
     </aside></div></main>

@@ -162,35 +162,35 @@
 <p><strong>参考资料</strong>　<a href="https://composingprograms.com/3ed/compound-data/">教材 2.3 复合数据</a> · 包里的 <code>tree.py</code></p>
 <h2 id="Q1-给叶子添分支" tabindex="-1">Q1 给叶子添分支</h2>
 <p><code>sprout_leaves(t, leaves)</code> 返回一棵新树。在原来每个叶子下面，按 <code>leaves</code> 的顺序各添一层新叶子。原树保持不变。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab05/#q1-sprout-leaves">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/labs/lab05/#q1-sprout-leaves">原题示例</a></p>
 <h2 id="Q2-路径和" tabindex="-1">Q2 路径和</h2>
 <p>实现 <code>pathsum(t, n)</code>，判断有没有一条从根走到叶子的路径，路径上所有节点的值加起来刚好是 <code>n</code>。走到中间节点还不能停。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab05/#q2-path-sum">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/labs/lab05/#q2-path-sum">原题示例</a></p>
 <h2 id="Q3-剪掉叶子" tabindex="-1">Q3 剪掉叶子</h2>
 <p><code>prune_leaves(t, vals)</code> 只剪掉原树中标签属于 <code>vals</code> 的叶子。即使父节点碰巧也在 <code>vals</code> 中，这一轮也别再剪它。如果整棵树都被剪掉，返回 <code>None</code>。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab05/#q3-pruning-leaves">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/labs/lab05/#q3-pruning-leaves">原题示例</a></p>
 <h2 id="Q4-平衡树（选做）" tabindex="-1">Q4 平衡树（选做）</h2>
 <p>先实现 <code>sum_tree(t)</code>，把树上所有节点的标签相加。再写 <code>balanced(t)</code>，检查各分支的总和是否相等，而且每个分支本身也满足这个条件。</p>
-<p>单题测试　<code>python3 mograde.py test 4</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab05/#q4-perfectly-balanced">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/labs/lab05/#q4-perfectly-balanced">原题示例</a></p>
 <h2 id="测试整份-Lab" tabindex="-1">测试整份 Lab</h2>
-<p>保存文件，在 <code>lab05</code> 目录打开终端。本地测试用 Python 3.12 或更高版本，不用登录。</p>
+<p>在 <code>lab05</code> 目录打开终端，保存代码后运行下面的命令。去掉 <code>--all</code> 就只跑必做题。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>这条命令也会测选做的 Q4。只做必做题的话，把测试和提交命令里的 <code>--all</code> 去掉就好。</p>
-<h2 id="记到-MoGrade" tabindex="-1">记到 MoGrade</h2>
-<p>如果你做 HW 时已经登录过，直接用原来的密钥就行。第一次提交，先运行 <code>python3 mograde.py login</code>，用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab05#key">MoGrade</a>，把生成的密钥粘贴到终端。</p>
-<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 178 个加测点。剪掉一层叶子后，新露出来的叶子要留下。还会遇到两边总和相同、里面却不平衡的树。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>提交时会重新跑一遍测试，只上传每个测试点的通过情况。打开 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab05#history">Lab 05 的测评记录</a>，可以按题查看结果。</p>
+<p>只想测 Q1，用 <code>python3 mograde.py test 1 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab05#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab05&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-lab04/index.html"><small>上一篇</small>Lab 04 · 链表</a><a href="../../courses/cs61a-lab06/index.html"><small>下一篇</small>Lab 06 · 可变数据与类</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E7%BB%99%E5%8F%B6%E5%AD%90%E6%B7%BB%E5%88%86%E6%94%AF">Q1 给叶子添分支</a><a href="#Q2-%E8%B7%AF%E5%BE%84%E5%92%8C">Q2 路径和</a><a href="#Q3-%E5%89%AA%E6%8E%89%E5%8F%B6%E5%AD%90">Q3 剪掉叶子</a><a href="#Q4-%E5%B9%B3%E8%A1%A1%E6%A0%91%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q4 平衡树（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#%E8%AE%B0%E5%88%B0-MoGrade">记到 MoGrade</a>
+    <a href="#Q1-%E7%BB%99%E5%8F%B6%E5%AD%90%E6%B7%BB%E5%88%86%E6%94%AF">Q1 给叶子添分支</a><a href="#Q2-%E8%B7%AF%E5%BE%84%E5%92%8C">Q2 路径和</a><a href="#Q3-%E5%89%AA%E6%8E%89%E5%8F%B6%E5%AD%90">Q3 剪掉叶子</a><a href="#Q4-%E5%B9%B3%E8%A1%A1%E6%A0%91%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q4 平衡树（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Lab</b>
     <a href="../../courses/cs61a-lab00/index.html" >Lab 00 · 环境配置与第一次测试</a><a href="../../courses/cs61a-lab01/index.html" >Lab 01 · 函数与控制流</a><a href="../../courses/cs61a-lab02/index.html" >Lab 02 · 高阶函数</a><a href="../../courses/cs61a-lab03/index.html" >Lab 03 · 列表与递归</a><a href="../../courses/cs61a-lab04/index.html" >Lab 04 · 链表</a><a href="../../courses/cs61a-lab05/index.html" aria-current="page">Lab 05 · 树</a><a href="../../courses/cs61a-lab06/index.html" >Lab 06 · 可变数据与类</a><a href="../../courses/cs61a-lab07/index.html" >Lab 07 · 迭代器与生成器</a><a href="../../courses/cs61a-lab08/index.html" >Lab 08 · Gleam 列表</a><a href="../../courses/cs61a-lab09/index.html" >Lab 09 · Web 应用 · 石头剪刀布</a><a href="../../courses/cs61a-lab10/index.html" >Lab 10 · SQL 查询</a><a href="../../courses/cs61a-lab11/index.html" >Lab 11 · SQL 聚合</a>
     </aside></div></main>

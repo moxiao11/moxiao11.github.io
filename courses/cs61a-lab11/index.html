@@ -164,46 +164,44 @@
 <p>前三题用电影数据。Q4 和 Q5 看课程与教室，最后两题用单词对照表。后两组数据都在 <code>data.sql</code> 里。</p>
 <h2 id="Q1-带狗的电影" tabindex="-1">Q1 带狗的电影</h2>
 <p>创建 <code>dog_movies</code> 表，找出角色名中含有 <code>dog</code> 的电影角色。每行给出片名和角色名。同一部电影可能有多个符合条件的角色，每个角色各占一行。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab11/#q1-movies-with-dogs">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/labs/lab11/#q1-movies-with-dogs">原题示例</a></p>
 <h2 id="Q2-常演主角的演员" tabindex="-1">Q2 常演主角的演员</h2>
 <p>创建 <code>leads</code> 表，列出演过超过 10 部电影主角的演员。结果包含姓名和主演次数 <code>lead_roles</code>。在 <code>principals</code> 表里，<code>ordering</code> 为 1 的记录代表主角。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab11/#q2-leads-of-leads">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/labs/lab11/#q2-leads-of-leads">原题示例</a></p>
 <h2 id="Q3-按年代统计长片" tabindex="-1">Q3 按年代统计长片</h2>
 <p>创建 <code>long_movies</code> 表，每个年代一行。第一列 <code>decade</code> 写成 <code>1920s</code> 这样的形式，第二列 <code>count</code> 是这个年代里超过 180 分钟的电影数量。没有长片的年代不用列出。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab11/#q3-long-movies-by-decade">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/labs/lab11/#q3-long-movies-by-decade">原题示例</a></p>
 <h2 id="Q4-考场座位总数" tabindex="-1">Q4 考场座位总数</h2>
 <p>根据 <code>finals</code> 和 <code>sizes</code> 创建 <code>seats</code> 表。只看至少用了两间考场的课程，每门课一行，给出课程名和所有考场的座位总数。</p>
-<p>单题测试　<code>python3 mograde.py test 4</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab11/#q4-total-seats">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/labs/lab11/#q4-total-seats">原题示例</a></p>
 <h2 id="Q5-共用考场" tabindex="-1">Q5 共用考场</h2>
 <p>创建 <code>shared</code> 表，列出与其他课程共用考场的课程名及共用房间数。一间房就算有三门课在用，对其中每门课也只算一间。</p>
-<p>单题测试　<code>python3 mograde.py test 5</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab11/#q5-shared-rooms">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 5</code> · <a href="https://cs61a.org/fa26/labs/lab11/#q5-shared-rooms">原题示例</a></p>
 <h2 id="Q6-秘密消息" tabindex="-1">Q6 秘密消息</h2>
 <p>连接 <code>original</code> 和 <code>code</code>，把原句中的每个词替换成对应的词。结果保存在只有一列的 <code>decoded_once</code> 里，每行一个词，保持原来的词序。</p>
-<p>单题测试　<code>python3 mograde.py test 6</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab11/#q6-a-secret-message">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 6</code> · <a href="https://cs61a.org/fa26/labs/lab11/#q6-a-secret-message">原题示例</a></p>
 <h2 id="Q7-再解一次" tabindex="-1">Q7 再解一次</h2>
 <p>再查一次同一张对照表。把第一次得到的每个词再替换一遍，按原来的顺序存入单列的 <code>decoded_twice</code> 表。</p>
-<p>单题测试　<code>python3 mograde.py test 7</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab11/#q7-what-happens-now">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 7</code> · <a href="https://cs61a.org/fa26/labs/lab11/#q7-what-happens-now">原题示例</a></p>
 <h2 id="测试整份-Lab" tabindex="-1">测试整份 Lab</h2>
-<p>保存文件，在 <code>lab11</code> 目录打开终端。本地测试用 Python 3.12 或更高版本，不用登录。</p>
+<p>在 <code>lab11</code> 目录打开终端，保存代码后运行下面的命令。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
 </code></pre>
-<h2 id="记到-MoGrade" tabindex="-1">记到 MoGrade</h2>
-<p>如果你做 HW 时已经登录过，直接用原来的密钥就行。第一次提交，先运行 <code>python3 mograde.py login</code>，用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab11#key">MoGrade</a>，把生成的密钥粘贴到终端。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 168 个加测点。用几组新数据检查主演次数、三门课共用一间考场和句子里出现重复单词的情况。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<p>提交时会重新跑一遍测试，只上传每个测试点的通过情况。打开 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab11#history">Lab 11 的测评记录</a>，可以按题查看结果。</p>
+<p>只想测 Q1，用 <code>python3 mograde.py test 1 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit
+python3 mograde.py submit <span class="hljs-attr">--extra</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab11#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab11&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-lab10/index.html"><small>上一篇</small>Lab 10 · SQL 查询</a><span></span></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E5%B8%A6%E7%8B%97%E7%9A%84%E7%94%B5%E5%BD%B1">Q1 带狗的电影</a><a href="#Q2-%E5%B8%B8%E6%BC%94%E4%B8%BB%E8%A7%92%E7%9A%84%E6%BC%94%E5%91%98">Q2 常演主角的演员</a><a href="#Q3-%E6%8C%89%E5%B9%B4%E4%BB%A3%E7%BB%9F%E8%AE%A1%E9%95%BF%E7%89%87">Q3 按年代统计长片</a><a href="#Q4-%E8%80%83%E5%9C%BA%E5%BA%A7%E4%BD%8D%E6%80%BB%E6%95%B0">Q4 考场座位总数</a><a href="#Q5-%E5%85%B1%E7%94%A8%E8%80%83%E5%9C%BA">Q5 共用考场</a><a href="#Q6-%E7%A7%98%E5%AF%86%E6%B6%88%E6%81%AF">Q6 秘密消息</a><a href="#Q7-%E5%86%8D%E8%A7%A3%E4%B8%80%E6%AC%A1">Q7 再解一次</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#%E8%AE%B0%E5%88%B0-MoGrade">记到 MoGrade</a>
+    <a href="#Q1-%E5%B8%A6%E7%8B%97%E7%9A%84%E7%94%B5%E5%BD%B1">Q1 带狗的电影</a><a href="#Q2-%E5%B8%B8%E6%BC%94%E4%B8%BB%E8%A7%92%E7%9A%84%E6%BC%94%E5%91%98">Q2 常演主角的演员</a><a href="#Q3-%E6%8C%89%E5%B9%B4%E4%BB%A3%E7%BB%9F%E8%AE%A1%E9%95%BF%E7%89%87">Q3 按年代统计长片</a><a href="#Q4-%E8%80%83%E5%9C%BA%E5%BA%A7%E4%BD%8D%E6%80%BB%E6%95%B0">Q4 考场座位总数</a><a href="#Q5-%E5%85%B1%E7%94%A8%E8%80%83%E5%9C%BA">Q5 共用考场</a><a href="#Q6-%E7%A7%98%E5%AF%86%E6%B6%88%E6%81%AF">Q6 秘密消息</a><a href="#Q7-%E5%86%8D%E8%A7%A3%E4%B8%80%E6%AC%A1">Q7 再解一次</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Lab</b>
     <a href="../../courses/cs61a-lab00/index.html" >Lab 00 · 环境配置与第一次测试</a><a href="../../courses/cs61a-lab01/index.html" >Lab 01 · 函数与控制流</a><a href="../../courses/cs61a-lab02/index.html" >Lab 02 · 高阶函数</a><a href="../../courses/cs61a-lab03/index.html" >Lab 03 · 列表与递归</a><a href="../../courses/cs61a-lab04/index.html" >Lab 04 · 链表</a><a href="../../courses/cs61a-lab05/index.html" >Lab 05 · 树</a><a href="../../courses/cs61a-lab06/index.html" >Lab 06 · 可变数据与类</a><a href="../../courses/cs61a-lab07/index.html" >Lab 07 · 迭代器与生成器</a><a href="../../courses/cs61a-lab08/index.html" >Lab 08 · Gleam 列表</a><a href="../../courses/cs61a-lab09/index.html" >Lab 09 · Web 应用 · 石头剪刀布</a><a href="../../courses/cs61a-lab10/index.html" >Lab 10 · SQL 查询</a><a href="../../courses/cs61a-lab11/index.html" aria-current="page">Lab 11 · SQL 聚合</a>
     </aside></div></main>

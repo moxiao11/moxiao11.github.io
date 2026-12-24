@@ -182,26 +182,63 @@
 <p>装好 Gleam 和 Node.js，在 <code>animator</code> 目录里启动开发服务器。</p>
 <pre><code class="language-bash">gleam dev
 </code></pre>
-<h2 id="第一阶段-·-解释器" tabindex="-1">第一阶段 · 解释器</h2>
-<p>先读 <a href="https://cs61a.org/fa26/projects/animator/#phase-1-interpreter">Q1–Q8</a>。从变量、函数调用和列表开始，再处理局部绑定、分支、模式匹配和用户定义的函数。后面的测试会用到前面写好的部分。想先测第一题，另开一个终端运行 <code>python3 mograde.py test 1</code>。</p>
-<h2 id="第二阶段-·-界面" tabindex="-1">第二阶段 · 界面</h2>
-<p><a href="https://cs61a.org/fa26/projects/animator/#phase-2-interface">Q9–Q11</a> 主要改 <code>src/app.gleam</code>、<code>src/editor.gleam</code> 和 <code>src/data.gleam</code>，依次补上画布、控制面板和绘图列表。公开测试只检查指定的界面标识。要确认交互效果，还得在浏览器里动手试试。</p>
-<h2 id="第三阶段-·-扩展" tabindex="-1">第三阶段 · 扩展</h2>
-<p>在 <a href="https://cs61a.org/fa26/projects/animator/#phase-3-extension">Q12</a> 里选一个想法做扩展，把说明写进 <code>extension.txt</code>。本地测试只检查说明文件。Q13 的部署和 Q14 的录像按原课页面操作，MoGrade 不代为发布，也不把这两项算进成绩。</p>
+<p><strong>参考资料</strong>　<a href="https://cs61a.org/fa26/projects/animator/#phase-1-interpreter">解释器</a> · <a href="https://cs61a.org/fa26/projects/animator/#phase-2-interface">界面</a> · <a href="https://cs61a.org/fa26/projects/animator/#phase-3-extension">扩展</a></p>
+<p>前八题写在 <code>src/evaluator.gleam</code> 里。做界面时主要改 <code>src/app.gleam</code>、<code>src/editor.gleam</code> 和 <code>src/data.gleam</code>。</p>
+<h2 id="Q1-变量求值" tabindex="-1">Q1 变量求值</h2>
+<p>在 <code>lookup</code> 中沿环境向外查找变量。内外层同名时，取离当前作用域最近的绑定。</p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-1-2-pt-evaluating-variables">原题示例</a></p>
+<h2 id="Q2-调用表达式" tabindex="-1">Q2 调用表达式</h2>
+<p>补全调用表达式。先求出要调用的函数，再按顺序求各个实参的值。</p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-2-2-pt-call-expressions">原题示例</a></p>
+<h2 id="Q3-列表字面量" tabindex="-1">Q3 列表字面量</h2>
+<p>处理空列表、嵌套列表和带尾部展开的列表，保持元素顺序。</p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-3-2-pt-list-literals">原题示例</a></p>
+<h2 id="Q4-局部绑定" tabindex="-1">Q4 局部绑定</h2>
+<p>求出 <code>let</code> 右侧表达式的值，让后面的表达式能找到这个名字。</p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-4-2-pt-let">原题示例</a></p>
+<h2 id="Q5-分支匹配" tabindex="-1">Q5 分支匹配</h2>
+<p>按顺序检查 <code>case</code> 的各个分支，只执行第一个匹配的分支。</p>
+<p>单题测试　<code>python3 mograde.py test 5</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-5-2-pt-case">原题示例</a></p>
+<h2 id="Q6-列表模式" tabindex="-1">Q6 列表模式</h2>
+<p>让列表模式能区分空列表和非空列表，并绑定首项与剩余部分。</p>
+<p>单题测试　<code>python3 mograde.py test 6</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-6-2-pt-list-patterns">原题示例</a></p>
+<h2 id="Q7-调用自定义函数" tabindex="-1">Q7 调用自定义函数</h2>
+<p>调用用户自定义的函数时，把实参和形参一一对应，再进入函数体。</p>
+<p>单题测试　<code>python3 mograde.py test 7</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-7-2-pt-calling-user-defined-functions">原题示例</a></p>
+<h2 id="Q8-匿名函数" tabindex="-1">Q8 匿名函数</h2>
+<p>让匿名函数记住创建它时的环境。可以用一个引用外层变量的例子试试。</p>
+<p>单题测试　<code>python3 mograde.py test 8</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-8-2-pt-anonymous-functions">原题示例</a></p>
+<h2 id="Q9-画布动画" tabindex="-1">Q9 画布动画</h2>
+<p>让画布动起来。切换绘图或调整参数后，看看画面是否跟着更新。</p>
+<p>单题测试　<code>python3 mograde.py test 9</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-9-2-pt-animation">原题示例</a></p>
+<h2 id="Q10-控制面板" tabindex="-1">Q10 控制面板</h2>
+<p>接好编辑器和滑块，让面板上的操作能改变当前绘图。</p>
+<p>单题测试　<code>python3 mograde.py test 10</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-10-2-pt-control-panel">原题示例</a></p>
+<h2 id="Q11-绘图列表" tabindex="-1">Q11 绘图列表</h2>
+<p>显示可用的绘图，让用户可以切换作品，检查切换后的编辑器和预览。</p>
+<p>单题测试　<code>python3 mograde.py test 11</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-11-2-pt-drawing-library">原题示例</a></p>
+<h2 id="Q12-自由扩展" tabindex="-1">Q12 自由扩展</h2>
+<p>挑一个想法做扩展，把使用方法写进 <code>extension.txt</code>。Q13 的部署和 Q14 的录像按原课说明完成。</p>
+<p>单题测试　<code>python3 mograde.py test 12</code> · <a href="https://cs61a.org/fa26/projects/animator/#problem-12-4-pt-create-an-extension">原题示例</a></p>
 <h2 id="测试整个项目" tabindex="-1">测试整个项目</h2>
-<p>用 Python 3.12 或更高版本，在 <code>animator</code> 目录打开终端。这里测的是 Q1–Q12 的公开用例。</p>
+<p>在 <code>animator</code> 目录打开终端，保存代码后运行下面的命令。Q9–Q11 的原题只检查界面标识，Q12 只检查扩展说明。交互效果记得在浏览器里试一遍。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
 </code></pre>
-<h2 id="保存测评记录" tabindex="-1">保存测评记录</h2>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>。HW、Lab 和项目共用同一个账号和密钥。如果已经登录，直接运行下面两条命令。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 160 个加测点。只测 Q1–Q8。会换一组输入，检查变量查找、分支选择和匿名函数能否读到外层变量。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<p>提交会重新运行本地测试，只记录每项是否通过。可以在<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-animator#history">我的测评记录</a>回看结果。MoGrade 不会把代码交给 Gradescope。</p>
+<p>只想测 Q1，用 <code>python3 mograde.py test 1 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit
+python3 mograde.py submit <span class="hljs-attr">--extra</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-animator#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-animator&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-ants/index.html"><small>上一篇</small>Project 3 · Ants</a><a href="../../courses/cs61a-animator-ts/index.html"><small>下一篇</small>Project 4 · Animator · TypeScript</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E5%85%88%E9%80%89%E4%B8%80%E4%B8%AA%E7%89%88%E6%9C%AC">先选一个版本</a><a href="#%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5-%C2%B7-%E8%A7%A3%E9%87%8A%E5%99%A8">第一阶段 · 解释器</a><a href="#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5-%C2%B7-%E7%95%8C%E9%9D%A2">第二阶段 · 界面</a><a href="#%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5-%C2%B7-%E6%89%A9%E5%B1%95">第三阶段 · 扩展</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE">测试整个项目</a><a href="#%E4%BF%9D%E5%AD%98%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95">保存测评记录</a>
+    <a href="#%E5%85%88%E9%80%89%E4%B8%80%E4%B8%AA%E7%89%88%E6%9C%AC">先选一个版本</a><a href="#Q1-%E5%8F%98%E9%87%8F%E6%B1%82%E5%80%BC">Q1 变量求值</a><a href="#Q2-%E8%B0%83%E7%94%A8%E8%A1%A8%E8%BE%BE%E5%BC%8F">Q2 调用表达式</a><a href="#Q3-%E5%88%97%E8%A1%A8%E5%AD%97%E9%9D%A2%E9%87%8F">Q3 列表字面量</a><a href="#Q4-%E5%B1%80%E9%83%A8%E7%BB%91%E5%AE%9A">Q4 局部绑定</a><a href="#Q5-%E5%88%86%E6%94%AF%E5%8C%B9%E9%85%8D">Q5 分支匹配</a><a href="#Q6-%E5%88%97%E8%A1%A8%E6%A8%A1%E5%BC%8F">Q6 列表模式</a><a href="#Q7-%E8%B0%83%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E5%87%BD%E6%95%B0">Q7 调用自定义函数</a><a href="#Q8-%E5%8C%BF%E5%90%8D%E5%87%BD%E6%95%B0">Q8 匿名函数</a><a href="#Q9-%E7%94%BB%E5%B8%83%E5%8A%A8%E7%94%BB">Q9 画布动画</a><a href="#Q10-%E6%8E%A7%E5%88%B6%E9%9D%A2%E6%9D%BF">Q10 控制面板</a><a href="#Q11-%E7%BB%98%E5%9B%BE%E5%88%97%E8%A1%A8">Q11 绘图列表</a><a href="#Q12-%E8%87%AA%E7%94%B1%E6%89%A9%E5%B1%95">Q12 自由扩展</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE">测试整个项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Project</b>
     <a href="../../courses/cs61a-hog/index.html" >Project 1 · Hog</a><a href="../../courses/cs61a-cats/index.html" >Project 2 · Cats</a><a href="../../courses/cs61a-ants/index.html" >Project 3 · Ants</a><a href="../../courses/cs61a-animator/index.html" aria-current="page">Project 4 · Animator · Gleam</a><a href="../../courses/cs61a-animator-ts/index.html" >Project 4 · Animator · TypeScript</a>
     </aside></div></main>

@@ -163,49 +163,45 @@
 <h2 id="Q1-迭代器的状态" tabindex="-1">Q1 迭代器的状态</h2>
 <p>每调用一次 <code>next</code>，想一想迭代器走到了哪儿。<code>map</code>、<code>filter</code> 和 <code>zip</code> 返回的也是迭代器。把剩余元素转成列表后，还能再取到什么？</p>
 <p>在终端运行 <code>python3 mograde.py unlock 1</code>，按提示答题。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab07/#q1-wwpd-iterators">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/labs/lab07/#q1-wwpd-iterators">原题示例</a></p>
 <h2 id="Q2-统计出现次数" tabindex="-1">Q2 统计出现次数</h2>
 <p><code>count_occurrences(t, n, x)</code> 恰好读出迭代器中的前 <code>n</code> 项，返回其中等于 <code>x</code> 的项数。后面的元素留给下一次调用。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab07/#q2-count-occurrences">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/labs/lab07/#q2-count-occurrences">原题示例</a></p>
 <h2 id="Q3-连续重复" tabindex="-1">Q3 连续重复</h2>
 <p><code>repeated(t, k)</code> 找到第一个连续出现 <code>k</code> 次的值就返回。题目保证它存在。别多读一项，测试会接着用同一个迭代器。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab07/#q3-repeated">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/labs/lab07/#q3-repeated">原题示例</a></p>
 <h2 id="Q4-无限冰雹序列" tabindex="-1">Q4 无限冰雹序列</h2>
 <p>把冰雹序列写成生成器 <code>hailstone(n)</code>。偶数减半，奇数乘 3 再加 1。到了 1 也别停，接着生成 4、2、1，依此循环。</p>
-<p>单题测试　<code>python3 mograde.py test 4</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab07/#q4-infinite-hailstone">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/labs/lab07/#q4-infinite-hailstone">原题示例</a></p>
 <h2 id="Q5-合并有序序列" tabindex="-1">Q5 合并有序序列</h2>
 <p><code>merge(a, b)</code> 接收两个无限、严格递增的迭代器。按递增顺序逐个生成两边出现过的数，遇到相同的值只输出一次。别尝试把整个序列转成列表。</p>
-<p>单题测试　<code>python3 mograde.py test 5</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab07/#q5-merge">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 5</code> · <a href="https://cs61a.org/fa26/labs/lab07/#q5-merge">原题示例</a></p>
 <h2 id="Q6-拆成平方数（选做）" tabindex="-1">Q6 拆成平方数（选做）</h2>
 <p><code>squares(total, k)</code> 依次生成所有和为 <code>total</code> 的列表。每个元素都是不小于 <code>k * k</code> 的完全平方数，列表里的数字从大到小排列，允许相等。</p>
-<p>单题测试　<code>python3 mograde.py test 6</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab07/#q6-squares">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 6</code> · <a href="https://cs61a.org/fa26/labs/lab07/#q6-squares">原题示例</a></p>
 <h2 id="Q7-共享引用（选做）" tabindex="-1">Q7 共享引用（选做）</h2>
 <p>画一张盒子和箭头组成的图，跟着代码更新每个引用，再预测列表变化后的输出。</p>
 <p>在终端运行 <code>python3 mograde.py unlock 7</code>，按提示答题。</p>
-<p>单题测试　<code>python3 mograde.py test 7</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab07/#q7-wwpd-mutation">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 7</code> · <a href="https://cs61a.org/fa26/labs/lab07/#q7-wwpd-mutation">原题示例</a></p>
 <h2 id="测试整份-Lab" tabindex="-1">测试整份 Lab</h2>
-<p>保存文件，在 <code>lab07</code> 目录打开终端。本地测试用 Python 3.12 或更高版本，不用登录。</p>
+<p>在 <code>lab07</code> 目录打开终端，保存代码后运行下面的命令。去掉 <code>--all</code> 就只跑必做题。原题里的交互题要先用 <code>unlock</code> 答完，加测可以直接跑。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>这条命令也会测选做的 Q6、Q7。只做必做题的话，把测试和提交命令里的 <code>--all</code> 去掉就好。</p>
-<p>猜输出的题要先用 <code>unlock</code> 作答。没答完的题会列出来提醒你，已经跑完的其他题可以照常提交。</p>
-<h2 id="记到-MoGrade" tabindex="-1">记到 MoGrade</h2>
-<p>如果你做 HW 时已经登录过，直接用原来的密钥就行。第一次提交，先运行 <code>python3 mograde.py login</code>，用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab07#key">MoGrade</a>，把生成的密钥粘贴到终端。</p>
-<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 199 个加测点。找到连续重复的值以后，迭代器的下一项应该还在。加测还会核对两个无限序列合并后的前 32 项。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>提交时会重新跑一遍测试，只上传每个测试点的通过情况。打开 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab07#history">Lab 07 的测评记录</a>，可以按题查看结果。</p>
+<p>只想测 Q2，用 <code>python3 mograde.py test 2 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab07#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab07&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-lab06/index.html"><small>上一篇</small>Lab 06 · 可变数据与类</a><a href="../../courses/cs61a-lab08/index.html"><small>下一篇</small>Lab 08 · Gleam 列表</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E8%BF%AD%E4%BB%A3%E5%99%A8%E7%9A%84%E7%8A%B6%E6%80%81">Q1 迭代器的状态</a><a href="#Q2-%E7%BB%9F%E8%AE%A1%E5%87%BA%E7%8E%B0%E6%AC%A1%E6%95%B0">Q2 统计出现次数</a><a href="#Q3-%E8%BF%9E%E7%BB%AD%E9%87%8D%E5%A4%8D">Q3 连续重复</a><a href="#Q4-%E6%97%A0%E9%99%90%E5%86%B0%E9%9B%B9%E5%BA%8F%E5%88%97">Q4 无限冰雹序列</a><a href="#Q5-%E5%90%88%E5%B9%B6%E6%9C%89%E5%BA%8F%E5%BA%8F%E5%88%97">Q5 合并有序序列</a><a href="#Q6-%E6%8B%86%E6%88%90%E5%B9%B3%E6%96%B9%E6%95%B0%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q6 拆成平方数（选做）</a><a href="#Q7-%E5%85%B1%E4%BA%AB%E5%BC%95%E7%94%A8%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q7 共享引用（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#%E8%AE%B0%E5%88%B0-MoGrade">记到 MoGrade</a>
+    <a href="#Q1-%E8%BF%AD%E4%BB%A3%E5%99%A8%E7%9A%84%E7%8A%B6%E6%80%81">Q1 迭代器的状态</a><a href="#Q2-%E7%BB%9F%E8%AE%A1%E5%87%BA%E7%8E%B0%E6%AC%A1%E6%95%B0">Q2 统计出现次数</a><a href="#Q3-%E8%BF%9E%E7%BB%AD%E9%87%8D%E5%A4%8D">Q3 连续重复</a><a href="#Q4-%E6%97%A0%E9%99%90%E5%86%B0%E9%9B%B9%E5%BA%8F%E5%88%97">Q4 无限冰雹序列</a><a href="#Q5-%E5%90%88%E5%B9%B6%E6%9C%89%E5%BA%8F%E5%BA%8F%E5%88%97">Q5 合并有序序列</a><a href="#Q6-%E6%8B%86%E6%88%90%E5%B9%B3%E6%96%B9%E6%95%B0%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q6 拆成平方数（选做）</a><a href="#Q7-%E5%85%B1%E4%BA%AB%E5%BC%95%E7%94%A8%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q7 共享引用（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Lab</b>
     <a href="../../courses/cs61a-lab00/index.html" >Lab 00 · 环境配置与第一次测试</a><a href="../../courses/cs61a-lab01/index.html" >Lab 01 · 函数与控制流</a><a href="../../courses/cs61a-lab02/index.html" >Lab 02 · 高阶函数</a><a href="../../courses/cs61a-lab03/index.html" >Lab 03 · 列表与递归</a><a href="../../courses/cs61a-lab04/index.html" >Lab 04 · 链表</a><a href="../../courses/cs61a-lab05/index.html" >Lab 05 · 树</a><a href="../../courses/cs61a-lab06/index.html" >Lab 06 · 可变数据与类</a><a href="../../courses/cs61a-lab07/index.html" aria-current="page">Lab 07 · 迭代器与生成器</a><a href="../../courses/cs61a-lab08/index.html" >Lab 08 · Gleam 列表</a><a href="../../courses/cs61a-lab09/index.html" >Lab 09 · Web 应用 · 石头剪刀布</a><a href="../../courses/cs61a-lab10/index.html" >Lab 10 · SQL 查询</a><a href="../../courses/cs61a-lab11/index.html" >Lab 11 · SQL 聚合</a>
     </aside></div></main>

@@ -177,34 +177,81 @@
 查看原文</a>
     </div>
     <div class="prose"><p>解压原版文件，打开 <code>ants</code> 文件夹，先从 <code>ants.py</code> 写起。把上方下载的 <code>mograde.py</code> 放到 <code>grader.json</code> 旁边。已经下载整套作业的话，直接复制 <code>Projects/mograde.py</code> 即可。</p>
-<h2 id="第一阶段-·-位置和行动" tabindex="-1">第一阶段 · 位置和行动</h2>
-<p><a href="https://cs61a.org/fa26/projects/ants/#phase-1-basic-gameplay">Q1–Q3</a> 要把食物消耗、位置之间的连接和目标搜索串起来。可以先在纸上画一个很短的通道，标明每个位置的入口和出口。</p>
-<pre><code class="language-bash">python3 mograde.py unlock 1
-python3 mograde.py <span class="hljs-built_in">test</span> 1
-</code></pre>
-<h2 id="第二阶段-·-不同的蚂蚁" tabindex="-1">第二阶段 · 不同的蚂蚁</h2>
-<p><a href="https://cs61a.org/fa26/projects/ants/#phase-2-more-ants">Q4–Q9</a> 会用到继承和方法重写。第 8 题拆成三个小问，分别处理容器、放置规则和保护蚁。测评里也分成三项，方便你写完一个就测一个。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> q8a
-python3 mograde.py <span class="hljs-built_in">test</span> q8b
-python3 mograde.py <span class="hljs-built_in">test</span> q8c
-</code></pre>
-<h2 id="第三阶段-·-水域和蚁后" tabindex="-1">第三阶段 · 水域和蚁后</h2>
-<p><a href="https://cs61a.org/fa26/projects/ants/#phase-3-water-and-might">Q10–Q12</a> 引入水域、能在水中生存的蚂蚁和蚁后。四道额外挑战沿用原题的 EC 编号，比如 <code>python3 mograde.py test qec1</code>。</p>
+<p><strong>参考资料</strong>　<a href="https://cs61a.org/fa26/projects/ants/#phase-1-basic-gameplay">位置与行动</a> · <a href="https://cs61a.org/fa26/projects/ants/#phase-2-more-ants">蚂蚁种类</a> · <a href="https://cs61a.org/fa26/projects/ants/#phase-3-water-and-might">水域与蚁后</a></p>
+<p>遇到交互题，先用 <code>python3 mograde.py unlock 1</code> 作答，把末尾的数字换成当前题号。</p>
+<h2 id="Q1-资源与消耗" tabindex="-1">Q1 资源与消耗</h2>
+<p>设置采集蚁和投掷蚁的食物消耗。让 <code>HarvesterAnt</code> 每轮给蚁群增加一份食物。</p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-1-1-pt">原题示例</a></p>
+<h2 id="Q2-连接位置" tabindex="-1">Q2 连接位置</h2>
+<p>创建 <code>Place</code> 时把入口和出口连起来，让相邻的两个位置能互相找到对方。</p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-2-1-pt">原题示例</a></p>
+<h2 id="Q3-搜索目标" tabindex="-1">Q3 搜索目标</h2>
+<p>让 <code>nearest_bee</code> 从当前位置往入口方向找最近的蜜蜂。同一位置有多只时随机选一只，别选蜂巢里的。</p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-3-2-pt">原题示例</a></p>
+<h2 id="Q4-射程" tabindex="-1">Q4 射程</h2>
+<p>短程投掷蚁最多打到 3 格，远程投掷蚁从 5 格开始。正好相距 4 格时，两者都打不到。</p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-4-2-pt">原题示例</a></p>
+<h2 id="Q5-火蚁" tabindex="-1">Q5 火蚁</h2>
+<p><code>FireAnt</code> 受伤时会反击同一位置的蜜蜂，死亡时还会额外造成伤害。</p>
+<p>单题测试　<code>python3 mograde.py test 5</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-5-3-pt">原题示例</a></p>
+<h2 id="Q6-墙蚁" tabindex="-1">Q6 墙蚁</h2>
+<p>实现 <code>WallAnt</code>。它消耗 4 份食物，有 4 点生命值，主要负责挡路。</p>
+<p>单题测试　<code>python3 mograde.py test 6</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-6-1-pt">原题示例</a></p>
+<h2 id="Q7-饥饿蚁" tabindex="-1">Q7 饥饿蚁</h2>
+<p><code>HungryAnt</code> 每吃掉一只蜜蜂要休息 3 轮。没吃到的时候不用进入冷却。</p>
+<p>单题测试　<code>python3 mograde.py test 7</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-7-3-pt">原题示例</a></p>
+<h2 id="Q8A-容器" tabindex="-1">Q8A 容器</h2>
+<p><code>ContainerAnt</code> 能装下一只普通蚂蚁。让它在自己的回合里调用被保护蚂蚁的动作。</p>
+<p>单题测试　<code>python3 mograde.py test 8a</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-8a">原题示例</a></p>
+<h2 id="Q8B-放置规则" tabindex="-1">Q8B 放置规则</h2>
+<p>修改 <code>Ant.add_to</code>。无论先放容器还是先放普通蚂蚁，最外层都应该是容器。</p>
+<p>单题测试　<code>python3 mograde.py test 8b</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-8b">原题示例</a></p>
+<h2 id="Q8C-保护蚁" tabindex="-1">Q8C 保护蚁</h2>
+<p>实现 <code>ProtectorAnt</code>。保护蚁被移走后，里面的蚂蚁还要留在原地。</p>
+<p>单题测试　<code>python3 mograde.py test 8c</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-8c">原题示例</a></p>
+<h2 id="Q9-坦克蚁" tabindex="-1">Q9 坦克蚁</h2>
+<p>让 <code>TankAnt</code> 在保护另一只蚂蚁的同时，对同一位置的每只蜜蜂造成伤害。</p>
+<p>单题测试　<code>python3 mograde.py test 9</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-9-2-pt">原题示例</a></p>
+<h2 id="Q10-水域" tabindex="-1">Q10 水域</h2>
+<p>补全 <code>Water.add_insect</code>。先把昆虫放进去，再处理不能在水里生存的昆虫。</p>
+<p>单题测试　<code>python3 mograde.py test 10</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-10-1-pt">原题示例</a></p>
+<h2 id="Q11-潜水蚁" tabindex="-1">Q11 潜水蚁</h2>
+<p><code>ScubaThrower</code> 的投掷方式和普通投掷蚁一样，但可以放在水里。</p>
+<p>单题测试　<code>python3 mograde.py test 11</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-11-2-pt">原题示例</a></p>
+<h2 id="Q12-蚁后" tabindex="-1">Q12 蚁后</h2>
+<p><code>QueenAnt</code> 会让身后蚂蚁的伤害翻倍。同一只蚂蚁只能加成一次，还要处理蚁后死亡的情况。</p>
+<p>单题测试　<code>python3 mograde.py test 12</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-12-2-pt">原题示例</a></p>
+<h2 id="QEC1-减速（选做）" tabindex="-1">QEC1 减速（选做）</h2>
+<p><code>SlowThrower</code> 让蜜蜂在接下来的 5 轮里只在偶数轮行动。</p>
+<p>单题测试　<code>python3 mograde.py test ec1</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-ec-1-0-pt">原题示例</a></p>
+<h2 id="QEC2-惊吓（选做）" tabindex="-1">QEC2 惊吓（选做）</h2>
+<p><code>ScaryThrower</code> 让蜜蜂尝试后退两次。想一想它同时被减速时该怎么走。</p>
+<p>单题测试　<code>python3 mograde.py test ec2</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-ec-2-0-pt">原题示例</a></p>
+<h2 id="QEC3-忍者（选做）" tabindex="-1">QEC3 忍者（选做）</h2>
+<p><code>NinjaAnt</code> 能伤到同一位置的蜜蜂，但不会挡住它们前进。</p>
+<p>单题测试　<code>python3 mograde.py test ec3</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-ec-3-0-pt">原题示例</a></p>
+<h2 id="QEC4-激光（选做）" tabindex="-1">QEC4 激光（选做）</h2>
+<p><code>LaserAnt</code> 的伤害随距离和已命中次数降低，最低为 0。</p>
+<p>单题测试　<code>python3 mograde.py test ec4</code> · <a href="https://cs61a.org/fa26/projects/ants/#problem-ec-4-0-pt">原题示例</a></p>
 <h2 id="测试整个项目" tabindex="-1">测试整个项目</h2>
-<p>用 Python 3.12 或更高版本，在 <code>ants</code> 目录打开终端。带交互题的部分，先用 <code>python3 mograde.py unlock 题号</code> 按提示作答。未答完的题会暂时跳过。</p>
+<p>在 <code>ants</code> 目录打开终端，保存代码后运行下面的命令。去掉 <code>--all</code> 就只跑必做题。原题里的交互题要先用 <code>unlock</code> 答完，加测可以直接跑。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>去掉 <code>--all</code> 就只测必做题。</p>
-<h2 id="保存测评记录" tabindex="-1">保存测评记录</h2>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>。HW、Lab 和项目共用同一个账号和密钥。如果已经登录，直接运行下面两条命令。</p>
-<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 251 个加测点。两只蚂蚁换个顺序放，结果应该一样。加测还会看射程边界、冷却时间和蚁后会不会重复加成。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>提交会重新运行本地测试，只记录每项是否通过。可以在<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-ants#history">我的测评记录</a>回看结果。MoGrade 不会把代码交给 Gradescope。</p>
+<p>只想测 Q1，用 <code>python3 mograde.py test 1 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-ants#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-ants&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-cats/index.html"><small>上一篇</small>Project 2 · Cats</a><a href="../../courses/cs61a-animator/index.html"><small>下一篇</small>Project 4 · Animator · Gleam</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5-%C2%B7-%E4%BD%8D%E7%BD%AE%E5%92%8C%E8%A1%8C%E5%8A%A8">第一阶段 · 位置和行动</a><a href="#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5-%C2%B7-%E4%B8%8D%E5%90%8C%E7%9A%84%E8%9A%82%E8%9A%81">第二阶段 · 不同的蚂蚁</a><a href="#%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5-%C2%B7-%E6%B0%B4%E5%9F%9F%E5%92%8C%E8%9A%81%E5%90%8E">第三阶段 · 水域和蚁后</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE">测试整个项目</a><a href="#%E4%BF%9D%E5%AD%98%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95">保存测评记录</a>
+    <a href="#Q1-%E8%B5%84%E6%BA%90%E4%B8%8E%E6%B6%88%E8%80%97">Q1 资源与消耗</a><a href="#Q2-%E8%BF%9E%E6%8E%A5%E4%BD%8D%E7%BD%AE">Q2 连接位置</a><a href="#Q3-%E6%90%9C%E7%B4%A2%E7%9B%AE%E6%A0%87">Q3 搜索目标</a><a href="#Q4-%E5%B0%84%E7%A8%8B">Q4 射程</a><a href="#Q5-%E7%81%AB%E8%9A%81">Q5 火蚁</a><a href="#Q6-%E5%A2%99%E8%9A%81">Q6 墙蚁</a><a href="#Q7-%E9%A5%A5%E9%A5%BF%E8%9A%81">Q7 饥饿蚁</a><a href="#Q8A-%E5%AE%B9%E5%99%A8">Q8A 容器</a><a href="#Q8B-%E6%94%BE%E7%BD%AE%E8%A7%84%E5%88%99">Q8B 放置规则</a><a href="#Q8C-%E4%BF%9D%E6%8A%A4%E8%9A%81">Q8C 保护蚁</a><a href="#Q9-%E5%9D%A6%E5%85%8B%E8%9A%81">Q9 坦克蚁</a><a href="#Q10-%E6%B0%B4%E5%9F%9F">Q10 水域</a><a href="#Q11-%E6%BD%9C%E6%B0%B4%E8%9A%81">Q11 潜水蚁</a><a href="#Q12-%E8%9A%81%E5%90%8E">Q12 蚁后</a><a href="#QEC1-%E5%87%8F%E9%80%9F%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">QEC1 减速（选做）</a><a href="#QEC2-%E6%83%8A%E5%90%93%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">QEC2 惊吓（选做）</a><a href="#QEC3-%E5%BF%8D%E8%80%85%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">QEC3 忍者（选做）</a><a href="#QEC4-%E6%BF%80%E5%85%89%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">QEC4 激光（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE">测试整个项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Project</b>
     <a href="../../courses/cs61a-hog/index.html" >Project 1 · Hog</a><a href="../../courses/cs61a-cats/index.html" >Project 2 · Cats</a><a href="../../courses/cs61a-ants/index.html" aria-current="page">Project 3 · Ants</a><a href="../../courses/cs61a-animator/index.html" >Project 4 · Animator · Gleam</a><a href="../../courses/cs61a-animator-ts/index.html" >Project 4 · Animator · TypeScript</a>
     </aside></div></main>

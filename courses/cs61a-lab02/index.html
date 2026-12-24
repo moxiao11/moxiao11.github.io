@@ -163,26 +163,21 @@
 <h2 id="Q1-短路求值" tabindex="-1">Q1 短路求值</h2>
 <p>按顺序判断 <code>and</code>、<code>or</code> 的结果。每次先想清楚右边的表达式会不会执行，再写出最后的值。</p>
 <p>在终端运行 <code>python3 mograde.py unlock 1</code>，按提示答题。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab02/#q1-wwpd-the-truth-will-prevail">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/labs/lab02/#q1-wwpd-the-truth-will-prevail">原题示例</a></p>
 <h2 id="Q2-函数的返回值" tabindex="-1">Q2 函数的返回值</h2>
 <p>跟着调用顺序往下读，注意函数返回的是一个值，还是另一个可以继续调用的函数。遇到打印语句，按实际出现的顺序作答。</p>
 <p>在终端运行 <code>python3 mograde.py unlock 2</code>，按提示答题。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab02/#q2-wwpd-higher-order-functions">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/labs/lab02/#q2-wwpd-higher-order-functions">原题示例</a></p>
 <h2 id="Q3-匿名函数" tabindex="-1">Q3 匿名函数</h2>
 <p>预测含 <code>lambda</code> 的表达式会显示什么。遇到连续的括号，可以先把第一次调用的返回值写在纸上。</p>
 <p>在终端运行 <code>python3 mograde.py unlock 3</code>，按提示答题。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab02/#q3-wwpd-lambda">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/labs/lab02/#q3-wwpd-lambda">原题示例</a></p>
 <h2 id="Q4-分段函数" tabindex="-1">Q4 分段函数</h2>
 <p><code>piecewise(f, g, b)</code> 返回一个新函数。给它传入 <code>x</code> 时，如果 <code>x &lt; b</code> 就返回 <code>f(x)</code>，其余情况返回 <code>g(x)</code>。别漏掉分界点。</p>
-<p>单题测试　<code>python3 mograde.py test 4</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab02/#q4-piecewise">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/labs/lab02/#q4-piecewise">原题示例</a></p>
 <h2 id="Q5-按条件计数" tabindex="-1">Q5 按条件计数</h2>
 <p>实现 <code>count_cond(condition)</code>。返回的函数接收 <code>n</code>，统计 1 到 <code>n</code> 中有多少个 <code>i</code> 能让 <code>condition(n, i)</code> 为真。可以用文件里的 <code>sum_digits</code> 和 <code>is_prime</code> 试试。</p>
-<p>单题测试　<code>python3 mograde.py test 5</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab02/#q5-count-cond">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 5</code> · <a href="https://cs61a.org/fa26/labs/lab02/#q5-count-cond">原题示例</a></p>
 <h2 id="Q6-画环境图" tabindex="-1">Q6 画环境图</h2>
 <p>照着<a href="https://cs61a.org/fa26/labs/lab02/#q6-hof-diagram-practice">原题的代码</a>画一遍环境图，标出每次调用的参数和父环境。画完可以用 <a href="https://tutor.cs61a.org/">Python Tutor</a> 核对。这题不用提交。</p>
 <p><a href="https://cs61a.org/fa26/labs/lab02/#q6-hof-diagram-practice">查看英文题目和示例</a></p>
@@ -191,24 +186,26 @@
 <p><a href="https://cs61a.org/fa26/labs/lab02/#q7-week-3-survey">查看英文题目和示例</a></p>
 <h2 id="Q8-循环调用（选做）" tabindex="-1">Q8 循环调用（选做）</h2>
 <p><code>cycle(f1, f2, f3)</code> 返回函数 <code>g</code>。再调用 <code>g(n)</code> 会得到一个接收 <code>x</code> 的函数。它从 <code>f1</code> 开始，按顺序循环调用这三个函数，共调用 <code>n</code> 次。调用 0 次时原样返回 <code>x</code>。</p>
-<p>单题测试　<code>python3 mograde.py test 8</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab02/#q8-i-heard-you-liked-functions">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 8</code> · <a href="https://cs61a.org/fa26/labs/lab02/#q8-i-heard-you-liked-functions">原题示例</a></p>
 <h2 id="测试整份-Lab" tabindex="-1">测试整份 Lab</h2>
-<p>保存文件，在 <code>lab02</code> 目录打开终端。本地测试用 Python 3.12 或更高版本，不用登录。</p>
+<p>在 <code>lab02</code> 目录打开终端，保存代码后运行下面的命令。去掉 <code>--all</code> 就只跑必做题。原题里的交互题要先用 <code>unlock</code> 答完，加测可以直接跑。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>这条命令也会测选做的 Q8。只做必做题的话，把测试和提交命令里的 <code>--all</code> 去掉就好。</p>
-<p>猜输出的题要先用 <code>unlock</code> 作答。没答完的题会列出来提醒你，已经跑完的其他题可以照常提交。</p>
-<h2 id="记到-MoGrade" tabindex="-1">记到 MoGrade</h2>
-<p>如果你做 HW 时已经登录过，直接用原来的密钥就行。第一次提交，先运行 <code>python3 mograde.py login</code>，用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab02#key">MoGrade</a>，把生成的密钥粘贴到终端。</p>
-<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 96 个加测点。把输入放在分界点上，再把同一个函数连续调用两次，看看它会不会沿用上次的结果。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>提交时会重新跑一遍测试，只上传每个测试点的通过情况。打开 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab02#history">Lab 02 的测评记录</a>，可以按题查看结果。</p>
+<p>只想测 Q4，用 <code>python3 mograde.py test 4 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab02#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab02&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-lab01/index.html"><small>上一篇</small>Lab 01 · 函数与控制流</a><a href="../../courses/cs61a-lab03/index.html"><small>下一篇</small>Lab 03 · 列表与递归</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E7%9F%AD%E8%B7%AF%E6%B1%82%E5%80%BC">Q1 短路求值</a><a href="#Q2-%E5%87%BD%E6%95%B0%E7%9A%84%E8%BF%94%E5%9B%9E%E5%80%BC">Q2 函数的返回值</a><a href="#Q3-%E5%8C%BF%E5%90%8D%E5%87%BD%E6%95%B0">Q3 匿名函数</a><a href="#Q4-%E5%88%86%E6%AE%B5%E5%87%BD%E6%95%B0">Q4 分段函数</a><a href="#Q5-%E6%8C%89%E6%9D%A1%E4%BB%B6%E8%AE%A1%E6%95%B0">Q5 按条件计数</a><a href="#Q6-%E7%94%BB%E7%8E%AF%E5%A2%83%E5%9B%BE">Q6 画环境图</a><a href="#Q7-%E7%AC%AC%E4%B8%89%E5%91%A8%E9%97%AE%E5%8D%B7">Q7 第三周问卷</a><a href="#Q8-%E5%BE%AA%E7%8E%AF%E8%B0%83%E7%94%A8%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q8 循环调用（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#%E8%AE%B0%E5%88%B0-MoGrade">记到 MoGrade</a>
+    <a href="#Q1-%E7%9F%AD%E8%B7%AF%E6%B1%82%E5%80%BC">Q1 短路求值</a><a href="#Q2-%E5%87%BD%E6%95%B0%E7%9A%84%E8%BF%94%E5%9B%9E%E5%80%BC">Q2 函数的返回值</a><a href="#Q3-%E5%8C%BF%E5%90%8D%E5%87%BD%E6%95%B0">Q3 匿名函数</a><a href="#Q4-%E5%88%86%E6%AE%B5%E5%87%BD%E6%95%B0">Q4 分段函数</a><a href="#Q5-%E6%8C%89%E6%9D%A1%E4%BB%B6%E8%AE%A1%E6%95%B0">Q5 按条件计数</a><a href="#Q6-%E7%94%BB%E7%8E%AF%E5%A2%83%E5%9B%BE">Q6 画环境图</a><a href="#Q7-%E7%AC%AC%E4%B8%89%E5%91%A8%E9%97%AE%E5%8D%B7">Q7 第三周问卷</a><a href="#Q8-%E5%BE%AA%E7%8E%AF%E8%B0%83%E7%94%A8%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q8 循环调用（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Lab</b>
     <a href="../../courses/cs61a-lab00/index.html" >Lab 00 · 环境配置与第一次测试</a><a href="../../courses/cs61a-lab01/index.html" >Lab 01 · 函数与控制流</a><a href="../../courses/cs61a-lab02/index.html" aria-current="page">Lab 02 · 高阶函数</a><a href="../../courses/cs61a-lab03/index.html" >Lab 03 · 列表与递归</a><a href="../../courses/cs61a-lab04/index.html" >Lab 04 · 链表</a><a href="../../courses/cs61a-lab05/index.html" >Lab 05 · 树</a><a href="../../courses/cs61a-lab06/index.html" >Lab 06 · 可变数据与类</a><a href="../../courses/cs61a-lab07/index.html" >Lab 07 · 迭代器与生成器</a><a href="../../courses/cs61a-lab08/index.html" >Lab 08 · Gleam 列表</a><a href="../../courses/cs61a-lab09/index.html" >Lab 09 · Web 应用 · 石头剪刀布</a><a href="../../courses/cs61a-lab10/index.html" >Lab 10 · SQL 查询</a><a href="../../courses/cs61a-lab11/index.html" >Lab 11 · SQL 聚合</a>
     </aside></div></main>

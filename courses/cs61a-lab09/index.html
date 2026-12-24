@@ -159,42 +159,43 @@
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
     <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61A/lab09</code>，在 <code>src/rps.gleam</code> 里写代码。</p>
+<p>准备好 Node.js 和 Gleam 1.14 或更新版本，第一次运行需要联网下载依赖。</p>
 <p><strong>参考资料</strong>　<a href="https://composingprograms.com/3ed/gleam-functions-and-control/">Gleam 函数与控制流</a> · <a href="https://composingprograms.com/3ed/gleam-lists-and-data/">列表和数据</a></p>
 <p>在 <code>lab09</code> 目录运行 <code>gleam dev</code>，用浏览器打开 <code>http://localhost:8000</code>。保存文件后再看页面。测评命令可以放在另一个终端里跑。</p>
 <h2 id="Q1-更新对局" tabindex="-1">Q1 更新对局</h2>
 <p>补全 <code>update</code> 中处理 <code>UserChose</code> 的分支。让 <code>agent.computer_choice</code> 根据之前的对局记录出拳，别让它看到玩家这一次的选择。随后更新比分，把刚结束的一局记进历史。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab09/#q1-update">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/labs/lab09/#q1-update">原题示例</a></p>
 <h2 id="Q2-出拳按钮" tabindex="-1">Q2 出拳按钮</h2>
 <p>补全 <code>view_buttons</code>。外层用带有 <code>choices</code> 类的 <code>div</code>，里面依次放石头、布和剪刀三个按钮。每个按钮只显示对应的手势表情，点击时发出对应的 <code>UserChose</code> 消息。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab09/#q2-buttons">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/labs/lab09/#q2-buttons">原题示例</a></p>
 <h2 id="Q3-回看历史（选做）" tabindex="-1">Q3 回看历史（选做）</h2>
 <p>加上 <code>Previous round</code> 和 <code>Next round</code> 按钮，切换画面里显示的对局。回看时比分和历史记录都不变。查看旧对局时，在手势下面标出距离当前局有几轮，注意英文的单复数。保留模型原有的比分和历史字段。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab09/#q3-history">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/labs/lab09/#q3-history">原题示例</a></p>
 <h2 id="Q4-从这里继续（选做）" tabindex="-1">Q4 从这里继续（选做）</h2>
 <p>回看旧对局时，提供 <code>Continue from here</code> 按钮。点击后删去所显示对局之后的所有回合，重算比分，清掉回看提示。下一局从这里接着玩。</p>
-<p>单题测试　<code>python3 mograde.py test 4</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab09/#q4-continue-from-here">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/labs/lab09/#q4-continue-from-here">原题示例</a></p>
 <h2 id="Q5-自由扩展（选做）" tabindex="-1">Q5 自由扩展（选做）</h2>
 <p>可以继续改页面或自己写一个出拳策略。电脑的策略在 <code>src/agent.gleam</code> 里，改完回到浏览器玩几局。这一题没有固定的评分用例。</p>
 <p><a href="https://cs61a.org/fa26/labs/lab09/#q5-extensions">查看英文题目和示例</a></p>
 <h2 id="测试整份-Lab" tabindex="-1">测试整份 Lab</h2>
-<p>保存文件，在 <code>lab09</code> 目录打开终端。本地测试用 Python 3.12 或更高版本，不用登录。还要装好 Node.js 和 Gleam 1.14 或更高版本，第一次运行会联网下载依赖。</p>
+<p>在 <code>lab09</code> 目录打开终端，保存代码后运行下面的命令。去掉 <code>--all</code> 就只跑必做题。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>这条命令也会测选做的 Q3、Q4。只做必做题的话，把测试和提交命令里的 <code>--all</code> 去掉就好。</p>
-<h2 id="记到-MoGrade" tabindex="-1">记到 MoGrade</h2>
-<p>如果你做 HW 时已经登录过，直接用原来的密钥就行。第一次提交，先运行 <code>python3 mograde.py login</code>，用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab09#key">MoGrade</a>，把生成的密钥粘贴到终端。</p>
-<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 96 个加测点。除了看比分，还会模拟点按钮、回看旧局和从中间一局继续。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>提交时会重新跑一遍测试，只上传每个测试点的通过情况。打开 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab09#history">Lab 09 的测评记录</a>，可以按题查看结果。</p>
+<p>只想测 Q1，用 <code>python3 mograde.py test 1 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab09#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab09&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-lab08/index.html"><small>上一篇</small>Lab 08 · Gleam 列表</a><a href="../../courses/cs61a-lab10/index.html"><small>下一篇</small>Lab 10 · SQL 查询</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E6%9B%B4%E6%96%B0%E5%AF%B9%E5%B1%80">Q1 更新对局</a><a href="#Q2-%E5%87%BA%E6%8B%B3%E6%8C%89%E9%92%AE">Q2 出拳按钮</a><a href="#Q3-%E5%9B%9E%E7%9C%8B%E5%8E%86%E5%8F%B2%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q3 回看历史（选做）</a><a href="#Q4-%E4%BB%8E%E8%BF%99%E9%87%8C%E7%BB%A7%E7%BB%AD%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q4 从这里继续（选做）</a><a href="#Q5-%E8%87%AA%E7%94%B1%E6%89%A9%E5%B1%95%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q5 自由扩展（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#%E8%AE%B0%E5%88%B0-MoGrade">记到 MoGrade</a>
+    <a href="#Q1-%E6%9B%B4%E6%96%B0%E5%AF%B9%E5%B1%80">Q1 更新对局</a><a href="#Q2-%E5%87%BA%E6%8B%B3%E6%8C%89%E9%92%AE">Q2 出拳按钮</a><a href="#Q3-%E5%9B%9E%E7%9C%8B%E5%8E%86%E5%8F%B2%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q3 回看历史（选做）</a><a href="#Q4-%E4%BB%8E%E8%BF%99%E9%87%8C%E7%BB%A7%E7%BB%AD%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q4 从这里继续（选做）</a><a href="#Q5-%E8%87%AA%E7%94%B1%E6%89%A9%E5%B1%95%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q5 自由扩展（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Lab</b>
     <a href="../../courses/cs61a-lab00/index.html" >Lab 00 · 环境配置与第一次测试</a><a href="../../courses/cs61a-lab01/index.html" >Lab 01 · 函数与控制流</a><a href="../../courses/cs61a-lab02/index.html" >Lab 02 · 高阶函数</a><a href="../../courses/cs61a-lab03/index.html" >Lab 03 · 列表与递归</a><a href="../../courses/cs61a-lab04/index.html" >Lab 04 · 链表</a><a href="../../courses/cs61a-lab05/index.html" >Lab 05 · 树</a><a href="../../courses/cs61a-lab06/index.html" >Lab 06 · 可变数据与类</a><a href="../../courses/cs61a-lab07/index.html" >Lab 07 · 迭代器与生成器</a><a href="../../courses/cs61a-lab08/index.html" >Lab 08 · Gleam 列表</a><a href="../../courses/cs61a-lab09/index.html" aria-current="page">Lab 09 · Web 应用 · 石头剪刀布</a><a href="../../courses/cs61a-lab10/index.html" >Lab 10 · SQL 查询</a><a href="../../courses/cs61a-lab11/index.html" >Lab 11 · SQL 聚合</a>
     </aside></div></main>

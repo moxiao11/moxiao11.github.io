@@ -163,48 +163,44 @@
 <h2 id="Q1-读懂链表" tabindex="-1">Q1 读懂链表</h2>
 <p>观察 <code>Link</code> 怎样把第一个元素和剩余链表连起来。沿着 <code>first</code> 和 <code>rest</code> 一步步走，预测每个表达式的结果。</p>
 <p>在终端运行 <code>python3 mograde.py unlock 1</code>，按提示答题。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab04/#q1-wwpd-linked-lists">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/labs/lab04/#q1-wwpd-linked-lists">原题示例</a></p>
 <h2 id="Q2-替换元素" tabindex="-1">Q2 替换元素</h2>
 <p><code>change(s, old, new)</code> 返回一条新链表，把所有等于 <code>old</code> 的元素换成 <code>new</code>。原链表保持不变。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab04/#q2-change">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/labs/lab04/#q2-change">原题示例</a></p>
 <h2 id="Q3-去掉一项" tabindex="-1">Q3 去掉一项</h2>
 <p><code>without(s, i)</code> 返回去掉下标 <code>i</code> 那一项的链表。下标从 0 开始。如果越界，保留全部元素。不要改动原链表。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab04/#q3-without-one">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/labs/lab04/#q3-without-one">原题示例</a></p>
 <h2 id="Q4-隔项打印" tabindex="-1">Q4 隔项打印</h2>
 <p><code>print_every_other(s)</code> 从第一项开始，隔一项打印一项，每行一个值。空链表什么也不打印。函数返回 <code>None</code>。</p>
-<p>单题测试　<code>python3 mograde.py test 4</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab04/#q4-print-every-other">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/labs/lab04/#q4-print-every-other">原题示例</a></p>
 <h2 id="Q5-用链表存数字" tabindex="-1">Q5 用链表存数字</h2>
 <p><code>store_digits(n)</code> 把整数各位上的数字按从左到右的顺序存进链表。不能用 <code>str</code>、<code>reversed</code> 等把数字当作字符串处理的办法。</p>
-<p>单题测试　<code>python3 mograde.py test 5</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab04/#q5-store-digits">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 5</code> · <a href="https://cs61a.org/fa26/labs/lab04/#q5-store-digits">原题示例</a></p>
 <h2 id="Q6-凑出总和（选做）" tabindex="-1">Q6 凑出总和（选做）</h2>
 <p>实现 <code>linked_sum(s, total)</code>。链表里都是正整数，每个数可以用多次。返回凑出 <code>total</code> 的组合数，同一组合换个顺序只算一次。</p>
-<p>单题测试　<code>python3 mograde.py test 6</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab04/#q6-linked-sum">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 6</code> · <a href="https://cs61a.org/fa26/labs/lab04/#q6-linked-sum">原题示例</a></p>
 <h2 id="Q7-最大配对和（选做）" tabindex="-1">Q7 最大配对和（选做）</h2>
 <p>从链表中选若干对相邻元素。两对之间至少要留一个没选的元素，配对顺序和原来一致。实现 <code>max_pair_sum(s)</code>，返回这些配对里所有数字之和的最大值。</p>
-<p>单题测试　<code>python3 mograde.py test 7</code></p>
-<p><a href="https://cs61a.org/fa26/labs/lab04/#q7-max-pair-sum">查看英文题目和示例</a></p>
+<p>单题测试　<code>python3 mograde.py test 7</code> · <a href="https://cs61a.org/fa26/labs/lab04/#q7-max-pair-sum">原题示例</a></p>
 <h2 id="测试整份-Lab" tabindex="-1">测试整份 Lab</h2>
-<p>保存文件，在 <code>lab04</code> 目录打开终端。本地测试用 Python 3.12 或更高版本，不用登录。</p>
+<p>在 <code>lab04</code> 目录打开终端，保存代码后运行下面的命令。去掉 <code>--all</code> 就只跑必做题。原题里的交互题要先用 <code>unlock</code> 答完，加测可以直接跑。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>这条命令也会测选做的 Q6、Q7。只做必做题的话，把测试和提交命令里的 <code>--all</code> 去掉就好。</p>
-<p>猜输出的题要先用 <code>unlock</code> 作答。没答完的题会列出来提醒你，已经跑完的其他题可以照常提交。</p>
-<h2 id="记到-MoGrade" tabindex="-1">记到 MoGrade</h2>
-<p>如果你做 HW 时已经登录过，直接用原来的密钥就行。第一次提交，先运行 <code>python3 mograde.py login</code>，用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab04#key">MoGrade</a>，把生成的密钥粘贴到终端。</p>
-<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 206 个加测点。删掉第一项或越界的一项以后，原来的链表还在吗？加测也会检查相邻配对时有没有留出间隔。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>提交时会重新跑一遍测试，只上传每个测试点的通过情况。打开 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab04#history">Lab 04 的测评记录</a>，可以按题查看结果。</p>
+<p>只想测 Q2，用 <code>python3 mograde.py test 2 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab04#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-lab04&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-lab03/index.html"><small>上一篇</small>Lab 03 · 列表与递归</a><a href="../../courses/cs61a-lab05/index.html"><small>下一篇</small>Lab 05 · 树</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E8%AF%BB%E6%87%82%E9%93%BE%E8%A1%A8">Q1 读懂链表</a><a href="#Q2-%E6%9B%BF%E6%8D%A2%E5%85%83%E7%B4%A0">Q2 替换元素</a><a href="#Q3-%E5%8E%BB%E6%8E%89%E4%B8%80%E9%A1%B9">Q3 去掉一项</a><a href="#Q4-%E9%9A%94%E9%A1%B9%E6%89%93%E5%8D%B0">Q4 隔项打印</a><a href="#Q5-%E7%94%A8%E9%93%BE%E8%A1%A8%E5%AD%98%E6%95%B0%E5%AD%97">Q5 用链表存数字</a><a href="#Q6-%E5%87%91%E5%87%BA%E6%80%BB%E5%92%8C%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q6 凑出总和（选做）</a><a href="#Q7-%E6%9C%80%E5%A4%A7%E9%85%8D%E5%AF%B9%E5%92%8C%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q7 最大配对和（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#%E8%AE%B0%E5%88%B0-MoGrade">记到 MoGrade</a>
+    <a href="#Q1-%E8%AF%BB%E6%87%82%E9%93%BE%E8%A1%A8">Q1 读懂链表</a><a href="#Q2-%E6%9B%BF%E6%8D%A2%E5%85%83%E7%B4%A0">Q2 替换元素</a><a href="#Q3-%E5%8E%BB%E6%8E%89%E4%B8%80%E9%A1%B9">Q3 去掉一项</a><a href="#Q4-%E9%9A%94%E9%A1%B9%E6%89%93%E5%8D%B0">Q4 隔项打印</a><a href="#Q5-%E7%94%A8%E9%93%BE%E8%A1%A8%E5%AD%98%E6%95%B0%E5%AD%97">Q5 用链表存数字</a><a href="#Q6-%E5%87%91%E5%87%BA%E6%80%BB%E5%92%8C%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q6 凑出总和（选做）</a><a href="#Q7-%E6%9C%80%E5%A4%A7%E9%85%8D%E5%AF%B9%E5%92%8C%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q7 最大配对和（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD-Lab">测试整份 Lab</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Lab</b>
     <a href="../../courses/cs61a-lab00/index.html" >Lab 00 · 环境配置与第一次测试</a><a href="../../courses/cs61a-lab01/index.html" >Lab 01 · 函数与控制流</a><a href="../../courses/cs61a-lab02/index.html" >Lab 02 · 高阶函数</a><a href="../../courses/cs61a-lab03/index.html" >Lab 03 · 列表与递归</a><a href="../../courses/cs61a-lab04/index.html" aria-current="page">Lab 04 · 链表</a><a href="../../courses/cs61a-lab05/index.html" >Lab 05 · 树</a><a href="../../courses/cs61a-lab06/index.html" >Lab 06 · 可变数据与类</a><a href="../../courses/cs61a-lab07/index.html" >Lab 07 · 迭代器与生成器</a><a href="../../courses/cs61a-lab08/index.html" >Lab 08 · Gleam 列表</a><a href="../../courses/cs61a-lab09/index.html" >Lab 09 · Web 应用 · 石头剪刀布</a><a href="../../courses/cs61a-lab10/index.html" >Lab 10 · SQL 查询</a><a href="../../courses/cs61a-lab11/index.html" >Lab 11 · SQL 聚合</a>
     </aside></div></main>

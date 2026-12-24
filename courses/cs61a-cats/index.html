@@ -177,30 +177,60 @@
 查看原文</a>
     </div>
     <div class="prose"><p>解压原版文件，打开 <code>cats</code> 文件夹，先从 <code>cats.py</code> 写起。把上方下载的 <code>mograde.py</code> 放到 <code>grader.json</code> 旁边。已经下载整套作业的话，直接复制 <code>Projects/mograde.py</code> 即可。</p>
-<h2 id="第一阶段-·-选段落、算速度" tabindex="-1">第一阶段 · 选段落、算速度</h2>
-<p>从 <a href="https://cs61a.org/fa26/projects/cats/#phase-1-typing">Q1–Q4</a> 开始。先按主题选出段落，再分别计算输入的准确率和每分钟词数。试试空输入、大小写不同、标点不同这几种情况，看看各题对它们的要求有什么区别。</p>
-<pre><code class="language-bash">python3 mograde.py unlock 1
-python3 mograde.py <span class="hljs-built_in">test</span> 1
-</code></pre>
-<h2 id="第二阶段-·-自动纠错" tabindex="-1">第二阶段 · 自动纠错</h2>
-<p><a href="https://cs61a.org/fa26/projects/cats/#phase-2-autocorrect">Q5–Q7</a> 要在候选词中找出合适的建议。读例子时留意候选词并列、差异超过上限、两个词长度不同这几个细节。自定义差异函数是选做扩展，原课没有为它单独列测试。</p>
-<h2 id="后半程-·-多人打字" tabindex="-1">后半程 · 多人打字</h2>
-<p><a href="https://cs61a.org/fa26/projects/cats/#phase-3-multiplayer">Q8–Q10</a> 从每个人的输入记录里算出进度、逐词用时和每个词的最快输入者。完成后可以再试试<a href="https://cs61a.org/fa26/projects/cats/#phase-4-efficiency-extra-challenge">效率挑战</a>，单独测试用 <code>python3 mograde.py test qec</code>。</p>
+<p><strong>参考资料</strong>　<a href="https://cs61a.org/fa26/projects/cats/#phase-1-typing">打字</a> · <a href="https://cs61a.org/fa26/projects/cats/#phase-2-autocorrect">纠错</a> · <a href="https://cs61a.org/fa26/projects/cats/#phase-3-multiplayer">多人模式</a> · <a href="https://cs61a.org/fa26/projects/cats/#phase-4-efficiency-extra-challenge">缓存</a></p>
+<p>遇到交互题，先用 <code>python3 mograde.py unlock 1</code> 作答，把末尾的数字换成当前题号。</p>
+<h2 id="Q1-选择段落" tabindex="-1">Q1 选择段落</h2>
+<p><code>pick</code> 只在符合条件的段落里计数，下标从 0 开始。没有对应段落时返回空字符串。</p>
+<p>单题测试　<code>python3 mograde.py test 1</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-1-1-pt">原题示例</a></p>
+<h2 id="Q2-匹配主题" tabindex="-1">Q2 匹配主题</h2>
+<p><code>about</code> 返回一个判断段落主题的函数。匹配完整单词，忽略大小写和标点。</p>
+<p>单题测试　<code>python3 mograde.py test 2</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-2-1-pt">原题示例</a></p>
+<h2 id="Q3-准确率" tabindex="-1">Q3 准确率</h2>
+<p><code>accuracy</code> 按位置比对单词，分母用实际输入的词数。别忘了两边都为空的情况。</p>
+<p>单题测试　<code>python3 mograde.py test 3</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-3-2-pt">原题示例</a></p>
+<h2 id="Q4-打字速度" tabindex="-1">Q4 打字速度</h2>
+<p>用 <code>wpm</code> 把打字速度换算成每分钟词数。每 5 个字符算一个词，空格也算字符。</p>
+<p>单题测试　<code>python3 mograde.py test 4</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-4-1-pt">原题示例</a></p>
+<h2 id="Q5-自动纠错" tabindex="-1">Q5 自动纠错</h2>
+<p><code>autocorrect</code> 选差异最小的候选词。并列时取最先出现的，超过上限就保留原词。</p>
+<p>单题测试　<code>python3 mograde.py test 5</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-5-2-pt">原题示例</a></p>
+<h2 id="Q6-替换距离" tabindex="-1">Q6 替换距离</h2>
+<p><code>furry_fixes</code> 只考虑对应位置上的字母替换和长度差。超过 <code>limit</code> 时可以提前停。</p>
+<p>单题测试　<code>python3 mograde.py test 6</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-6-3-pt">原题示例</a></p>
+<h2 id="Q7-编辑距离" tabindex="-1">Q7 编辑距离</h2>
+<p>给 <code>minimum_mewtations</code> 加上插入和删除两种操作，求最少需要多少步。</p>
+<p>单题测试　<code>python3 mograde.py test 7</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-7-3-pt">原题示例</a></p>
+<h2 id="Q8-报告进度" tabindex="-1">Q8 报告进度</h2>
+<p><code>report_progress</code> 只统计从头连续打对的部分，把用户编号和进度一起交给 <code>upload</code>。</p>
+<p>单题测试　<code>python3 mograde.py test 8</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-8-2-pt">原题示例</a></p>
+<h2 id="Q9-逐词用时" tabindex="-1">Q9 逐词用时</h2>
+<p><code>time_per_word</code> 接收每位玩家的时间戳，返回每个单词分别用了多久。</p>
+<p>单题测试　<code>python3 mograde.py test 9</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-9-1-pt">原题示例</a></p>
+<h2 id="Q10-最快输入" tabindex="-1">Q10 最快输入</h2>
+<p>用 <code>fastest_words</code> 把每个词分给用时最短的玩家。平局归编号较小的那位，保留单词顺序。</p>
+<p>单题测试　<code>python3 mograde.py test 10</code> · <a href="https://cs61a.org/fa26/projects/cats/#problem-10-3-pt">原题示例</a></p>
+<h2 id="QEC-缓存距离（选做）" tabindex="-1">QEC 缓存距离（选做）</h2>
+<p>在 <code>memo_diff</code> 里缓存已经比较过的词对。再次遇到它们时，先看看旧的 <code>limit</code> 是否够用。</p>
+<p>单题测试　<code>python3 mograde.py test ec</code> · <a href="https://cs61a.org/fa26/projects/cats/#optional-problem-ec-0-pt">原题示例</a></p>
 <h2 id="测试整个项目" tabindex="-1">测试整个项目</h2>
-<p>用 Python 3.12 或更高版本，在 <code>cats</code> 目录打开终端。带交互题的部分，先用 <code>python3 mograde.py unlock 题号</code> 按提示作答。未答完的题会暂时跳过。</p>
+<p>在 <code>cats</code> 目录打开终端，保存代码后运行下面的命令。去掉 <code>--all</code> 就只跑必做题。原题里的交互题要先用 <code>unlock</code> 答完，加测可以直接跑。</p>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>去掉 <code>--all</code> 就只测必做题。</p>
-<h2 id="保存测评记录" tabindex="-1">保存测评记录</h2>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>。HW、Lab 和项目共用同一个账号和密钥。如果已经登录，直接运行下面两条命令。</p>
-<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
-python3 mograde.py status
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 352 个加测点。试试空输入、两个单词的纠错距离相同，或两个人打字用时相同的情况。选做题还会检查缓存有没有被重复使用。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
 </code></pre>
-<p>提交会重新运行本地测试，只记录每项是否通过。可以在<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-cats#history">我的测评记录</a>回看结果。MoGrade 不会把代码交给 Gradescope。</p>
+<p>只想测 Q1，用 <code>python3 mograde.py test 1 --extra</code>。想看报错细节，可以加 <code>--verbose</code>。</p>
+<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
+<p>第一次提交前先运行 <code>python3 mograde.py login</code>。已经登录过就直接提交，两份成绩分开记。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>提交时会在本机重新测试，只上传各项是否通过。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-cats#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-cats&amp;track=extra#history">加测记录</a>就能回看结果。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-hog/index.html"><small>上一篇</small>Project 1 · Hog</a><a href="../../courses/cs61a-ants/index.html"><small>下一篇</small>Project 3 · Ants</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5-%C2%B7-%E9%80%89%E6%AE%B5%E8%90%BD%E3%80%81%E7%AE%97%E9%80%9F%E5%BA%A6">第一阶段 · 选段落、算速度</a><a href="#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5-%C2%B7-%E8%87%AA%E5%8A%A8%E7%BA%A0%E9%94%99">第二阶段 · 自动纠错</a><a href="#%E5%90%8E%E5%8D%8A%E7%A8%8B-%C2%B7-%E5%A4%9A%E4%BA%BA%E6%89%93%E5%AD%97">后半程 · 多人打字</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE">测试整个项目</a><a href="#%E4%BF%9D%E5%AD%98%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95">保存测评记录</a>
+    <a href="#Q1-%E9%80%89%E6%8B%A9%E6%AE%B5%E8%90%BD">Q1 选择段落</a><a href="#Q2-%E5%8C%B9%E9%85%8D%E4%B8%BB%E9%A2%98">Q2 匹配主题</a><a href="#Q3-%E5%87%86%E7%A1%AE%E7%8E%87">Q3 准确率</a><a href="#Q4-%E6%89%93%E5%AD%97%E9%80%9F%E5%BA%A6">Q4 打字速度</a><a href="#Q5-%E8%87%AA%E5%8A%A8%E7%BA%A0%E9%94%99">Q5 自动纠错</a><a href="#Q6-%E6%9B%BF%E6%8D%A2%E8%B7%9D%E7%A6%BB">Q6 替换距离</a><a href="#Q7-%E7%BC%96%E8%BE%91%E8%B7%9D%E7%A6%BB">Q7 编辑距离</a><a href="#Q8-%E6%8A%A5%E5%91%8A%E8%BF%9B%E5%BA%A6">Q8 报告进度</a><a href="#Q9-%E9%80%90%E8%AF%8D%E7%94%A8%E6%97%B6">Q9 逐词用时</a><a href="#Q10-%E6%9C%80%E5%BF%AB%E8%BE%93%E5%85%A5">Q10 最快输入</a><a href="#QEC-%E7%BC%93%E5%AD%98%E8%B7%9D%E7%A6%BB%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">QEC 缓存距离（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE">测试整个项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · Project</b>
     <a href="../../courses/cs61a-hog/index.html" >Project 1 · Hog</a><a href="../../courses/cs61a-cats/index.html" aria-current="page">Project 2 · Cats</a><a href="../../courses/cs61a-ants/index.html" >Project 3 · Ants</a><a href="../../courses/cs61a-animator/index.html" >Project 4 · Animator · Gleam</a><a href="../../courses/cs61a-animator-ts/index.html" >Project 4 · Animator · TypeScript</a>
     </aside></div></main>
