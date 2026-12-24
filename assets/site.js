@@ -7,7 +7,7 @@ const dialog = $('dialog')
 const input = $('dialog input')
 const base = document.body.dataset.base
 
-// 优先建议保存到桌面，其他浏览器仍然使用普通下载链接。
+// Suggest the desktop when the browser supports a file picker.
 const homework = $('[data-homework]')
 if (homework && typeof window.showSaveFilePicker === 'function') {
   const status = $('[data-download-status]')
@@ -45,7 +45,7 @@ if (homework && typeof window.showSaveFilePicker === 'function') {
   })
 }
 
-// GitHub 的原始文件可能会在浏览器内显示为纯文本。
+// Browsers may display raw GitHub files as plain text.
 const notebook = $('[data-notebook-download]')
 if (notebook) {
   notebook.addEventListener('click', async (event) => {
@@ -188,4 +188,35 @@ for (const code of all('pre code')) {
     }, 2000)
   }
   code.before(button)
+}
+
+
+// Keep course links shareable and preserve the selected list on back navigation.
+const subjects = $('.subjects')
+if (subjects) {
+  const tabs = all('[data-topic]')
+  const grades = $('[data-course-grade]')
+  function showTopic() {
+    const selected = tabs.find((tab) => tab.hash === location.hash) || tabs[0]
+    for (const tab of tabs) {
+      if (tab === selected) tab.setAttribute('aria-current', 'location')
+      else tab.removeAttribute('aria-current')
+    }
+    const url = new URL(grades.href)
+    url.searchParams.set('hw', selected.dataset.topic === 'lab' ? 'cs61a-lab00' : 'cs61a-hw01')
+    grades.href = url.href
+    for (const list of all('[data-list]')) list.hidden = list.dataset.list !== selected.dataset.topic
+  }
+  for (const tab of tabs) {
+    tab.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (location.hash !== tab.hash) history.pushState(null, '', tab.hash)
+      showTopic()
+    })
+  }
+  subjects.classList.add('enhanced')
+  window.addEventListener('hashchange', showTopic)
+  window.addEventListener('popstate', showTopic)
+  showTopic()
 }
