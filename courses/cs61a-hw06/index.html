@@ -123,7 +123,7 @@
   <path d="m7 10 5 5 5-5" />
 </svg>
 下载本次作业</a>
-    <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw06" target="_blank" rel="noopener"><svg aria-hidden="true"
+    <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw06#history" target="_blank" rel="noopener"><svg aria-hidden="true"
   class="lucide lucide-clipboard-check"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -139,22 +139,27 @@
   <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
   <path d="m9 14 2 2 4-4" />
 </svg>
-MoGrade 测评</a>
-    <a href="../../assets/downloads/CS61A-fa26.zip" download="CS61A-fa26.zip">下载整套</a>
+测评记录</a>
+    <a href="https://cs61a.org/fa26/hw/hw06/" target="_blank" rel="noopener"><svg aria-hidden="true"
+  class="lucide lucide-external-link"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p><a href="https://cs61a.org/fa26/hw/hw06/">UC Berkeley · 2026 秋季原题</a> · 非官方中文自学版</p>
-<p>打开 <code>CSer/Lectures/CS61A/hw06</code>，在 <code>hw06.py</code> 里写代码。使用 Python 3.12 或更新版本运行测评工具。作业包内含课程测试环境。</p>
-<details><summary>本地测试与命令行提交</summary>
-<p>在作业目录打开终端。只想看本地结果，运行第一行即可。首次提交时用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw06#key">MoGrade</a>，生成 CS 61A 密钥，在终端的隐藏输入框中粘贴。九份作业共用，30 天有效。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> 2
-python3 mograde.py login
-python3 mograde.py submit 2
-python3 mograde.py status
-</code></pre>
-<p>把数字换成题号。省略题号测全部必做编程题，<code>--all</code> 包含选做题。提交会重新运行测试，只回传检查点结果。即使部分失败也会记录。课程原有面试、问卷和 Gradescope 提交不在自测范围内。</p>
-</details>
-<p><a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw06&amp;track=extra">MoGrade 加测 · 289 个检查点</a>覆盖提现次数与限额、出牌顺序和猫的状态。在本机运行 <code>python3 mograde.py test --extra</code>，用 <code>python3 mograde.py submit --extra</code> 单独记录成绩。两条命令都可以加 <code>--all</code> 包含选做题。</p>
-<p><a href="https://composingprograms.com/3ed/object-oriented-programming/">教材 2.5</a></p>
+    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61A/hw06</code>，打开 <code>hw06.py</code>。自学的话，跳过问卷，直接从 Q2 开始就好。</p>
+<p><strong>参考资料</strong>　<a href="https://composingprograms.com/3ed/object-oriented-programming/">教材 2.5 面向对象编程</a></p>
 <h2 id="Q1-期中反馈" tabindex="-1">Q1 期中反馈</h2>
 <p>原课要求填写期中反馈表，并把完成后显示的口令以字符串形式填入 <code>passphrase</code>。这是原课学生的反馈环节，自学时保留占位符即可。MoGrade 不测试此题，也不收集口令。</p>
 <h2 id="Q2-免费提现" tabindex="-1">Q2 免费提现</h2>
@@ -163,12 +168,12 @@ python3 mograde.py status
 <li>编写 <code>time_to_retire(amount)</code>。每年年末按当时余额乘以利率计算利息，再把利息计入余额。返回余额首次达到或超过 <code>amount</code> 需要的年数。调用方法不能改变账户的实际余额。</li>
 <li>实现子类 <code>FreeChecking</code>。每个账户有 <code>free_withdrawals</code> 次免费提现机会，超过次数后每次收取 <code>withdraw_fee</code>。提现失败不收费，但这次尝试仍计入已用次数。</li>
 </ol>
-<p>测试本题：<code>python3 mograde.py test 2</code></p>
+<p>单题测试　<code>python3 mograde.py test 2</code></p>
 <h2 id="Q3-黄瓜纸牌" tabindex="-1">Q3 黄瓜纸牌</h2>
 <p>牌面为正整数，没有花色。游戏 <code>Cucumber</code> 的玩家从 0 编号至 <code>players - 1</code>。每一轮 <code>Round</code> 都有一位起始玩家 <code>starter</code>，并属于一场游戏。</p>
 <p>从起始玩家开始，依编号递增的顺序各出一张牌。最后一位之后轮到 0 号。新牌面只要大于或等于之前的最高值，出牌者就取得控制权。所有人都出过一次牌后本轮结束，最后取得控制权的玩家获胜。</p>
 <p>若有人抢先出牌，或在本轮结束后出牌，该牌无效。<code>play</code> 要返回相应的错误消息，由 <code>play_round</code> 打印。补全 <code>Round</code> 类，可以按需添加实例属性。错误文本和输出格式见文件中的示例。</p>
-<p>测试本题：<code>python3 mograde.py test 3</code></p>
+<p>单题测试　<code>python3 mograde.py test 3</code></p>
 <h2 id="Q4-猫（选做）" tabindex="-1">Q4 猫（选做）</h2>
 <p>给出的 <code>Pet</code> 类有 <code>name</code> 和 <code>owner</code> 两个实例属性，以及 <code>talk</code> 方法。实现它的子类 <code>Cat</code>。</p>
 <ul>
@@ -177,13 +182,27 @@ python3 mograde.py status
 <li><code>get_hungry</code> 将饱腹值减 1。降至 0 时标记为饥饿。若调用前就已为 0，则打印 <code>&lt;名字&gt; is hungry.</code>。</li>
 <li><code>eat(food)</code> 在猫饿时把饱腹值恢复为 <code>Cat.default_fullness</code>，清除饥饿标记，并打印进食消息，例如 <code>Thomas ate a fish!</code>。猫不饿时打印 <code>&lt;名字&gt; is not hungry.</code>。</li>
 </ul>
-<p>测试本题：<code>python3 mograde.py test 4</code></p>
-<h2 id="原课提交说明" tabindex="-1">原课提交说明</h2>
-<p>原课要求完成题目并接受简短的解题面试，可使用 Preceptor 或参加答疑时间。原课对 AI 工具和提交时间有专门要求，正式选课请遵循学期官网。在 VS Code 的命令面板运行 <code>Provenance: Prepare Submission Bundle</code>，将生成的压缩包上传到 Gradescope。自学使用上面的 MoGrade 命令即可，无需课程码。</p>
+<p>单题测试　<code>python3 mograde.py test 4</code></p>
+<h2 id="测试整份作业" tabindex="-1">测试整份作业</h2>
+<p>保存好代码，在 <code>hw06</code> 目录打开终端。下面这条命令会一次测完三道编程题。本地测试用 Python 3.12 或更高版本，无需登录。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>这里也会测选做题 Q4。只想测必做题，把命令里的 <code>--all</code> 去掉就行。加测和提交时也一样。</p>
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 289 个加测点。比如 Q2 会让两个账户轮流取钱，看看它们的免费提现次数会不会互相影响。Q3 还会有人没轮到就出牌。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>想看具体是哪一步出错，在命令末尾加上 <code>--verbose</code>。原题和加测都在本机跑，成绩分开记。</p>
+<h3 id="把成绩存下来" tabindex="-1">把成绩存下来</h3>
+<p>第一次提交前，先运行 <code>python3 mograde.py login</code>。用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw06#key">MoGrade</a>，把生成的密钥粘贴到终端。已经登录过就跳过这一步。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>          <span class="hljs-comment"># 提交原题</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>  <span class="hljs-comment"># 提交加测</span>
+</code></pre>
+<p>两行可以分开跑。提交时会重新测试，只上传每个测试点的通过情况。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw06#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw06&amp;track=extra#history">加测记录</a>，可以回看每次没通过的用例。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-hw05/index.html"><small>上一篇</small>HW05 · 列表的原地修改</a><a href="../../courses/cs61a-hw07/index.html"><small>下一篇</small>HW07 · Gleam 编程</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E6%9C%9F%E4%B8%AD%E5%8F%8D%E9%A6%88">Q1 期中反馈</a><a href="#Q2-%E5%85%8D%E8%B4%B9%E6%8F%90%E7%8E%B0">Q2 免费提现</a><a href="#Q3-%E9%BB%84%E7%93%9C%E7%BA%B8%E7%89%8C">Q3 黄瓜纸牌</a><a href="#Q4-%E7%8C%AB%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q4 猫（选做）</a><a href="#%E5%8E%9F%E8%AF%BE%E6%8F%90%E4%BA%A4%E8%AF%B4%E6%98%8E">原课提交说明</a>
+    <a href="#Q1-%E6%9C%9F%E4%B8%AD%E5%8F%8D%E9%A6%88">Q1 期中反馈</a><a href="#Q2-%E5%85%8D%E8%B4%B9%E6%8F%90%E7%8E%B0">Q2 免费提现</a><a href="#Q3-%E9%BB%84%E7%93%9C%E7%BA%B8%E7%89%8C">Q3 黄瓜纸牌</a><a href="#Q4-%E7%8C%AB%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q4 猫（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E4%BD%9C%E4%B8%9A">测试整份作业</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · 程序设计入门</b>
     <a href="../../courses/higher-order/index.html" >高阶函数，把函数当作参数</a><a href="../../courses/cs61a-hw01/index.html" >HW01 · 函数</a><a href="../../courses/cs61a-hw02/index.html" >HW02 · 高阶函数</a><a href="../../courses/cs61a-hw03/index.html" >HW03 · 递归</a><a href="../../courses/cs61a-hw04/index.html" >HW04 · 递归数据</a><a href="../../courses/cs61a-hw05/index.html" >HW05 · 列表的原地修改</a><a href="../../courses/cs61a-hw06/index.html" aria-current="page">HW06 · 类与对象</a><a href="../../courses/cs61a-hw07/index.html" >HW07 · Gleam 编程</a><a href="../../courses/cs61a-hw08/index.html" >HW08 · 解释器</a><a href="../../courses/cs61a-hw09/index.html" >HW09 · SQL 查询</a><a href="../../courses/cs61a-hw10/index.html" >HW10 · 期末反馈</a>
     </aside></div></main>

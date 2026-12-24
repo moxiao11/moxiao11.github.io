@@ -123,7 +123,7 @@
   <path d="m7 10 5 5 5-5" />
 </svg>
 下载本次作业</a>
-    <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw03" target="_blank" rel="noopener"><svg aria-hidden="true"
+    <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw03#history" target="_blank" rel="noopener"><svg aria-hidden="true"
   class="lucide lucide-clipboard-check"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -139,55 +139,74 @@
   <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
   <path d="m9 14 2 2 4-4" />
 </svg>
-MoGrade 测评</a>
-    <a href="../../assets/downloads/CS61A-fa26.zip" download="CS61A-fa26.zip">下载整套</a>
+测评记录</a>
+    <a href="https://cs61a.org/fa26/hw/hw03/" target="_blank" rel="noopener"><svg aria-hidden="true"
+  class="lucide lucide-external-link"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p><a href="https://cs61a.org/fa26/hw/hw03/">UC Berkeley · 2026 秋季原题</a> · 非官方中文自学版</p>
-<p>打开 <code>CSer/Lectures/CS61A/hw03</code>，在 <code>hw03.py</code> 里写代码。使用 Python 3.12 或更新版本运行测评工具。作业包内含课程测试环境。</p>
-<details><summary>本地测试与命令行提交</summary>
-<p>在作业目录打开终端。只想看本地结果，运行第一行即可。首次提交时用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw03#key">MoGrade</a>，生成 CS 61A 密钥，在终端的隐藏输入框中粘贴。九份作业共用，30 天有效。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> 1
-python3 mograde.py login
-python3 mograde.py submit 1
-python3 mograde.py status
-</code></pre>
-<p>把数字换成题号。省略题号测全部必做编程题，<code>--all</code> 包含选做题。提交会重新运行测试，只回传检查点结果。即使部分失败也会记录。课程原有面试、问卷和 Gradescope 提交不在自测范围内。</p>
-</details>
-<p><a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw03&amp;track=extra">MoGrade 加测 · 345 个检查点</a>覆盖数位递归、硬币找零和汉诺塔的移动顺序。在本机运行 <code>python3 mograde.py test --extra</code>，用 <code>python3 mograde.py submit --extra</code> 单独记录成绩。两条命令都可以加 <code>--all</code> 包含选做题。</p>
-<p><a href="https://composingprograms.com/3ed/recursive-functions">教材 1.7</a> · <a href="https://www.youtube.com/playlist?list=PLNnP2sX3mtCw">讲解视频（可能需要校内账号）</a></p>
+    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61A/hw03</code>，打开 <code>hw03.py</code>。前五题是必做题，最后两题可以留到有空再试。</p>
+<p><strong>参考资料</strong>　<a href="https://composingprograms.com/3ed/recursive-functions">教材 1.7 递归函数</a> · <a href="https://composingprograms.com/3ed/recursive-functions#example-partitions">整数拆分的例子</a></p>
 <h2 id="Q1-数一数有几个-8" tabindex="-1">Q1 数一数有几个 8</h2>
 <p>实现递归函数 <code>num_eights(n)</code>，统计正整数 <code>n</code> 中数字 8 出现的次数。不要使用赋值语句或循环。可以定义辅助函数，但辅助函数也要遵守这个限制。</p>
-<p>测试本题：<code>python3 mograde.py test 1</code></p>
+<p>单题测试　<code>python3 mograde.py test 1</code></p>
 <h2 id="Q2-数位距离" tabindex="-1">Q2 数位距离</h2>
 <p>正整数的数位距离等于相邻两位之差的绝对值之和。61 的距离为 5。71253 的距离为 <code>6 + 1 + 3 + 2 = 12</code>。一位数没有相邻数位，距离为 0。用递归实现 <code>digit_distance(n)</code>。</p>
-<p>测试本题：<code>python3 mograde.py test 2</code></p>
+<p>单题测试　<code>python3 mograde.py test 2</code></p>
 <h2 id="Q3-交错求和" tabindex="-1">Q3 交错求和</h2>
 <p>编写 <code>interleaved_sum(n, f_odd, f_even)</code>。对 1 到 <code>n</code>（含两端）之间的奇数调用 <code>f_odd</code>，对偶数调用 <code>f_even</code>，返回所有结果之和。例如，奇数取原值、偶数取平方且 <code>n = 5</code> 时，结果为 <code>1 + 4 + 3 + 16 + 5 = 29</code>。</p>
 <p>不能使用循环，也不能直接判断奇偶性，包括取余或把整除和乘法结合起来。从已知的奇数 1 出发。可以定义从奇数 <code>k</code> 算到 <code>n</code> 的辅助函数，也可以使用相互递归。</p>
-<p>测试本题：<code>python3 mograde.py test 3</code></p>
+<p>单题测试　<code>python3 mograde.py test 3</code></p>
 <h2 id="Q4-硬币找零" tabindex="-1">Q4 硬币找零</h2>
 <p>给定正整数 <code>total</code>，使用面额为 1、5、10、25 美分的硬币，能组合出多少种总额恰好为 <code>total</code> 的方案？硬币摆放顺序不影响方案。</p>
 <p>例如，15 美分可以用 15 枚一分、10 枚一分加一枚五分、5 枚一分加两枚五分、5 枚一分加一枚十分、3 枚五分，或一枚五分加一枚十分凑出，共 6 种。</p>
 <p>用树递归实现 <code>count_coins(total)</code>，不能使用循环。使用给出的 <code>next_smaller_coin</code> 获取下一种更小的面额。没有更小面额时它返回 <code>None</code>。可参考课堂的整数划分问题，需要传递多个状态时可以定义辅助函数。</p>
-<p>测试本题：<code>python3 mograde.py test 4</code></p>
+<p>单题测试　<code>python3 mograde.py test 4</code></p>
 <h2 id="Q5-最大子序列" tabindex="-1">Q5 最大子序列</h2>
 <p>从整数 <code>n</code> 的数位中按原顺序选取至多 <code>t</code> 位，返回能组成的最大整数。数位可以不连续，例如 124 和 245 都是 12345 的子序列。用递归实现 <code>max_subseq(n, t)</code>。</p>
 <p>提示：分别考虑使用个位和舍弃个位两种情况。使用时要减少一个可用名额，舍弃时名额不变。比较这两种情况的结果。</p>
-<p>测试本题：<code>python3 mograde.py test 5</code></p>
+<p>单题测试　<code>python3 mograde.py test 5</code></p>
 <h2 id="Q6-汉诺塔（选做）" tabindex="-1">Q6 汉诺塔（选做）</h2>
 <p>三根杆子编号为 1、2、3。起始杆上有 <code>n</code> 个大小不同的圆盘，上小下大。把整摞圆盘移到目标杆上。每次只能移动一个盘，只能拿起杆顶的盘，且不能把大盘放在小盘上。</p>
 <p>实现 <code>move_stack(n, start, end)</code>，按顺序调用 <code>print_move(origin, destination)</code> 打印移动步骤，不必收集返回值。先在纸上试几种盘数。处理最底下的盘之前，想想如何把上面的盘暂时移到第三根杆上。</p>
-<p>测试本题：<code>python3 mograde.py test 6</code></p>
+<p>单题测试　<code>python3 mograde.py test 6</code></p>
 <h2 id="Q7-匿名阶乘（选做）" tabindex="-1">Q7 匿名阶乘（选做）</h2>
 <p>普通递归函数能在函数体里按名字调用自身。现在请在 <code>make_anonymous_factorial</code> 中写一个表达式，返回能够计算阶乘的匿名函数。</p>
 <p>只用调用表达式、条件表达式和 <code>lambda</code> 表达式。不要通过赋值或 <code>def</code> 给递归函数命名，也不能在返回表达式中引用 <code>make_anonymous_factorial</code>。所需的运算函数只有 <code>operator</code> 中的 <code>sub</code> 和 <code>mul</code>。想一想，还有什么办法能让一个名字指向某个值？</p>
-<p>测试本题：<code>python3 mograde.py test 7</code></p>
-<h2 id="原课提交说明" tabindex="-1">原课提交说明</h2>
-<p>原课要求完成题目并接受简短的解题面试，可使用 Preceptor 或参加答疑时间。原课对 AI 工具和提交时间有专门要求，正式选课请遵循学期官网。在 VS Code 的命令面板运行 <code>Provenance: Prepare Submission Bundle</code>，将生成的压缩包上传到 Gradescope。自学使用上面的 MoGrade 命令即可，无需课程码。</p>
+<p>单题测试　<code>python3 mograde.py test 7</code></p>
+<h2 id="测试整份作业" tabindex="-1">测试整份作业</h2>
+<p>保存好代码，在 <code>hw03</code> 目录打开终端。下面这条命令会一次测完七道题。本地测试用 Python 3.12 或更高版本，无需登录。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>这里也会测选做题 Q6 和 Q7。只想测必做题，把命令里的 <code>--all</code> 去掉就行。加测和提交时也一样。</p>
+<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
+<p>这次有 345 个加测点。比如 Q5 会把能保留的位数设成 0。要是你做了汉诺塔，加测还会照着你的输出把盘子挪一遍，看看每一步能不能走。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>
+</code></pre>
+<p>想看具体是哪一步出错，在命令末尾加上 <code>--verbose</code>。原题和加测都在本机跑，成绩分开记。</p>
+<h3 id="把成绩存下来" tabindex="-1">把成绩存下来</h3>
+<p>第一次提交前，先运行 <code>python3 mograde.py login</code>。用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw03#key">MoGrade</a>，把生成的密钥粘贴到终端。已经登录过就跳过这一步。</p>
+<pre><code class="language-bash">python3 mograde.py submit <span class="hljs-attr">--all</span>          <span class="hljs-comment"># 提交原题</span>
+python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hljs-attr">--all</span>  <span class="hljs-comment"># 提交加测</span>
+</code></pre>
+<p>两行可以分开跑。提交时会重新测试，只上传每个测试点的通过情况。点开<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw03#history">原题记录</a>或<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw03&amp;track=extra#history">加测记录</a>，可以回看每次没通过的用例。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61a-hw02/index.html"><small>上一篇</small>HW02 · 高阶函数</a><a href="../../courses/cs61a-hw04/index.html"><small>下一篇</small>HW04 · 递归数据</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E6%95%B0%E4%B8%80%E6%95%B0%E6%9C%89%E5%87%A0%E4%B8%AA-8">Q1 数一数有几个 8</a><a href="#Q2-%E6%95%B0%E4%BD%8D%E8%B7%9D%E7%A6%BB">Q2 数位距离</a><a href="#Q3-%E4%BA%A4%E9%94%99%E6%B1%82%E5%92%8C">Q3 交错求和</a><a href="#Q4-%E7%A1%AC%E5%B8%81%E6%89%BE%E9%9B%B6">Q4 硬币找零</a><a href="#Q5-%E6%9C%80%E5%A4%A7%E5%AD%90%E5%BA%8F%E5%88%97">Q5 最大子序列</a><a href="#Q6-%E6%B1%89%E8%AF%BA%E5%A1%94%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q6 汉诺塔（选做）</a><a href="#Q7-%E5%8C%BF%E5%90%8D%E9%98%B6%E4%B9%98%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q7 匿名阶乘（选做）</a><a href="#%E5%8E%9F%E8%AF%BE%E6%8F%90%E4%BA%A4%E8%AF%B4%E6%98%8E">原课提交说明</a>
+    <a href="#Q1-%E6%95%B0%E4%B8%80%E6%95%B0%E6%9C%89%E5%87%A0%E4%B8%AA-8">Q1 数一数有几个 8</a><a href="#Q2-%E6%95%B0%E4%BD%8D%E8%B7%9D%E7%A6%BB">Q2 数位距离</a><a href="#Q3-%E4%BA%A4%E9%94%99%E6%B1%82%E5%92%8C">Q3 交错求和</a><a href="#Q4-%E7%A1%AC%E5%B8%81%E6%89%BE%E9%9B%B6">Q4 硬币找零</a><a href="#Q5-%E6%9C%80%E5%A4%A7%E5%AD%90%E5%BA%8F%E5%88%97">Q5 最大子序列</a><a href="#Q6-%E6%B1%89%E8%AF%BA%E5%A1%94%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q6 汉诺塔（选做）</a><a href="#Q7-%E5%8C%BF%E5%90%8D%E9%98%B6%E4%B9%98%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q7 匿名阶乘（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E4%BD%9C%E4%B8%9A">测试整份作业</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
     <b>CS 61A · 程序设计入门</b>
     <a href="../../courses/higher-order/index.html" >高阶函数，把函数当作参数</a><a href="../../courses/cs61a-hw01/index.html" >HW01 · 函数</a><a href="../../courses/cs61a-hw02/index.html" >HW02 · 高阶函数</a><a href="../../courses/cs61a-hw03/index.html" aria-current="page">HW03 · 递归</a><a href="../../courses/cs61a-hw04/index.html" >HW04 · 递归数据</a><a href="../../courses/cs61a-hw05/index.html" >HW05 · 列表的原地修改</a><a href="../../courses/cs61a-hw06/index.html" >HW06 · 类与对象</a><a href="../../courses/cs61a-hw07/index.html" >HW07 · Gleam 编程</a><a href="../../courses/cs61a-hw08/index.html" >HW08 · 解释器</a><a href="../../courses/cs61a-hw09/index.html" >HW09 · SQL 查询</a><a href="../../courses/cs61a-hw10/index.html" >HW10 · 期末反馈</a>
     </aside></div></main>
