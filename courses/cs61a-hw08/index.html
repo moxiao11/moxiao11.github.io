@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW08 · 解释器 · Moxiao 的 CS 手记</title>
+<meta name="description" content="Moxiao 的校内与自学课程笔记、大学生活、比赛分享和科研经历。">
+<link rel="icon" href="../../assets/plane.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-base="../../">
+<header class="top"><div class="wrap bar">
+<a href="../../index.html" class="brand"><img width="36" height="36" alt="" src="../../assets/plane.svg">Moxiao</a>
+<nav id="nav" aria-label="主导航"><a href="../../campus/hello/index.html" >前言</a><a href="../../courses/index.html" aria-current="page">课程学习</a><a href="../../campus/index.html" >生活分享</a><a href="../../contests/index.html" >比赛分享</a><a href="../../research/index.html" >科研经历</a><a href="../../about/index.html" >关于我</a></nav>
+<div class="tools">
+<button id="search" aria-label="搜索文章"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>搜索文章</span><kbd>Ctrl K</kbd></button>
+<button id="theme" aria-label="切换深色模式"><svg aria-hidden="true"
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</button>
+<a class="github" href="https://github.com/moxiao11" aria-label="Moxiao 的 GitHub" target="_blank" rel="noopener"><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-mark-github" aria-hidden="true" data-component="Octicon"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button>
+</div></div></header>
+<main class="wrap"><div class="reader"><article>
+    <div class="crumb"><a href="../../courses/cs61a/index.html">CS 61A · 程序设计入门</a><svg aria-hidden="true"
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</div>
+    <h1>HW08 · 解释器</h1><div class="meta">Moxiao<i></i>2026-12-24<i></i>自学课程</div>
+    <div class="actions notebook-links berkeley-links">
+    <a class="primary" href="../../assets/downloads/CS61A-hw08.zip" download="CS61A-hw08.zip" data-homework><svg aria-hidden="true"
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+下载本次作业</a>
+    <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw08" target="_blank" rel="noopener"><svg aria-hidden="true"
+  class="lucide lucide-clipboard-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" />
+</svg>
+MoGrade 测评</a>
+    <a href="../../assets/downloads/CS61A-fa26.zip" download="CS61A-fa26.zip">下载整套</a>
+  </div><div class="notebook-files"><span data-download-status role="status"></span></div>
+    <div class="prose"><p><a href="https://cs61a.org/fa26/hw/hw08/">UC Berkeley · 2026 秋季原题</a> · 非官方中文自学版</p>
+<p>打开 <code>CSer/Lectures/CS61A/hw08</code>，在 <code>src/hw08.gleam</code> 里写代码。使用 Python 3.12 或更新版本运行测评工具。本次另需安装 Node.js 和 Gleam 1.14 或更新版本。</p>
+<details><summary>本地测试与命令行提交</summary>
+<p>在作业目录打开终端。只想看本地结果，运行第一行即可。首次提交时用 GitHub 登录 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61a-hw08#key">MoGrade</a>，生成 CS 61A 密钥，在终端的隐藏输入框中粘贴。九份作业共用，30 天有效。</p>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> 1
+python3 mograde.py login
+python3 mograde.py submit 1
+python3 mograde.py status
+</code></pre>
+<p>把数字换成题号。省略题号测全部必做编程题，<code>--all</code> 包含选做题。提交会重新运行测试，只回传检查点结果。即使部分失败也会记录。课程原有面试、问卷和 Gradescope 提交不在自测范围内。</p>
+</details>
+<p>在 <code>src/hw08.gleam</code> 里实现一个算术表达式解释器。表达式 <code>Expr</code> 有三种形式，分别是变量 <code>Var</code>、整数 <code>N</code> 和二元运算 <code>Binary</code>。变量名是从 a 到 z 的单个小写字母。二元运算按运算符、左表达式、右表达式的顺序存储。</p>
+<p>例如，<code>x * (2 + 3)</code> 在程序中表示为 <code>Binary(Mul, Var(&quot;x&quot;), Binary(Add, N(2), N(3)))</code>。已给出的 <code>symbol</code> 返回运算符的符号，<code>calculate</code> 对两个整数执行指定运算。</p>
+<h2 id="Q1-表达式转字符串" tabindex="-1">Q1 表达式转字符串</h2>
+<p>实现 <code>to_string(expr)</code>。每个二元运算都要加一对括号，即使按运算优先级可以省略。运算符两边各保留一个空格。上面的例子应输出 <code>(x * (2 + 3))</code>。</p>
+<p>提示：用 <code>int.to_string</code> 把整数转为字符串，用 <code>&lt;&gt;</code> 拼接字符串，并复用 <code>symbol</code>。</p>
+<p>测试本题：<code>python3 mograde.py test 1</code></p>
+<h2 id="Q2-表达式求值" tabindex="-1">Q2 表达式求值</h2>
+<p>实现 <code>eval</code>。参数 <code>bindings</code> 是一个 <code>Dict(String, Int)</code>，记录变量名和对应的整数。求值成功时返回 <code>Ok(value)</code>。遇到没有绑定的变量时，返回 <code>Error(NameNotFound(name))</code>。</p>
+<p>二元运算的框架已给出。分别求左右表达式的值，同时匹配两边的结果，任何一边出错都要传递错误。补齐数字、变量和二元运算的处理。注意 <code>dict.get</code> 找不到键时返回 <code>Error(Nil)</code>。</p>
+<p>测试本题：<code>python3 mograde.py test 2</code></p>
+<h2 id="Q3-构造函数" tabindex="-1">Q3 构造函数</h2>
+<p><code>UserFn</code> 保存形式参数列表和表示函数体的表达式。例如，<code>fn(x, y) { 2 * y - x }</code> 有两个形参，函数体是 <code>2 * y - x</code>。</p>
+<p><code>make_fn</code> 只接受合法函数。形参不能重复，函数体中用到的变量都必须是形参。否则返回列出问题名称的 <code>FnError</code>。</p>
+<ol>
+<li><code>find_duplicates</code> 找出参数列表中出现超过一次的名称。</li>
+<li><code>find_unbound</code> 找出表达式里没有出现在形参列表中的变量。</li>
+<li>若两者均未发现问题，补全 <code>make_fn</code>，成功返回构造出的函数。</li>
+</ol>
+<p>两个辅助函数都可以返回重复名称，<code>make_fn</code> 会去重。可用 <code>list.contains</code> 检查成员关系，用 <code>list.append</code> 连接两个列表。</p>
+<p>测试本题：<code>python3 mograde.py test 3</code></p>
+<h2 id="Q4-应用函数" tabindex="-1">Q4 应用函数</h2>
+<p>实现 <code>apply</code>，传入一个 <code>UserFn</code> 和一列整数实参。参数个数不匹配时，返回 <code>WrongArgumentCount</code> 错误，按顺序给出期望数和实际数。否则将每个形参绑定到相同位置的实参，调用 <code>eval</code> 对函数体求值。</p>
+<p>若直接构造的函数含未绑定变量，传递 <code>NameNotFound</code> 错误。提示：<code>list.zip</code> 可以按位置配对，<code>dict.from_list</code> 可以将键值对列表转成字典。</p>
+<p>测试本题：<code>python3 mograde.py test 4</code></p>
+<h2 id="可选体验-·-计算器" tabindex="-1">可选体验 · 计算器</h2>
+<p>完成四题后运行 <code>gleam run -m repl</code>。输入算术表达式，也可以尝试 <code>fn(x, y) { 2 * y - x }(3, 5)</code>。函数调用的结果可以参与其他运算或作为实参。函数体只支持算术表达式，不支持嵌套调用或函数定义。变量只能出现在函数体中，且必须为形参。</p>
+<p>负数写成 <code>0 - 4</code>。除法只保留整数部分，除以零得到 0。输入 <code>exit</code> 或按 Ctrl+D 退出。</p>
+<h2 id="原课提交说明" tabindex="-1">原课提交说明</h2>
+<p>原课要求完成题目并接受简短的解题面试，可使用 Preceptor 或参加答疑时间。原课对 AI 工具和提交时间有专门要求，正式选课请遵循学期官网。在 VS Code 的命令面板运行 <code>Provenance: Prepare Submission Bundle</code>，将生成的压缩包上传到 Gradescope。自学使用上面的 MoGrade 命令即可，无需课程码。</p>
+</div>
+    <div class="adjacent"><a href="../../courses/cs61a-hw07/index.html"><small>上一篇</small>HW07 · Gleam 编程</a><a href="../../courses/cs61a-hw09/index.html"><small>下一篇</small>HW09 · SQL 查询</a></div></article>
+    <aside class="toc"><b>本页目录</b>
+    <a href="#Q1-%E8%A1%A8%E8%BE%BE%E5%BC%8F%E8%BD%AC%E5%AD%97%E7%AC%A6%E4%B8%B2">Q1 表达式转字符串</a><a href="#Q2-%E8%A1%A8%E8%BE%BE%E5%BC%8F%E6%B1%82%E5%80%BC">Q2 表达式求值</a><a href="#Q3-%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0">Q3 构造函数</a><a href="#Q4-%E5%BA%94%E7%94%A8%E5%87%BD%E6%95%B0">Q4 应用函数</a><a href="#%E5%8F%AF%E9%80%89%E4%BD%93%E9%AA%8C-%C2%B7-%E8%AE%A1%E7%AE%97%E5%99%A8">可选体验 · 计算器</a><a href="#%E5%8E%9F%E8%AF%BE%E6%8F%90%E4%BA%A4%E8%AF%B4%E6%98%8E">原课提交说明</a>
+    <b>CS 61A · 程序设计入门</b>
+    <a href="../../courses/higher-order/index.html" >高阶函数，把函数当作参数</a><a href="../../courses/cs61a-hw01/index.html" >HW01 · 函数</a><a href="../../courses/cs61a-hw02/index.html" >HW02 · 高阶函数</a><a href="../../courses/cs61a-hw03/index.html" >HW03 · 递归</a><a href="../../courses/cs61a-hw04/index.html" >HW04 · 递归数据</a><a href="../../courses/cs61a-hw05/index.html" >HW05 · 列表的原地修改</a><a href="../../courses/cs61a-hw06/index.html" >HW06 · 类与对象</a><a href="../../courses/cs61a-hw07/index.html" >HW07 · Gleam 编程</a><a href="../../courses/cs61a-hw08/index.html" aria-current="page">HW08 · 解释器</a><a href="../../courses/cs61a-hw09/index.html" >HW09 · SQL 查询</a><a href="../../courses/cs61a-hw10/index.html" >HW10 · 期末反馈</a>
+    </aside></div></main>
+<footer class="wrap">© 2026 Moxiao<a href="#" aria-label="返回顶部">回到顶部 <svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</a></footer>
+<dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" placeholder="搜索栏目、文章或正文…" aria-label="搜索内容" autocomplete="off"><button aria-label="关闭搜索"><svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+<div id="results"></div></dialog>
+</body></html>
