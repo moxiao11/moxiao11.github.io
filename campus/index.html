@@ -9,10 +9,12 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/desk.css">
+<link rel="stylesheet" href="../assets/writer.css">
 
 <script defer src="../assets/radio.js"></script>
 <script defer src="../assets/progress.js"></script>
-<script defer src="../assets/site.js"></script>
+<script defer src="../assets/site.js?v=2"></script>
+<script defer src="../assets/writer.js"></script>
 </head>
 <body data-base="../">
 <header class="top"><div class="wrap bar">
@@ -121,7 +123,8 @@
         <span>大四</span><small>2027.09</small>
       </button></div><button class="all-years" data-stage="全部" aria-pressed="true">全部学年</button>
     </section>
-      <section id="notes" class="jots"><h2><svg aria-hidden="true"
+      <section class="jots" id="notes">
+    <div class="section-head"><h2><svg aria-hidden="true"
   class="lucide lucide-messages-square"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -137,20 +140,30 @@
   <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />
 </svg>
 碎碎念</h2>
-        <article class="jot" data-period="大三">
-      <div><time datetime="2026-12-26">2026.12.26</time>
-      <small>写在开头</small></div>
-      <p>都 2026 年了，还有必要手搓代码吗？这次把这个问题写进了 <a href="../courses/cs61a-frontend/index.html">CS 61A 的前言</a>。</p>
-    </article><article class="jot" data-period="大三">
-      <div><time datetime="2026-12-24">2026.12.24</time>
-      <small>折腾</small></div>
-      <p>给 <a href="../courses/cs61a/index.html#lab">Lab 和 Project</a> 也加了测试。以后在本地敲完最后一行，顺手就能跑一遍。</p>
-    </article><article class="jot" data-period="大三">
-      <div><time datetime="2026-12-16">2026.12.16</time>
-      <small>摘记</small></div>
-      <p>“大学四年，你想收获什么样的能力？” —— 王成耀老师</p>
-    </article>
-        <p class="quiet" data-none hidden>这段时间还没有随记。</p></section>
+      <div class="note-tools">
+        <button data-author hidden><svg aria-hidden="true"
+  class="lucide lucide-pen-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 21h8" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</svg>
+<span>作者登录</span></button>
+      </div>
+    </div>
+    <div data-notes><p class="quiet">正在翻开手记…</p></div>
+    <p class="quiet" data-none hidden>这段时间还没有随记。</p>
+    <p class="writer-feedback" role="status"></p>
+    <noscript>请开启 JavaScript 查看最新随记。</noscript>
+  </section>
       <section class="footprints"><h2><svg aria-hidden="true"
   class="lucide lucide-book-open"
   xmlns="http://www.w3.org/2000/svg"

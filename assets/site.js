@@ -124,6 +124,7 @@ function openSearch() {
 $('#search').onclick = openSearch
 if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd').textContent = '⌘ K'
 window.addEventListener('keydown', (e) => {
+  if ($('#writer[open]')) return
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     if (dialog.open) dialog.close()
@@ -214,15 +215,18 @@ function setupArticle(signal) {
 
 function setupNow(signal) {
   const now = $('.now')
-  const items = all('.now a')
-  if (items.length < 2) return
-  let current = 0
+  if (!now) return
+  const items = () => all('[data-activities] > *')
+  const rotate = $('[data-rotate]')
+  if (!rotate) return
   function next() {
-    items[current].hidden = true
-    current = (current + 1) % items.length
-    items[current].hidden = false
+    const entries = items()
+    if (entries.length < 2) return
+    const current = entries.findIndex((entry) => !entry.hidden)
+    if (current >= 0) entries[current].hidden = true
+    entries[(current + 1) % entries.length].hidden = false
   }
-  $('.now button').onclick = next
+  rotate.onclick = next
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const timer = setInterval(() => {
     if (!motion.matches && !document.hidden && !now.matches(':hover, :focus-within')) next()
@@ -288,6 +292,7 @@ function setupTimeline(signal) {
   update()
   const timer = setInterval(update, 60000)
   signal.addEventListener('abort', () => clearInterval(timer), { once: true })
+  document.addEventListener('deskupdate', select, { signal })
   window.addEventListener('hashchange', select, { signal })
   window.addEventListener('popstate', select, { signal })
 }
