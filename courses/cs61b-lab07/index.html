@@ -203,7 +203,7 @@
 <p>单题测试　<code>python3 mograde.py test 1</code></p>
 <h2 id="Q2-为什么追加一个元素越来越慢" tabindex="-1">Q2 为什么追加一个元素越来越慢</h2>
 <p>在 <code>timeAListConstruction</code> 中让 N 从 1,000 倍增到 128,000，较慢的机器可以停在 64,000。每轮从空的 <code>AList</code> 开始，计时连续 N 次 <code>addLast</code>，这次 <code>ops</code> 填 N。先保存原实现的表格，再到 <code>AList.java</code> 将容量增长方式从每次加一改成按比例增长，重复同一组实验。</p>
-<p>对照<a href="../../courses/dynamic-array/index.html">动态数组为什么要成倍扩容</a>，解释曲线里哪些尖峰可能来自拷贝，为什么不能直接用某一次计时判分。基础测试只核对行数、输入规模、操作数和耗时是否合法。拟合结论、图和增长阶由你判断。</p>
+<p>对比两组实验的曲线，解释哪些尖峰可能来自扩容时的数组拷贝，为什么不能直接用某一次计时判分。基础测试只核对行数、输入规模、操作数和耗时是否合法。拟合结论、图和增长阶由你判断。</p>
 <p>单题测试　<code>python3 mograde.py test 2</code></p>
 <h2 id="测试整份实验" tabindex="-1">测试整份实验</h2>
 <p>基础测试的 5 项都由本站按题面编写。测试在本机运行，无需登录。</p>
