@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW06 · 期中复习 · Moxiao 的 CS 手记</title>
+<meta name="description" content="Moxiao 的校内与自学课程笔记、大学生活、比赛分享和科研经历。">
+<link rel="icon" href="../../assets/plane.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/desk.css">
+<link rel="stylesheet" href="../../assets/writer.css">
+
+<script defer src="../../assets/radio.js"></script>
+<script defer src="../../assets/progress.js"></script>
+<script defer src="../../assets/site.js?v=2"></script>
+<script defer src="../../assets/writer.js"></script>
+</head>
+<body data-base="../../">
+<header class="top"><div class="wrap bar">
+<a href="../../index.html" class="brand"><img width="36" height="36" alt="" src="../../assets/plane.svg">Moxiao</a>
+<nav id="nav" aria-label="主导航"><a href="../../campus/hello/index.html" >前言</a><a href="../../courses/index.html" aria-current="page">课程学习</a><a href="../../campus/index.html" >生活分享</a><a href="../../contests/index.html" >比赛分享</a><a href="../../research/index.html" >科研经历</a><a href="../../about/index.html" >关于我</a></nav>
+<div class="tools">
+<button id="search" aria-label="搜索文章"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>搜索文章</span><kbd>Ctrl K</kbd></button>
+<button id="theme" aria-label="切换深色模式"><svg aria-hidden="true"
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</button>
+<a class="github" href="https://github.com/moxiao11" aria-label="Moxiao 的 GitHub" target="_blank" rel="noopener"><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-mark-github" aria-hidden="true" data-component="Octicon"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button>
+</div></div></header>
+<main class="wrap"><div class="reader"><article>
+    <div class="crumb"><a href="../../courses/cs61b/index.html#hw">CS 61B · 数据结构与算法 · HW</a><svg aria-hidden="true"
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</div>
+    <h1>HW06 · 期中复习</h1><div class="meta">Moxiao<i></i>2026-12-26<i></i>自学课程</div>
+    <div class="actions notebook-links berkeley-links"><a href="https://www.gradescope.com/courses/1361389/assignments/8984627" target="_blank" rel="noopener"><svg aria-hidden="true"
+  class="lucide lucide-external-link"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+查看原文</a></div>
+    <div class="prose"><p>原课把这份理论作业放在 Gradescope，查看完整题目需要课程权限。下面是按本周主题另编的自学练习，供你对照思路，不计入 MoGrade。</p>
+<p><strong>参考资料</strong>　<a href="https://www.gradescope.com/courses/1361389/assignments/8984627">HW06 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets">第 15 章 并查集</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/16.-bsts">第 16 章 集合与二叉搜索树</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/19.-heaps-and-priority-queues">第 19 章 堆、优先队列与树的表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a></p>
+<h2 id="第一轮-不用电脑画结构" tabindex="-1">第一轮　不用电脑画结构</h2>
+<ol>
+<li>建立含 6 个元素的并查集。按 <a href="../../courses/cs61b-lab06/index.html">Lab 06</a> 的合并规则，依次合并 (0,1)、(2,3)、(0,2)、(4,5)。画出父指针，写出调用 <code>find(0)</code> 前后发生变化的格子。</li>
+<li>把 6、2、9、1、4、8 逐个插入空二叉搜索树。写出中序遍历序列。再把相同的序列插入最小堆，预测删去最小值后根是谁。</li>
+<li>树的高度、查找某个特定键的代价、查找所有键的平均代价，三者能不能用同一个数说明？</li>
+</ol>
+<details><summary>核对第一轮</summary>
+<p>前四个元素的根为 3，<code>find(0)</code> 让 0 直接指向 3。中序遍历为 1、2、4、6、8、9，删去堆顶 1 后最小值是 2。树高能限制查找的最坏代价，实际查几次还与键所在的深度有关。</p>
+</details>
+<h2 id="第二轮-最少边数还是最小代价" tabindex="-1">第二轮　最少边数还是最小代价</h2>
+<p>无向图有三条边，A 到 B 为 9，A 到 C 为 2，C 到 B 为 3。从 A 出发，分别模拟 BFS 和 Dijkstra。每轮写下队列、已经确认的顶点和 B 的当前距离。</p>
+<details><summary>核对第二轮</summary>
+<p>BFS 先找到一条边的直达路线。Dijkstra 会把去 B 的暂定代价从 9 降到 5。若把边权都改成 1，两者的最短距离应该一致。</p>
+</details>
+<p>拿一张空白纸，把答错的过程重新画一遍，再到<a href="https://fa26.datastructur.es/resources/exam-archive/">历年试题</a>按主题挑一道限时练习。</p>
+<blockquote>
+<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
+</blockquote>
+</div>
+    <div class="adjacent"><a href="../../courses/cs61b-hw05/index.html"><small>上一篇</small>HW05 · 二叉搜索树映射</a><a href="../../courses/cs61b-hw07/index.html"><small>下一篇</small>HW07 · 哈希表</a></div></article>
+    <aside class="toc"><b>本页目录</b>
+    <a href="#%E7%AC%AC%E4%B8%80%E8%BD%AE-%E4%B8%8D%E7%94%A8%E7%94%B5%E8%84%91%E7%94%BB%E7%BB%93%E6%9E%84">第一轮　不用电脑画结构</a><a href="#%E7%AC%AC%E4%BA%8C%E8%BD%AE-%E6%9C%80%E5%B0%91%E8%BE%B9%E6%95%B0%E8%BF%98%E6%98%AF%E6%9C%80%E5%B0%8F%E4%BB%A3%E4%BB%B7">第二轮　最少边数还是最小代价</a>
+    <b>CS 61B · HW</b>
+    <a href="../../courses/cs61b-hw01/index.html" >HW01 · 环境配置与算术</a><a href="../../courses/cs61b-hw02/index.html" >HW02 · Java 入门</a><a href="../../courses/cs61b-hw03/index.html" >HW03 · 整数链表与断点</a><a href="../../courses/cs61b-hw04/index.html" >HW04 · 渐近分析</a><a href="../../courses/cs61b-hw05/index.html" >HW05 · 二叉搜索树映射</a><a href="../../courses/cs61b-hw06/index.html" aria-current="page">HW06 · 期中复习</a><a href="../../courses/cs61b-hw07/index.html" >HW07 · 哈希表</a><a href="../../courses/cs61b-hw08/index.html" >HW08 · 排序与稳定性</a><a href="../../courses/cs61b-hw09/index.html" >HW09 · 期末综合复习</a>
+    </aside></div></main>
+<footer class="wrap">© 2026 Moxiao<a href="#" aria-label="返回顶部">回到顶部 <svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</a></footer>
+<aside class="radio" aria-label="随身听" hidden>
+    <audio preload="none"></audio>
+    <button class="disc" aria-label="打开随身听" aria-expanded="false" aria-controls="playlist">
+      <span class="record"></span><span class="state"><svg aria-hidden="true"
+  class="lucide lucide-music-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" />
+  <circle cx="9" cy="18" r="4" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-audio-lines"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" />
+</svg>
+</span>
+    </button>
+    <section id="playlist" hidden>
+      <div class="radio-head"><strong><svg aria-hidden="true"
+  class="lucide lucide-headphones"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+</svg>
+随身听</strong>
+      <button data-close aria-label="收起随身听"><svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div>
+      <div class="song"><span class="record"></span><div><b data-song></b><small data-artist></small></div></div>
+      <input type="range" min="0" max="100" step=".1" value="0" data-seek aria-label="播放进度">
+      <div class="clock"><span>0:00</span><span>0:00</span></div>
+      <div class="controls">
+        <button data-prev aria-label="上一首"><svg aria-hidden="true"
+  class="lucide lucide-skip-back"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+  <path d="M3 20V4" />
+</svg>
+</button>
+        <button data-play aria-label="播放"><svg aria-hidden="true"
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-pause"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</svg>
+</button>
+        <button data-next aria-label="下一首"><svg aria-hidden="true"
+  class="lucide lucide-skip-forward"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 4v16" />
+  <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+</svg>
+</button>
+        <svg aria-hidden="true"
+  class="lucide lucide-volume-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+</svg>
+<input type="range" min="0" max="1" step=".01" value=".55" data-volume aria-label="音量">
+      </div>
+      <div class="track-list" aria-label="播放列表"></div>
+      <p role="status" hidden></p>
+      <div class="song-actions"><button data-local title="仅在当前页面播放，不上传"><svg aria-hidden="true"
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+本地歌曲</button>
+      <input hidden type="file" accept="audio/*" multiple><a class="charts" data-chart href="https://music.163.com/#/discover/toplist?id=3778678"
+    target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"
+  class="lucide lucide-shuffle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 14 4 4-4 4" />
+  <path d="m18 2 4 4-4 4" />
+  <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
+  <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
+  <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
+</svg>
+网易云 · 随机听榜<svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a></div>
+    </section></aside>
+<dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" placeholder="搜索栏目、文章或正文…" aria-label="搜索内容" autocomplete="off"><button aria-label="关闭搜索"><svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+<div id="results"></div></dialog>
+</body></html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project 4B · WordNet 设计文档 · Moxiao 的 CS 手记</title>
+<meta name="description" content="Moxiao 的校内与自学课程笔记、大学生活、比赛分享和科研经历。">
+<link rel="icon" href="../../assets/plane.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/desk.css">
+<link rel="stylesheet" href="../../assets/writer.css">
+
+<script defer src="../../assets/radio.js"></script>
+<script defer src="../../assets/progress.js"></script>
+<script defer src="../../assets/site.js?v=2"></script>
+<script defer src="../../assets/writer.js"></script>
+</head>
+<body data-base="../../">
+<header class="top"><div class="wrap bar">
+<a href="../../index.html" class="brand"><img width="36" height="36" alt="" src="../../assets/plane.svg">Moxiao</a>
+<nav id="nav" aria-label="主导航"><a href="../../campus/hello/index.html" >前言</a><a href="../../courses/index.html" aria-current="page">课程学习</a><a href="../../campus/index.html" >生活分享</a><a href="../../contests/index.html" >比赛分享</a><a href="../../research/index.html" >科研经历</a><a href="../../about/index.html" >关于我</a></nav>
+<div class="tools">
+<button id="search" aria-label="搜索文章"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>搜索文章</span><kbd>Ctrl K</kbd></button>
+<button id="theme" aria-label="切换深色模式"><svg aria-hidden="true"
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</button>
+<a class="github" href="https://github.com/moxiao11" aria-label="Moxiao 的 GitHub" target="_blank" rel="noopener"><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-mark-github" aria-hidden="true" data-component="Octicon"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button>
+</div></div></header>
+<main class="wrap"><div class="reader"><article>
+    <div class="crumb"><a href="../../courses/cs61b/index.html#project">CS 61B · 数据结构与算法 · Project</a><svg aria-hidden="true"
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</div>
+    <h1>Project 4B · WordNet 设计文档</h1><div class="meta">Moxiao<i></i>2026-12-26<i></i>自学课程</div>
+    <div class="actions notebook-links berkeley-links"><a href="https://fa26.datastructur.es/proj4/proj4b/" target="_blank" rel="noopener"><svg aria-hidden="true"
+  class="lucide lucide-external-link"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+查看原文</a></div>
+    <div class="prose"><p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/proj4/proj4b/">Project 4B 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/20.-tree-traversals-and-graphs">第 20 章 树与图的遍历</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a></p>
+<p>这一步交付设计文档。先看 <a href="../../courses/cs61b-proj4c/index.html">Project 4C</a> 和 <a href="../../courses/cs61b-proj4d/index.html">Project 4D</a>，弄清楚“查出全部下位词”与“按某段时间内的使用量选前 k 个”分别需要什么信息。原课检查题与提交在 Gradescope，本站不记录设计分。</p>
+<h2 id="先做一次纸面查询" tabindex="-1">先做一次纸面查询</h2>
+<p>造三行同义词集和两条有向边。让同一个单词出现在两个节点中，再给其中一条分支添加后代。用自己的图回答单词查询和两个词的交集查询。最后给候选词附上两年的计数，观察 k 和年份如何改变结果。</p>
+<h2 id="写一份可以交给同伴实现的设计" tabindex="-1">写一份可以交给同伴实现的设计</h2>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th style="text-align:right">原课占比</th>
+<th>应该能回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>概述</td>
+<td style="text-align:right">10%</td>
+<td>输入输出是什么，哪些功能留到以后</td>
+</tr>
+<tr>
+<td>数据</td>
+<td style="text-align:right">15%</td>
+<td>要读哪些文件，每行取什么字段，谁来解析</td>
+</tr>
+<tr>
+<td>组件</td>
+<td style="text-align:right">25%</td>
+<td>每个类保存什么，向其他类提供哪些操作</td>
+</tr>
+<tr>
+<td>请求流程</td>
+<td style="text-align:right">35%</td>
+<td>单词、多词、非零 k 三条路径有何不同</td>
+</tr>
+<tr>
+<td>复杂度</td>
+<td style="text-align:right">15%</td>
+<td>初始化与每类查询分别花多少时间和空间</td>
+</tr>
+</tbody>
+</table>
+<p>用时序图从处理器收到请求开始追踪调用。文件加载何时发生？一次查询用的临时集合何时释放？区分词条数、节点数、边数及单次访问范围。正文可按约四页准备，流程图单列。</p>
+<h2 id="自行验收" tabindex="-1">自行验收</h2>
+<p>请同伴只读文档，复述一次含有多义词的请求。若他必须猜测类之间传的是词还是整数编号，回去补上方法参数与返回类型。参见<a href="https://fa26.datastructur.es/resources/design-doc-guide/">设计文档指南</a>。</p>
+<blockquote>
+<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
+</blockquote>
+</div>
+    <div class="adjacent"><a href="../../courses/cs61b-proj4a/index.html"><small>上一篇</small>Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4c/index.html"><small>下一篇</small>Project 4C · WordNet 下位词</a></div></article>
+    <aside class="toc"><b>本页目录</b>
+    <a href="#%E5%85%88%E5%81%9A%E4%B8%80%E6%AC%A1%E7%BA%B8%E9%9D%A2%E6%9F%A5%E8%AF%A2">先做一次纸面查询</a><a href="#%E5%86%99%E4%B8%80%E4%BB%BD%E5%8F%AF%E4%BB%A5%E4%BA%A4%E7%BB%99%E5%90%8C%E4%BC%B4%E5%AE%9E%E7%8E%B0%E7%9A%84%E8%AE%BE%E8%AE%A1">写一份可以交给同伴实现的设计</a><a href="#%E8%87%AA%E8%A1%8C%E9%AA%8C%E6%94%B6">自行验收</a>
+    <b>CS 61B · Project</b>
+    <a href="../../courses/cs61b-proj0/index.html" >Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" >Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" >Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" >Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" aria-current="page">Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" >Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" >Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" >Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" >Project 5C · BYOW 交互、存档与寻路</a>
+    </aside></div></main>
+<footer class="wrap">© 2026 Moxiao<a href="#" aria-label="返回顶部">回到顶部 <svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</a></footer>
+<aside class="radio" aria-label="随身听" hidden>
+    <audio preload="none"></audio>
+    <button class="disc" aria-label="打开随身听" aria-expanded="false" aria-controls="playlist">
+      <span class="record"></span><span class="state"><svg aria-hidden="true"
+  class="lucide lucide-music-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" />
+  <circle cx="9" cy="18" r="4" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-audio-lines"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" />
+</svg>
+</span>
+    </button>
+    <section id="playlist" hidden>
+      <div class="radio-head"><strong><svg aria-hidden="true"
+  class="lucide lucide-headphones"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+</svg>
+随身听</strong>
+      <button data-close aria-label="收起随身听"><svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div>
+      <div class="song"><span class="record"></span><div><b data-song></b><small data-artist></small></div></div>
+      <input type="range" min="0" max="100" step=".1" value="0" data-seek aria-label="播放进度">
+      <div class="clock"><span>0:00</span><span>0:00</span></div>
+      <div class="controls">
+        <button data-prev aria-label="上一首"><svg aria-hidden="true"
+  class="lucide lucide-skip-back"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+  <path d="M3 20V4" />
+</svg>
+</button>
+        <button data-play aria-label="播放"><svg aria-hidden="true"
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-pause"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</svg>
+</button>
+        <button data-next aria-label="下一首"><svg aria-hidden="true"
+  class="lucide lucide-skip-forward"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 4v16" />
+  <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+</svg>
+</button>
+        <svg aria-hidden="true"
+  class="lucide lucide-volume-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+</svg>
+<input type="range" min="0" max="1" step=".01" value=".55" data-volume aria-label="音量">
+      </div>
+      <div class="track-list" aria-label="播放列表"></div>
+      <p role="status" hidden></p>
+      <div class="song-actions"><button data-local title="仅在当前页面播放，不上传"><svg aria-hidden="true"
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+本地歌曲</button>
+      <input hidden type="file" accept="audio/*" multiple><a class="charts" data-chart href="https://music.163.com/#/discover/toplist?id=3778678"
+    target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"
+  class="lucide lucide-shuffle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 14 4 4-4 4" />
+  <path d="m18 2 4 4-4 4" />
+  <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
+  <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
+  <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
+</svg>
+网易云 · 随机听榜<svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a></div>
+    </section></aside>
+<dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" placeholder="搜索栏目、文章或正文…" aria-label="搜索内容" autocomplete="off"><button aria-label="关闭搜索"><svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+<div id="results"></div></dialog>
+</body></html>

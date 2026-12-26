@@ -14,9 +14,11 @@
     homework: 'CS 61A · HW',
     lab: 'CS 61A · Lab',
     project: 'CS 61A · Project',
+    cs61b: 'CS 61B · 编程练习',
     cmu: 'CMU · HW',
   }
   function name(id) {
+    if (id.startsWith('cs61b-')) return 'CS 61B · ' + id.slice(6).toUpperCase()
     return id.startsWith('cs61a-')
       ? 'CS 61A · ' + id.slice(6).replace('-ts', ' (TS)').toUpperCase()
       : 'CMU · ' + id.toUpperCase()
@@ -34,6 +36,7 @@
     box.querySelector('[data-manage]').hidden = !key
     if (!data) return
     for (const [id, title] of Object.entries(groups)) {
+      if (!data.groups[id]) continue
       const { done, total } = data.groups[id]
       const line = document.createElement('div')
       const meter = document.createElement('progress')
@@ -58,7 +61,7 @@
       last.rel = 'noopener'
       report.append(last)
     }
-    if (data.next && /^(?:cs61a-[a-z0-9-]+|hw[0-4])$/.test(data.next)) {
+    if (data.next && /^(?:cs61[ab]-[a-z0-9-]+|hw[0-4])$/.test(data.next)) {
       const link = document.createElement('a')
       link.className = 'resume'
       const slug = data.next.startsWith('hw') ? 'dlsys-' + data.next : data.next
