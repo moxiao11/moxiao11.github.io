@@ -10,10 +10,11 @@
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/desk.css">
 <link rel="stylesheet" href="./assets/writer.css">
+<link rel="stylesheet" href="./assets/campus.css">
 
-<script defer src="./assets/radio.js"></script>
+<script defer src="./assets/radio.js?v=3"></script>
 <script defer src="./assets/progress.js"></script>
-<script defer src="./assets/site.js?v=2"></script>
+<script defer src="./assets/site.js?v=3"></script>
 <script defer src="./assets/writer.js"></script>
 </head>
 <body data-base="./">
@@ -94,7 +95,7 @@
 </button>
 </div></div></header>
 <main class="wrap"><section class="hero">
-  <div><span class="hello">Hello, world!<svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 3-9m4 13 10-9m-5 15 10-2"/></svg></span>
+  <div class="hero-copy"><span class="hello">Hello, world!<svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 3-9m4 13 10-9m-5 15 10-2"/></svg></span>
   <h1><span>Moxiao<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path fill="#ffda60" d="M2 10Q102 -4 197 4Q204 8 195 10Q126 6 4 14Q-1 14 2 10"/></svg></span> 的 CS 手记</h1>
   <p>整理课堂笔记，写 CS 自学课程的中文教程，<br>也记下比赛、科研和大学四年的日常。</p>
   <div class="actions"><a class="primary" href="./courses/index.html"><svg aria-hidden="true"
@@ -131,9 +132,131 @@
   <path d="M6 2v2" />
 </svg>
 生活分享</a></div></div>
-  <img class="hero-art" src="./assets/campus.webp" alt="背着书包骑车穿过校园的少年，头顶飞过一架纸飞机" width="1728" height="910">
+  <img class="hero-art" src="./assets/summer.webp" alt="树影斑驳，骑车的少年经过校园钟楼，一架纸飞机划过蓝天" width="2172" height="724" fetchpriority="high">
+  <div class="breeze" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>
-<section class="today" aria-label="最近在忙">
+<div class="spread">
+  <aside class="edge left-edge" aria-label="校园日历">
+      <a class="day-sheet" href="./campus/index.html" title="看看大学四年的足迹" hidden>
+        <span class="date-top"><span data-month></span><svg aria-hidden="true"
+  class="lucide lucide-sun-medium"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 3v1" />
+  <path d="M12 20v1" />
+  <path d="M3 12h1" />
+  <path d="M20 12h1" />
+  <path d="m18.364 5.636-.707.707" />
+  <path d="m6.343 17.657-.707.707" />
+  <path d="m5.636 5.636.707.707" />
+  <path d="m17.657 17.657.707.707" />
+</svg>
+</span>
+        <span class="date-number" data-date></span><span class="date-week" data-week></span>
+        <span class="date-since" data-since></span>
+      </a>
+    </aside>
+    <aside class="edge right-edge" aria-label="音乐快捷控制" hidden>
+      <div class="deck">
+        <button class="deck-open" data-open-radio aria-label="打开随身听" aria-controls="playlist">
+          <span class="record"></span><span class="tonearm" aria-hidden="true"></span>
+          <strong data-mini-title></strong>
+        </button>
+        <div class="deck-buttons">
+          <button data-mini-prev aria-label="上一首"><svg aria-hidden="true"
+  class="lucide lucide-skip-back"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+  <path d="M3 20V4" />
+</svg>
+</button>
+          <button data-mini-play aria-label="播放"><svg aria-hidden="true"
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-pause"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</svg>
+</button>
+          <button data-mini-next aria-label="下一首"><svg aria-hidden="true"
+  class="lucide lucide-skip-forward"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 4v16" />
+  <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+</svg>
+</button>
+        </div>
+        <button class="deck-more" data-open-radio><svg aria-hidden="true"
+  class="lucide lucide-list-music"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 5H3" />
+  <path d="M11 12H3" />
+  <path d="M11 19H3" />
+  <path d="M21 16V5" />
+  <circle cx="18" cy="16" r="3" />
+</svg>
+随身听</button>
+      </div>
+    </aside>
+  <section class="today" aria-label="最近在忙">
     <div class="now"><strong><i></i>最近在忙</strong>
     <div data-activities>读取中…</div>
     <button data-rotate aria-label="换一条近况" title="换一条" hidden><svg aria-hidden="true"
@@ -604,7 +727,7 @@
       </a><a href="./campus/index.html#year-4" data-stage="大四">
         <span>大四</span><small>2027.09</small>
       </a></div>
-    </section></main>
+    </section></div></main>
 <footer class="wrap">© 2026 Moxiao<a href="#" aria-label="返回顶部">回到顶部 <svg aria-hidden="true"
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"
@@ -776,10 +899,8 @@
 </svg>
 <input type="range" min="0" max="1" step=".01" value=".55" data-volume aria-label="音量">
       </div>
-      <div class="track-list" aria-label="播放列表"></div>
-      <p role="status" hidden></p>
-      <div class="song-actions"><button data-local title="仅在当前页面播放，不上传"><svg aria-hidden="true"
-  class="lucide lucide-plus"
+      <div class="queue-tools"><button data-mode title="切换播放顺序" aria-label="切换播放顺序"><svg aria-hidden="true"
+  class="lucide lucide-repeat"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
   height="24"
@@ -790,12 +911,12 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M5 12h14" />
-  <path d="M12 5v14" />
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
 </svg>
-本地歌曲</button>
-      <input hidden type="file" accept="audio/*" multiple><a class="charts" data-chart href="https://music.163.com/#/discover/toplist?id=3778678"
-    target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"
+<svg aria-hidden="true"
   class="lucide lucide-shuffle"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -813,7 +934,67 @@
   <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
   <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
 </svg>
-网易云 · 随机听榜<svg aria-hidden="true"
+<span>顺序播放</span></button>
+      <button data-local title="仅在当前页面播放，不上传"><svg aria-hidden="true"
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+本地歌曲</button></div>
+      <div class="track-list" aria-label="播放列表"></div>
+      <p role="status" hidden></p>
+      <input hidden type="file" accept="audio/*" multiple>
+      <div class="chart-pick">
+        <div class="pick-head"><strong><svg aria-hidden="true"
+  class="lucide lucide-music-4"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" />
+  <path d="M21 6 9 9.5" />
+  <circle cx="18" cy="16" r="3" />
+  <circle cx="6" cy="19" r="3" />
+</svg>
+网易云榜单</strong>
+        <button data-pick><svg aria-hidden="true"
+  class="lucide lucide-dices"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="12" height="12" x="2" y="10" rx="2" ry="2" />
+  <path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" />
+  <path d="M6 18h.01" />
+  <path d="M10 14h.01" />
+  <path d="M15 6h.01" />
+  <path d="M18 9h.01" />
+</svg>
+换一首</button></div>
+        <a data-listen target="_blank" rel="noopener noreferrer" hidden>
+          <span><b></b><small></small></span><svg aria-hidden="true"
   class="lucide lucide-arrow-up-right"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -828,7 +1009,12 @@
   <path d="M7 7h10v10" />
   <path d="M7 17 17 7" />
 </svg>
-</a></div>
+</a>
+        <span data-wait>正在读取榜单…</span>
+        <div class="pick-foot"><a data-top target="_blank" rel="noopener noreferrer">去网易云看榜</a>
+          <button data-matches hidden></button></div>
+        <small class="pair-tip">添加本地歌曲，可随机播放同名曲目。</small>
+      </div>
     </section></aside>
 <dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
   class="lucide lucide-search"

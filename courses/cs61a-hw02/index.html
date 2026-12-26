@@ -10,10 +10,11 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/desk.css">
 <link rel="stylesheet" href="../../assets/writer.css">
+<link rel="stylesheet" href="../../assets/campus.css">
 
-<script defer src="../../assets/radio.js"></script>
+<script defer src="../../assets/radio.js?v=3"></script>
 <script defer src="../../assets/progress.js"></script>
-<script defer src="../../assets/site.js?v=2"></script>
+<script defer src="../../assets/site.js?v=3"></script>
 <script defer src="../../assets/writer.js"></script>
 </head>
 <body data-base="../../">
@@ -390,10 +391,8 @@ python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hl
 </svg>
 <input type="range" min="0" max="1" step=".01" value=".55" data-volume aria-label="音量">
       </div>
-      <div class="track-list" aria-label="播放列表"></div>
-      <p role="status" hidden></p>
-      <div class="song-actions"><button data-local title="仅在当前页面播放，不上传"><svg aria-hidden="true"
-  class="lucide lucide-plus"
+      <div class="queue-tools"><button data-mode title="切换播放顺序" aria-label="切换播放顺序"><svg aria-hidden="true"
+  class="lucide lucide-repeat"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
   height="24"
@@ -404,12 +403,12 @@ python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hl
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M5 12h14" />
-  <path d="M12 5v14" />
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
 </svg>
-本地歌曲</button>
-      <input hidden type="file" accept="audio/*" multiple><a class="charts" data-chart href="https://music.163.com/#/discover/toplist?id=3778678"
-    target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"
+<svg aria-hidden="true"
   class="lucide lucide-shuffle"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -427,7 +426,67 @@ python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hl
   <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
   <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
 </svg>
-网易云 · 随机听榜<svg aria-hidden="true"
+<span>顺序播放</span></button>
+      <button data-local title="仅在当前页面播放，不上传"><svg aria-hidden="true"
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+本地歌曲</button></div>
+      <div class="track-list" aria-label="播放列表"></div>
+      <p role="status" hidden></p>
+      <input hidden type="file" accept="audio/*" multiple>
+      <div class="chart-pick">
+        <div class="pick-head"><strong><svg aria-hidden="true"
+  class="lucide lucide-music-4"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" />
+  <path d="M21 6 9 9.5" />
+  <circle cx="18" cy="16" r="3" />
+  <circle cx="6" cy="19" r="3" />
+</svg>
+网易云榜单</strong>
+        <button data-pick><svg aria-hidden="true"
+  class="lucide lucide-dices"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="12" height="12" x="2" y="10" rx="2" ry="2" />
+  <path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" />
+  <path d="M6 18h.01" />
+  <path d="M10 14h.01" />
+  <path d="M15 6h.01" />
+  <path d="M18 9h.01" />
+</svg>
+换一首</button></div>
+        <a data-listen target="_blank" rel="noopener noreferrer" hidden>
+          <span><b></b><small></small></span><svg aria-hidden="true"
   class="lucide lucide-arrow-up-right"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -442,7 +501,12 @@ python3 mograde.py submit <span class="hljs-attr">--extra</span> <span class="hl
   <path d="M7 7h10v10" />
   <path d="M7 17 17 7" />
 </svg>
-</a></div>
+</a>
+        <span data-wait>正在读取榜单…</span>
+        <div class="pick-foot"><a data-top target="_blank" rel="noopener noreferrer">去网易云看榜</a>
+          <button data-matches hidden></button></div>
+        <small class="pair-tip">添加本地歌曲，可随机播放同名曲目。</small>
+      </div>
     </section></aside>
 <dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
   class="lucide lucide-search"

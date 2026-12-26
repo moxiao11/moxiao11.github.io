@@ -72,8 +72,18 @@ function setupDownloads() {
   }
 }
 
+function campusLight() {
+  const art = $('.hero-art')
+  if (!art) return
+  const dark = root.dataset.theme === 'dark'
+  art.src = base + 'assets/' + (dark ? 'twilight.webp' : 'summer.webp')
+  art.alt = dark
+    ? '月牙挂在校园钟楼旁，少年骑车经过亮着灯的教学楼'
+    : '树影斑驳，骑车的少年经过校园钟楼，一架纸飞机划过蓝天'
+}
 $('#theme').onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  campusLight()
   try {
     localStorage.setItem('theme', root.dataset.theme)
   } catch {}
@@ -262,6 +272,16 @@ function setupTimeline(signal) {
   function update() {
     const today = Date.parse(chinaDate.format(new Date()))
     const elapsed = Math.floor((today - start(0)) / day) + 1
+    const sheet = $('.day-sheet')
+    if (sheet) {
+      const date = new Date(today)
+      $('[data-month]').textContent = date.getUTCMonth() + 1 + ' 月'
+      $('[data-date]').textContent = String(date.getUTCDate()).padStart(2, '0')
+      $('[data-week]').textContent = '星期' + '日一二三四五六'[date.getUTCDay()]
+      $('[data-since]').textContent =
+        elapsed > 0 && today < start(4) ? '入学第 ' + elapsed + ' 天' : '大学四年'
+      sheet.hidden = false
+    }
     const i = stages.findIndex((_, n) => today >= start(n) && today < start(n + 1))
     const fraction = Math.max(0, Math.min(1, (today - start(0)) / (start(4) - start(0))))
     timeline.style.setProperty('--travel', fraction * 100 + '%')
@@ -302,6 +322,7 @@ function setupPage() {
   page = new AbortController()
   setupDownloads()
   setupArticle(page.signal)
+  campusLight()
   setupNow(page.signal)
   setupTimeline(page.signal)
 }

@@ -27,7 +27,7 @@
   const clock = (seconds) =>
     Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
   function save() {
-    const state = { volume: audio.volume }
+    const state = { volume: audio.volume, shuffle: order !== 'ordered' }
     if (index < builtIn) Object.assign(state, { index, time: position })
     try {
       localStorage.setItem('moxiao-radio', JSON.stringify(state))
@@ -43,6 +43,7 @@
     find('.clock span:last-child').textContent = clock(duration)
   }
   function show() {
+    mini()
     const track = tracks[index]
     find('[data-song]').textContent = track.title
     find('[data-artist]').textContent =
@@ -53,7 +54,11 @@
       if (!list.children[i]) {
         const button = document.createElement('button')
         button.textContent = item.title
-        button.onclick = () => select(i)
+        button.onclick = () => {
+          if (order === 'chart' && !matched.includes(i)) updateMode('ordered')
+          bag = []
+          select(i)
+        }
         list.append(button)
       }
       list.children[i].setAttribute('aria-pressed', String(i === index))
@@ -62,10 +67,12 @@
   }
   function toggle(open) {
     panel.hidden = !open
+    if (open) loadCharts()
     disc.setAttribute('aria-expanded', String(open))
     disc.setAttribute('aria-label', open ? '收起随身听' : '打开随身听')
   }
   function displayState() {
+    mini()
     radio.classList.toggle('playing', !audio.paused)
     play.setAttribute('aria-label', audio.paused ? '播放' : '暂停')
   }
@@ -95,9 +102,9 @@
     save()
   }
   play.onclick = () => (audio.paused ? start() : audio.pause())
-  find('[data-prev]').onclick = () => select(index - 1)
-  find('[data-next]').onclick = () => select(index + 1)
-  audio.onended = () => select(index + 1)
+  find('[data-prev]').onclick = previous
+  find('[data-next]').onclick = nextSong
+  audio.onended = nextSong
   audio.onplay = displayState
   audio.onpause = () => {
     displayState()
@@ -130,7 +137,16 @@
       tracks.push({ title: file.name.replace(/\.[^.]+$/, ''), url: URL.createObjectURL(file) })
     }
     input.value = ''
-    if (tracks.length > offset) select(offset)
+    if (tracks.length > offset) {
+      pair()
+      loadCharts()
+      bag = []
+      if (order === 'chart' && matched.length) nextSong()
+      else
+        select(
+          order === 'shuffle' ? offset + Math.floor(Math.random() * (tracks.length - offset)) : offset,
+        )
+    }
   }
   disc.onclick = () => {
     toggle(panel.hidden)
@@ -138,19 +154,190 @@
   }
   function close() {
     toggle(false)
-    disc.focus({ preventScroll: true })
+    const opener = disc.offsetWidth ? disc : document.querySelector('[data-open-radio]')
+    opener?.focus({ preventScroll: true })
   }
   find('[data-close]').onclick = close
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden) close()
   })
   document.addEventListener('click', (event) => {
-    if (!radio.contains(event.target)) toggle(false)
+    if (!radio.contains(event.target) && !event.target.closest('.right-edge')) toggle(false)
   })
   window.addEventListener('pagehide', save)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) save()
   })
+
+  // Shuffle only built-in tracks and files selected in this tab.
+  const mode = find('[data-mode]')
+  const matches = find('[data-matches]')
+  const listen = find('[data-listen]')
+  const waiting = find('[data-wait]')
+  const link = find('[data-top]')
+  const pick = find('[data-pick]')
+  let order = saved?.shuffle ? 'shuffle' : 'ordered'
+  let recent = [],
+    bag = [],
+    matched = [],
+    songs = [],
+    choices = []
+  let chartTime = 0
+  let pending = false
+  function mix(values) {
+    const result = [...values]
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[result[i], result[j]] = [result[j], result[i]]
+    }
+    return result
+  }
+  function updateMode(next) {
+    order = next
+    recent = []
+    bag = []
+    mode.setAttribute('aria-pressed', String(order !== 'ordered'))
+    mode.querySelector('span').textContent = {
+      ordered: '顺序播放',
+      shuffle: '随机播放',
+      chart: '本地榜单随机',
+    }[order]
+    save()
+  }
+  function nextSong() {
+    if (order === 'ordered') return select(index + 1)
+    const pool =
+      order === 'chart'
+        ? matched
+        : tracks.length > builtIn
+          ? tracks.slice(builtIn).map((_, i) => i + builtIn)
+          : tracks.map((_, i) => i)
+    if (!pool.length) {
+      updateMode('ordered')
+      return select(index + 1)
+    }
+    if (!bag.length) bag = mix(pool.filter((i) => i !== index))
+    recent.push(index)
+    if (recent.length > 100) recent.shift()
+    select(bag.pop() ?? pool[0])
+  }
+  function previous() {
+    if (order === 'ordered') return select(index - 1)
+    if (!recent.length) return nextSong()
+    bag.push(index)
+    select(recent.pop())
+  }
+  mode.onclick = () => updateMode(order === 'ordered' ? 'shuffle' : 'ordered')
+  matches.onclick = () => {
+    updateMode('chart')
+    nextSong()
+  }
+  function pair() {
+    const normalize = (s) => s.normalize('NFKC').toLowerCase().replace(/\s/g, '')
+    const titles = new Set(songs.map((s) => normalize(s.title)))
+    matched = []
+    for (let i = builtIn; i < tracks.length; i++) {
+      const name = tracks[i].title
+      const parts = [name, ...name.split(/\s+[-–—]\s+/)]
+      if (parts.some((part) => titles.has(normalize(part)))) matched.push(i)
+    }
+    matches.hidden = !matched.length
+    matches.textContent = '本地随机听 · ' + matched.length + ' 首'
+    find('.pair-tip').textContent =
+      tracks.length > builtIn ? '暂无同名歌曲，可再添加本地歌曲。' : '添加本地歌曲，可随机播放同名曲目。'
+    if (order === 'chart') {
+      bag = []
+      if (!matched.length) updateMode('shuffle')
+    }
+  }
+  // A chart provides titles and links only. The audio element never receives an external URL.
+  function recommend() {
+    if (!songs.length) return loadCharts()
+    if (!choices.length) {
+      choices = mix(songs)
+      if (choices.length > 1 && listen.href.endsWith('id=' + choices.at(-1).id))
+        choices.unshift(choices.pop())
+    }
+    const song = choices.pop()
+    listen.querySelector('b').textContent = song.title
+    listen.querySelector('small').textContent = song.artist || '网易云音乐'
+    listen.href = 'https://music.163.com/#/song?id=' + song.id
+    listen.title = song.title + ' · 去网易云收听'
+    link.textContent = song.chart + ' · 第 ' + song.rank + ' 名 ↗'
+    link.href = 'https://music.163.com/#/discover/toplist?id=' + song.chartId
+    listen.hidden = link.hidden = false
+    waiting.hidden = true
+    pick.lastChild.textContent = '换一首'
+  }
+  async function loadCharts() {
+    if (pending || Date.now() - chartTime < 3 * 3600000) return
+    pending = pick.disabled = true
+    if (!songs.length) {
+      waiting.textContent = '正在读取榜单…'
+      link.hidden = true
+    }
+    const endpoint =
+      location.origin === 'http://127.0.0.1:4378'
+        ? 'http://127.0.0.1:8797'
+        : 'https://mograde-hw0.mograde-hw0.workers.dev'
+    try {
+      const res = await fetch(endpoint + '/api/radio/charts', {
+        credentials: 'omit',
+        signal: AbortSignal.timeout(11000),
+      })
+      if (!res.ok) throw Error()
+      const { charts } = await res.json()
+      const tracksById = new Map()
+      for (const entry of mix(charts)) {
+        if (!/^\d+$/.test(entry.id)) continue
+        for (const row of entry.tracks) {
+          if (/^\d+$/.test(row.id))
+            tracksById.set(row.id, { ...row, chart: entry.name, chartId: entry.id })
+        }
+      }
+      if (!tracksById.size) throw Error()
+      chartTime = Date.now()
+      songs = Array.from(tracksById.values())
+      choices = []
+      pair()
+      recommend()
+    } catch {
+      if (!songs.length) {
+        waiting.textContent = '暂时读不到榜单，站内歌曲仍可播放。'
+        link.hidden = false
+        link.href = 'https://music.163.com/#/discover/toplist?id=3778678'
+        pick.lastChild.textContent = '重试'
+      }
+    } finally {
+      pending = pick.disabled = false
+    }
+  }
+  pick.onclick = recommend
+  listen.onclick = link.onclick = () => audio.pause()
+
+  function mini() {
+    const rail = document.querySelector('.right-edge')
+    if (!rail) return
+    rail.hidden = false
+    rail.classList.toggle('playing', !audio.paused)
+    rail.querySelector('[data-mini-title]').textContent = tracks[index].title
+    rail.querySelector('[data-mini-play]').setAttribute('aria-label', audio.paused ? '播放' : '暂停')
+  }
+  document.addEventListener('click', (event) => {
+    const target = event.target
+    if (target.closest('[data-open-radio]')) {
+      toggle(panel.hidden)
+      if (!panel.hidden) play.focus({ preventScroll: true })
+    }
+    if (target.closest('[data-mini-prev]')) previous()
+    if (target.closest('[data-mini-play]')) play.click()
+    if (target.closest('[data-mini-next]')) nextSong()
+  })
+  document.addEventListener('pagechange', () => {
+    toggle(false)
+    mini()
+  })
+  updateMode(order)
 
   // A real anchor opens a chart directly. Never contact the music service on page load.
   const charts = ['19723756', '3779629', '2884035', '3778678']
