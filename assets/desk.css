@@ -86,12 +86,9 @@ main[tabindex='-1']:focus {
   font-weight: 550;
   white-space: nowrap;
 }
-.charts svg:last-child {
-  width: 14px;
-  margin-left: -3px;
-}
-.charts:hover svg:last-child {
-  transform: translate(1px, -1px);
+.charts:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .home-grid {
   padding-top: 36px;

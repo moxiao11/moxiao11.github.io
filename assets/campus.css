@@ -548,11 +548,28 @@ main.wrap:has(.hero) {
   background: var(--tint);
   border-radius: 12px;
 }
+.chart-pick:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
 .chart-pick strong {
   font-size: 13px;
 }
 .chart-pick button {
   color: var(--blue);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.chart-pick button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chart-pick [data-play-match] {
+  padding: 0 12px;
+  border: 1px solid var(--rim);
+  background: var(--paper);
+  border-radius: 16px;
+  font-size: 12px;
 }
 .chart-pick [data-listen] {
   margin-block: 4px;
@@ -567,6 +584,7 @@ main.wrap:has(.hero) {
   overflow: hidden;
 }
 .chart-pick small,
+.chart-pick .pair-tip,
 .pick-foot,
 [data-wait] {
   color: var(--muted);
@@ -579,12 +597,9 @@ main.wrap:has(.hero) {
   max-height: 112px;
 }
 .chart-pick .pair-tip {
-  font-size: 11px;
-  display: block;
-  margin-top: 5px;
-}
-.chart-pick:has([data-matches]:not([hidden])) .pair-tip {
-  display: none;
+  margin: 0 0 3px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 [data-theme='dark'] .hero .breeze {
   opacity: 0.7;

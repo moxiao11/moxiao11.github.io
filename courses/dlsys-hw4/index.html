@@ -8,11 +8,11 @@
 <link rel="icon" href="../../assets/plane.svg">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/desk.css">
+<link rel="stylesheet" href="../../assets/desk.css?v=2">
 <link rel="stylesheet" href="../../assets/writer.css">
-<link rel="stylesheet" href="../../assets/campus.css">
+<link rel="stylesheet" href="../../assets/campus.css?v=2">
 
-<script defer src="../../assets/radio.js?v=3"></script>
+<script type="module" src="../../assets/radio.js?v=4"></script>
 <script defer src="../../assets/progress.js"></script>
 <script defer src="../../assets/site.js?v=3"></script>
 <script defer src="../../assets/writer.js"></script>
@@ -428,7 +428,7 @@ python3 sync.py hw4 <span class="hljs-attr">--backend</span> mograde <span class
       <div class="track-list" aria-label="播放列表"></div>
       <p role="status" hidden></p>
       <input hidden type="file" accept="audio/*" multiple>
-      <div class="chart-pick">
+      <div class="chart-pick" tabindex="-1" aria-label="网易云榜单" role="group">
         <div class="pick-head"><strong><svg aria-hidden="true"
   class="lucide lucide-music-4"
   xmlns="http://www.w3.org/2000/svg"
@@ -447,7 +447,7 @@ python3 sync.py hw4 <span class="hljs-attr">--backend</span> mograde <span class
   <circle cx="6" cy="19" r="3" />
 </svg>
 网易云榜单</strong>
-        <button data-pick><svg aria-hidden="true"
+          <button data-pick hidden><svg aria-hidden="true"
   class="lucide lucide-dices"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -466,28 +466,15 @@ python3 sync.py hw4 <span class="hljs-attr">--backend</span> mograde <span class
   <path d="M15 6h.01" />
   <path d="M18 9h.01" />
 </svg>
-换一首</button></div>
-        <a data-listen target="_blank" rel="noopener noreferrer" hidden>
-          <span><b></b><small></small></span><svg aria-hidden="true"
-  class="lucide lucide-arrow-up-right"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg>
-</a>
-        <span data-wait>正在读取榜单…</span>
-        <div class="pick-foot"><a data-top target="_blank" rel="noopener noreferrer">去网易云看榜</a>
-          <button data-matches hidden></button></div>
-        <small class="pair-tip">添加本地歌曲，可随机播放同名曲目。</small>
+<span>换一首</span></button></div>
+        <span data-wait role="status">正在读取榜单…</span>
+        <div data-listen hidden>
+          <span aria-live="polite" aria-atomic="true"><b></b><small></small></span>
+          <button data-play-match hidden></button>
+        </div>
+        <div class="pick-foot" hidden><span data-top></span>
+          <button data-matches>选本地歌曲</button></div>
+        <p class="pair-tip" hidden></p>
       </div>
     </section></aside>
 <dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
