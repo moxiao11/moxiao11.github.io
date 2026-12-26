@@ -1,3 +1,5 @@
+import { musicPane, songEditor } from './song-editor.js'
+
 ;(() => {
   const local = location.origin === 'http://127.0.0.1:4378'
   const worker = local ? 'http://127.0.0.1:8797' : 'https://mograde-hw0.mograde-hw0.workers.dev'
@@ -30,11 +32,16 @@
   async function request(path, method = 'GET', payload, key, signal) {
     const headers = {}
     if (key) headers.Authorization = 'Bearer ' + key
-    if (payload) headers['Content-Type'] = 'application/json'
+    const upload = path === 'music' && method === 'PATCH' && payload?.file instanceof File
+    if (upload) {
+      headers['Content-Type'] = 'audio/mpeg'
+      headers['X-Track-Title'] = encodeURIComponent(payload.title)
+      headers['X-Track-Artist'] = encodeURIComponent(payload.artist)
+    } else if (payload) headers['Content-Type'] = 'application/json'
     const controller = new AbortController()
     const stop = () => controller.abort()
     signal?.addEventListener('abort', stop, { once: true })
-    const timer = setTimeout(stop, 20000)
+    const timer = setTimeout(stop, upload ? 120000 : 20000)
     try {
       const res = await fetch(api + path, {
         method,
@@ -42,7 +49,7 @@
         signal: controller.signal,
         credentials: 'omit',
         redirect: 'error',
-        body: payload ? JSON.stringify(payload) : undefined,
+        body: upload ? payload.file : payload ? JSON.stringify(payload) : undefined,
       })
       if (!res.ok) {
         const detail = await res.json().catch(() => ({}))
@@ -70,6 +77,14 @@
     controls()
   }
   function controls() {
+    const manage = $('[data-music-admin]')
+    if (manage) {
+      manage.hidden = !signedIn || !snapshot || !$('[data-notes]')
+      manage.onclick = () => {
+        $('.radio [data-close]').click()
+        compose('music')
+      }
+    }
     const author = $('[data-author]')
     if (!author) return
     author.hidden = !canLogin
@@ -210,6 +225,7 @@
       if (JSON.stringify(snapshot) !== JSON.stringify(data)) {
         snapshot = data
         render()
+        controls()
       }
       return true
     } catch {
@@ -227,8 +243,8 @@
     active?.abort()
     snapshot = null
     if (editor?.open) editor.close()
-    if (!$('[data-notes]')) return
     controls()
+    if (!$('[data-notes]')) return
     load()
     if (!token) return
     const key = token
@@ -285,7 +301,7 @@
     }
     editor.innerHTML = `<div class="writer-head"><strong>我的手记</strong>
       <button data-logout>退出编辑</button><button data-dismiss aria-label="关闭编辑器">×</button></div>
-      <div class="writer-tabs"><button data-tab="note">碎碎念</button><button data-tab="now">最近在忙</button></div>
+      <div class="writer-tabs"><button data-tab="note">碎碎念</button><button data-tab="now">最近在忙</button><button data-tab="music">公开歌单</button></div>
       <section data-view="note">
         <textarea rows="5" maxlength="1200" placeholder="今天有什么想记下来的？" aria-label="碎碎念正文"></textarea>
         <div class="writer-line"><input maxlength="16" placeholder="心情（可选）" aria-label="心情">
@@ -296,10 +312,11 @@
       <section data-view="now" hidden>
         <div data-items></div><button data-add>＋ 加一条近况</button>
       </section>
+      ${musicPane}
       <div role="status" aria-live="polite"></div>
       <div class="writer-foot">
         <button data-delete hidden>删除这条</button>
-        <span>发布后所有人可见</span>
+        <span data-scope>发布后所有人可见</span>
         <button data-reauth hidden>重新登录</button><button data-submit>发布</button>
       </div>`
     const find = (sel) => editor.querySelector(sel)
@@ -361,17 +378,61 @@
       find('[data-add]').disabled = items.childElementCount >= 8
       return title
     }
+    const library = songEditor({
+      root: editor,
+      send: (path, method, data) => request(path, method, data, method === 'GET' ? undefined : token),
+      dirty: (value) => {
+        dirty = value
+      },
+      report: (text) => {
+        msg.textContent = text
+      },
+      run: musicTask,
+    })
+    async function musicTask(action) {
+      if (busy || loading) return
+      if (!token) return login()
+      busy = true
+      const buttons = [...editor.querySelectorAll('input:enabled,button:enabled')]
+      buttons.forEach((node) => {
+        node.disabled = true
+      })
+      try {
+        await action()
+      } catch (error) {
+        if (error.status === 401) {
+          setLogin(null)
+          find('[data-reauth]').hidden = false
+        }
+        msg.textContent =
+          error.name === 'AbortError' || error instanceof TypeError
+            ? '网络暂时没连上。已上传的歌曲会保留，稍后再试。'
+            : error.message
+      } finally {
+        busy = false
+        buttons.forEach((node) => {
+          node.disabled = false
+        })
+        library.update()
+      }
+    }
     function switchTab(next) {
       tab = next
       for (const node of editor.querySelectorAll('[data-view]')) node.hidden = node.dataset.view !== tab
       for (const node of editor.querySelectorAll('[data-tab]'))
         node.setAttribute('aria-pressed', String(node.dataset.tab === tab))
       save.textContent = tab === 'now' ? '保存近况' : note ? '保存修改' : '发布'
+      save.disabled = false
+      find('[data-scope]').textContent = tab === 'music' ? '发布后所有人可听' : '发布后所有人可见'
+      if (tab === 'music') {
+        library.update()
+        library.refresh()
+      }
       del.hidden = tab !== 'note' || !note
       msg.textContent = ''
     }
     for (const node of editor.querySelectorAll('[data-tab]')) {
-      node.disabled = !!note && node.dataset.tab === 'now'
+      node.disabled = !!note && node.dataset.tab !== 'note'
       node.onclick = () => {
         if (node.dataset.tab === tab || busy || loading) return
         if (!dirty) return switchTab(node.dataset.tab)
@@ -502,14 +563,19 @@
         controls.forEach((node) => (node.disabled = false))
       }
     }
-    save.onclick = () => submit()
+    save.onclick = () => (tab === 'music' ? musicTask(library.publish) : submit())
     del.onclick = () => {
       if (confirm('确定删除这条碎碎念和配图吗？删除后无法恢复。')) submit(true)
     }
     switchTab(tab)
     editor.showModal()
     if (matchMedia('(pointer:fine)').matches)
-      (tab === 'note' ? input : items.querySelector('input')).focus()
+      (tab === 'note'
+        ? input
+        : tab === 'music'
+          ? find('[data-file-picker]')
+          : items.querySelector('input')
+      ).focus()
   }
   init()
 })()

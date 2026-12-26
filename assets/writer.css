@@ -265,3 +265,98 @@
     display: none;
   }
 }
+
+/* This tab publishes to the public playlist. The personal file picker is separate. */
+.music-editor p {
+  margin: 9px 0 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.music-folder,
+.music-library,
+[data-published] > div,
+.shared-queue,
+.shared-queue button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.music-folder {
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  background: var(--tint);
+  border-radius: 12px;
+}
+.music-folder button,
+[data-published] button,
+.shared-queue button,
+.radio-head [data-music-admin] {
+  color: var(--blue);
+  white-space: nowrap;
+}
+.music-folder button {
+  font-weight: 600;
+}
+.music-folder span,
+.music-library small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.music-library {
+  margin: 17px 0 6px;
+}
+[data-pending],
+[data-published] {
+  max-height: 24dvh;
+  overflow: auto;
+}
+[data-published] > div {
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+}
+[data-published] span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-published] button {
+  color: var(--muted);
+  font-size: 13px;
+}
+[data-published] button:hover {
+  color: #d25353;
+}
+.radio-head [data-music-admin] {
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: 12px;
+}
+.shared-queue {
+  margin: 0 0 5px;
+  font-size: 13px;
+}
+.shared-queue span {
+  color: var(--muted);
+}
+.shared-queue button {
+  gap: 5px;
+}
+.shared-queue svg {
+  width: 15px;
+}
+@media (max-width: 430px) {
+  .writer-tabs {
+    gap: 1px;
+  }
+  .writer-tabs button {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+  .music-folder {
+    padding: 10px;
+  }
+  .music-library {
+    flex-wrap: wrap;
+  }
+}

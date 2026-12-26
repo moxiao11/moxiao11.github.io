@@ -17,7 +17,13 @@ import { chartEntries, pairSongs } from './chart-library.js'
     { title: '骑过梧桐路', url: new URL('ride.mp3', music).href, duration: 58.8 },
     { title: '图书馆熄灯前', url: new URL('library.mp3', music).href, duration: 65 },
   ]
-  const builtIn = tracks.length
+  const worker =
+    location.origin === 'http://127.0.0.1:4378'
+      ? 'http://127.0.0.1:8797'
+      : 'https://mograde-hw0.mograde-hw0.workers.dev'
+  const originals = tracks.slice()
+  let sharedCount = 0
+  let builtIn = tracks.length
   let saved
   try {
     saved = JSON.parse(localStorage.getItem('moxiao-radio'))
@@ -30,7 +36,8 @@ import { chartEntries, pairSongs } from './chart-library.js'
     Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
   function save() {
     const state = { volume: audio.volume, shuffle: order !== 'ordered' }
-    if (index < builtIn) Object.assign(state, { index, time: position })
+    if (index >= sharedCount && index < builtIn)
+      Object.assign(state, { index: index - sharedCount, time: position })
     try {
       localStorage.setItem('moxiao-radio', JSON.stringify(state))
     } catch {}
@@ -58,7 +65,11 @@ import { chartEntries, pairSongs } from './chart-library.js'
     const track = tracks[index]
     find('[data-song]').textContent = track.title
     find('[data-artist]').textContent =
-      index < builtIn ? '校园小调 · 原创纯音乐' : '本地歌曲 · 仅在本机播放'
+      index < sharedCount
+        ? (track.artist || 'Moxiao') + ' · 公开歌单'
+        : index < builtIn
+          ? '校园小调 · 原创纯音乐'
+          : '本地歌曲 · 仅在本机播放'
     disc.title = track.title + ' · 随身听'
     status.hidden = true
     for (const [i, item] of tracks.entries()) {
@@ -66,6 +77,7 @@ import { chartEntries, pairSongs } from './chart-library.js'
         const button = document.createElement('button')
         button.textContent = item.title
         button.onclick = () => {
+          if (order === 'published' && i >= sharedCount) updateMode('ordered')
           if (order === 'chart' && !matched.includes(i)) updateMode('ordered')
           bag = []
           select(i)
@@ -82,6 +94,7 @@ import { chartEntries, pairSongs } from './chart-library.js'
     document.querySelector('[data-chart]')?.setAttribute('aria-expanded', String(open))
     if (open) {
       revealTrack()
+      refreshLibrary()
       loadCharts()
     }
     disc.setAttribute('aria-expanded', String(open))
@@ -167,6 +180,7 @@ import { chartEntries, pairSongs } from './chart-library.js'
     pair()
     loadCharts()
     bag = []
+    if (order === 'published') updateMode('shuffle')
     if (forChart) {
       if (!matched.length) return show()
       localOnly = true
@@ -207,7 +221,7 @@ import { chartEntries, pairSongs } from './chart-library.js'
     if (document.hidden) save()
   })
 
-  // Shuffle only built-in tracks and files selected in this tab.
+  // Keep public playback and private file matching in separate queues.
   const mode = find('[data-mode]')
   const matches = find('[data-matches]')
   const listen = find('[data-listen]')
@@ -246,17 +260,20 @@ import { chartEntries, pairSongs } from './chart-library.js'
       ordered: '顺序播放',
       shuffle: '随机播放',
       chart: '本地榜单随机',
+      published: '歌单随机播放',
     }[order]
     save()
   }
   function nextSong() {
     if (order === 'ordered') return select(index + 1)
     const pool =
-      order === 'chart'
-        ? matched
-        : tracks.length > builtIn
-          ? tracks.slice(builtIn).map((_, i) => i + builtIn)
-          : tracks.map((_, i) => i)
+      order === 'published'
+        ? tracks.slice(0, sharedCount).map((_, i) => i)
+        : order === 'chart'
+          ? matched
+          : tracks.length > builtIn
+            ? tracks.slice(builtIn).map((_, i) => i + builtIn)
+            : tracks.map((_, i) => i)
     if (!pool.length) {
       updateMode('ordered')
       return select(index + 1)
@@ -354,12 +371,8 @@ import { chartEntries, pairSongs } from './chart-library.js'
       waiting.textContent = '正在读取榜单…'
       pick.hidden = true
     }
-    const endpoint =
-      location.origin === 'http://127.0.0.1:4378'
-        ? 'http://127.0.0.1:8797'
-        : 'https://mograde-hw0.mograde-hw0.workers.dev'
     try {
-      const res = await fetch(endpoint + '/api/radio/charts', {
+      const res = await fetch(worker + '/api/radio/charts', {
         credentials: 'omit',
         signal: AbortSignal.timeout(11000),
       })
@@ -417,6 +430,68 @@ import { chartEntries, pairSongs } from './chart-library.js'
     mini()
   })
   updateMode(order)
+
+  // A public refresh must preserve a local song, its object URL and its playhead.
+  const shared = find('.shared-queue')
+  let libraryRead = 0
+  let revision = 0
+  async function refreshLibrary(force = false) {
+    if (!force && Date.now() - libraryRead < 300000) return
+    const request = ++revision
+    try {
+      const response = await fetch(worker + '/api/blog/music', {
+        signal: AbortSignal.timeout(12000),
+        credentials: 'omit',
+        redirect: 'error',
+      })
+      if (!response.ok) return
+      const { songs: published } = await response.json()
+      if (request !== revision || !Array.isArray(published)) return
+      libraryRead = Date.now()
+      const fresh = published
+        .filter((s) => /^[a-f0-9-]{36}$/.test(s.id) && typeof s.title === 'string')
+        .map(({ id, title, artist }) => ({ id, title, artist, url: worker + '/api/blog/music/' + id }))
+      if (sharedCount === fresh.length && fresh.every((t, i) => tracks[i]?.id === t.id)) return
+      const current = tracks[index]
+      const first = !sharedCount && !audio.src && tracks.length === builtIn
+      const personal = tracks.slice(builtIn)
+      sharedCount = fresh.length
+      builtIn = originals.length + sharedCount
+      tracks.splice(0, tracks.length, ...fresh, ...originals, ...personal)
+      const same = tracks.findIndex((track) => track.url === current.url)
+      if (same === -1) {
+        audio.pause()
+        audio.removeAttribute('src')
+        audio.load()
+      }
+      index = Math.max(0, same)
+      if ((first || same === -1) && sharedCount) {
+        if (order === 'ordered' && saved?.shuffle === false) index = 0
+        else {
+          index = Math.floor(Math.random() * sharedCount)
+          updateMode('published')
+        }
+        position = 0
+      } else if (same === -1) position = 0
+      if (!sharedCount && order === 'published') updateMode('shuffle')
+      bag = []
+      recent = []
+      list.replaceChildren()
+      pair()
+      shared.hidden = !sharedCount
+      shared.querySelector('span').textContent = '公开歌单 · ' + sharedCount + ' 首'
+      show()
+    } catch {
+      // A missing library never blocks the bundled songs or personal files.
+    }
+  }
+  find('[data-shared]').onclick = () => {
+    if (!sharedCount) return
+    updateMode('published')
+    nextSong()
+  }
+  document.addEventListener('musicchange', () => refreshLibrary(true))
+  refreshLibrary()
 
   // Dock in the toolbar when the page margins cannot fit the record.
   // Moving the controls must not detach the playing media element.
