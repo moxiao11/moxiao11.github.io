@@ -5,69 +5,71 @@ const menu = $('#menu')
 const nav = $('#nav')
 const dialog = $('dialog')
 const input = $('dialog input')
-const base = document.body.dataset.base
+let base = document.body.dataset.base
 
-// Suggest the desktop when the browser supports a file picker.
-const homework = $('[data-homework]')
-if (homework && typeof window.showSaveFilePicker === 'function') {
-  const status = $('[data-download-status]')
-  homework.addEventListener('click', async (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    if (homework.ariaBusy === 'true') return
-    homework.ariaBusy = 'true'
-    status.textContent = ''
-    try {
-      const handle = await window.showSaveFilePicker({
-        suggestedName: homework.download,
-        startIn: 'desktop',
-        types: [{ description: 'ZIP 作业包', accept: { 'application/zip': ['.zip'] } }],
-      })
-      status.textContent = '正在下载…'
-      const response = await fetch(homework.href)
-      if (!response.ok) throw Error('下载失败')
-      const data = await response.blob()
-      if ((await data.slice(0, 4).text()) !== 'PK\x03\x04') throw Error('无效的作业包')
-      const stream = await handle.createWritable()
-      await stream.write(data)
-      await stream.close()
-      status.textContent = '已保存，解压到桌面即可。'
-    } catch (error) {
-      if (error.name === 'AbortError') return
-      status.textContent = '已切换到浏览器下载，请查看下载列表。'
-      const link = document.createElement('a')
-      link.href = homework.href
-      link.download = homework.download
-      link.click()
-    } finally {
-      homework.ariaBusy = 'false'
-    }
-  })
-}
+function setupDownloads() {
+  // Suggest the desktop when the browser supports a file picker.
+  const homework = $('[data-homework]')
+  if (homework && typeof window.showSaveFilePicker === 'function') {
+    const status = $('[data-download-status]')
+    homework.addEventListener('click', async (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (homework.ariaBusy === 'true') return
+      homework.ariaBusy = 'true'
+      status.textContent = ''
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: homework.download,
+          startIn: 'desktop',
+          types: [{ description: 'ZIP 作业包', accept: { 'application/zip': ['.zip'] } }],
+        })
+        status.textContent = '正在下载…'
+        const response = await fetch(homework.href)
+        if (!response.ok) throw Error('下载失败')
+        const data = await response.blob()
+        if ((await data.slice(0, 4).text()) !== 'PK\x03\x04') throw Error('无效的作业包')
+        const stream = await handle.createWritable()
+        await stream.write(data)
+        await stream.close()
+        status.textContent = '已保存，解压到桌面即可。'
+      } catch (error) {
+        if (error.name === 'AbortError') return
+        status.textContent = '已切换到浏览器下载，请查看下载列表。'
+        const link = document.createElement('a')
+        link.href = homework.href
+        link.download = homework.download
+        link.click()
+      } finally {
+        homework.ariaBusy = 'false'
+      }
+    })
+  }
 
-// Browsers may display raw GitHub files as plain text.
-const notebook = $('[data-notebook-download]')
-if (notebook) {
-  notebook.addEventListener('click', async (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    if (notebook.ariaBusy === 'true') return
-    notebook.ariaBusy = 'true'
-    try {
-      const path = notebook.pathname.replace('/raw/refs/heads/', '/refs/heads/')
-      const response = await fetch('https://raw.githubusercontent.com' + path)
-      if (!response.ok) throw Error('笔记本下载失败')
-      const link = document.createElement('a')
-      link.download = path.split('/').pop()
-      link.href = URL.createObjectURL(await response.blob())
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000)
-    } catch {
-      location.assign(notebook.href)
-    } finally {
-      notebook.ariaBusy = 'false'
-    }
-  })
+  // Browsers may display raw GitHub files as plain text.
+  const notebook = $('[data-notebook-download]')
+  if (notebook) {
+    notebook.addEventListener('click', async (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (notebook.ariaBusy === 'true') return
+      notebook.ariaBusy = 'true'
+      try {
+        const path = notebook.pathname.replace('/raw/refs/heads/', '/refs/heads/')
+        const response = await fetch('https://raw.githubusercontent.com' + path)
+        if (!response.ok) throw Error('笔记本下载失败')
+        const link = document.createElement('a')
+        link.download = path.split('/').pop()
+        link.href = URL.createObjectURL(await response.blob())
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+      } catch {
+        location.assign(notebook.href)
+      } finally {
+        notebook.ariaBusy = 'false'
+      }
+    })
+  }
 }
 
 $('#theme').onclick = () => {
@@ -158,66 +160,251 @@ window.onpageshow = () => {
   showNav(false)
 }
 
-for (const button of all('[data-year]')) {
-  button.onclick = () => {
-    const year = button.dataset.year
-    for (const tab of all('[data-year]')) tab.setAttribute('aria-pressed', String(button === tab))
-    let count = 0
-    for (const group of all('[data-year-group]')) {
-      group.hidden = year !== '全部' && year !== group.dataset.yearGroup
-      if (!group.hidden) count++
+function setupArticle(signal) {
+  for (const code of all('pre code')) {
+    const button = document.createElement('button')
+    const label = code.parentElement.classList.contains('example') ? '复制写法' : '复制代码'
+    button.textContent = label
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        button.textContent = '已复制'
+      } catch {
+        window.getSelection().selectAllChildren(code)
+        button.textContent = '已选中，请手动复制'
+      }
+      setTimeout(() => {
+        button.textContent = label
+      }, 2000)
     }
-    $('.empty').hidden = count > 0
+    code.before(button)
   }
-}
 
-for (const code of all('pre code')) {
-  const button = document.createElement('button')
-  const label = code.parentElement.classList.contains('example') ? '复制写法' : '复制代码'
-  button.textContent = label
-  button.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent)
-      button.textContent = '已复制'
-    } catch {
-      window.getSelection().selectAllChildren(code)
-      button.textContent = '已选中，请手动复制'
+  // Keep course links shareable and preserve the selected list on back navigation.
+  const subjects = $('.subjects')
+  if (subjects) {
+    const tabs = all('[data-topic]')
+    const grades = $('[data-course-grade]')
+    function showTopic() {
+      const selected = tabs.find((tab) => tab.hash === location.hash) || tabs[0]
+      for (const tab of tabs) {
+        if (tab === selected) tab.setAttribute('aria-current', 'location')
+        else tab.removeAttribute('aria-current')
+      }
+      const url = new URL(grades.href)
+      const first = { lab: 'lab00', project: 'hog', contest: 'hog-contest' }
+      url.searchParams.set('hw', 'cs61a-' + (first[selected.dataset.topic] || 'hw01'))
+      grades.href = url.href
+      for (const list of all('[data-list]')) list.hidden = list.dataset.list !== selected.dataset.topic
     }
-    setTimeout(() => {
-      button.textContent = label
-    }, 2000)
-  }
-  code.before(button)
-}
-
-
-// Keep course links shareable and preserve the selected list on back navigation.
-const subjects = $('.subjects')
-if (subjects) {
-  const tabs = all('[data-topic]')
-  const grades = $('[data-course-grade]')
-  function showTopic() {
-    const selected = tabs.find((tab) => tab.hash === location.hash) || tabs[0]
     for (const tab of tabs) {
-      if (tab === selected) tab.setAttribute('aria-current', 'location')
-      else tab.removeAttribute('aria-current')
+      tab.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        if (location.hash !== tab.hash) history.pushState(null, '', tab.hash)
+        showTopic()
+      })
     }
-    const url = new URL(grades.href)
-    const first = { lab: 'lab00', project: 'hog', contest: 'hog-contest' }
-    url.searchParams.set('hw', 'cs61a-' + (first[selected.dataset.topic] || 'hw01'))
-    grades.href = url.href
-    for (const list of all('[data-list]')) list.hidden = list.dataset.list !== selected.dataset.topic
+    subjects.classList.add('enhanced')
+    window.addEventListener('hashchange', showTopic, { signal })
+    window.addEventListener('popstate', showTopic, { signal })
+    showTopic()
   }
-  for (const tab of tabs) {
-    tab.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      event.preventDefault()
-      if (location.hash !== tab.hash) history.pushState(null, '', tab.hash)
-      showTopic()
-    })
+}
+
+function setupNow(signal) {
+  const now = $('.now')
+  const items = all('.now a')
+  if (items.length < 2) return
+  let current = 0
+  function next() {
+    items[current].hidden = true
+    current = (current + 1) % items.length
+    items[current].hidden = false
   }
-  subjects.classList.add('enhanced')
-  window.addEventListener('hashchange', showTopic)
-  window.addEventListener('popstate', showTopic)
-  showTopic()
+  $('.now button').onclick = next
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const timer = setInterval(() => {
+    if (!motion.matches && !document.hidden && !now.matches(':hover, :focus-within')) next()
+  }, 8000)
+  signal.addEventListener('abort', () => clearInterval(timer), { once: true })
+}
+
+function setupTimeline(signal) {
+  const timeline = $('.timeline')
+  if (!timeline) return
+  const stages = all('.stages [data-stage]')
+  const labels = stages.map((item) => item.dataset.stage)
+  const buttons = all('button[data-stage]')
+  const [year, month] = timeline.dataset.start.split('-').map(Number)
+  const day = 86400000
+  const start = (i) => Date.UTC(year + i, month - 1, 1)
+  const chinaDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' })
+  let current
+  function select() {
+    if (!buttons.length) return
+    const wanted = stages.find((s) => '#' + s.id === location.hash)
+    const selected = wanted?.dataset.stage || (location.hash ? '全部' : labels[current] || '全部')
+    for (const item of buttons)
+      item.setAttribute('aria-pressed', String(item.dataset.stage === selected))
+    for (const item of all('.life [data-period], .life [data-year-group]')) {
+      item.hidden = selected !== '全部' && selected !== (item.dataset.period || item.dataset.yearGroup)
+    }
+    for (const empty of all('[data-none]')) {
+      empty.hidden = !!empty.parentElement.querySelector(
+        '[data-period]:not([hidden]),[data-year-group]:not([hidden])',
+      )
+    }
+  }
+  function update() {
+    const today = Date.parse(chinaDate.format(new Date()))
+    const elapsed = Math.floor((today - start(0)) / day) + 1
+    const i = stages.findIndex((_, n) => today >= start(n) && today < start(n + 1))
+    const fraction = Math.max(0, Math.min(1, (today - start(0)) / (start(4) - start(0))))
+    timeline.style.setProperty('--travel', fraction * 100 + '%')
+    $('[data-day]').textContent =
+      i >= 0
+        ? labels[i] + ' · 入学第 ' + elapsed + ' 天'
+        : elapsed < 1
+          ? '距离入学还有 ' + (1 - elapsed) + ' 天'
+          : year + ' — ' + (year + 4)
+    for (const [n, stage] of stages.entries()) {
+      stage.classList.toggle('passed', today >= start(n + 1))
+      if (i === n) stage.setAttribute('aria-current', 'date')
+      else stage.removeAttribute('aria-current')
+    }
+    if (current !== i) {
+      current = i
+      select()
+    }
+  }
+  for (const item of buttons) {
+    item.onclick = () => {
+      const hash = '#' + (item.id || 'all')
+      if (location.hash !== hash) history.pushState(null, '', hash)
+      select()
+    }
+  }
+  update()
+  const timer = setInterval(update, 60000)
+  signal.addEventListener('abort', () => clearInterval(timer), { once: true })
+  window.addEventListener('hashchange', select, { signal })
+  window.addEventListener('popstate', select, { signal })
+}
+
+let page
+function setupPage() {
+  page?.abort()
+  page = new AbortController()
+  setupDownloads()
+  setupArticle(page.signal)
+  setupNow(page.signal)
+  setupTimeline(page.signal)
+}
+setupPage()
+
+// Keep the audio element and local files alive across static article pages.
+// Unenhanced links, downloads, other sites and file previews retain native navigation.
+if (location.protocol.startsWith('http')) {
+  let shown = location.pathname + location.search
+  let pending
+  const site = new URL(base, location.href)
+  // The favicon can be requested again after pushState changes directory depth.
+  const favicon = $('link[rel=icon]')
+  favicon.href = favicon.href
+  const logo = $('.brand img')
+  logo.src = logo.src
+  const key = (url) => url.pathname + url.search
+  function jump(url, top) {
+    if (typeof top === 'number') return window.scrollTo(0, top)
+    let anchor
+    try {
+      anchor = document.getElementById(decodeURIComponent(url.hash.slice(1)))
+    } catch {}
+    if (anchor && !anchor.matches('[data-topic],[data-stage]')) anchor.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }
+  async function follow(url, back = false) {
+    pending?.abort()
+    const task = new AbortController()
+    const timer = setTimeout(() => task.abort(), 12000)
+    pending = task
+    try {
+      const res = await fetch(url, { signal: task.signal, redirect: 'error' })
+      if (!res.ok || !res.headers.get('content-type')?.includes('text/html')) throw Error()
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html')
+      const main = doc.querySelector('main.wrap')
+      if (!main || !doc.body.dataset.base || !doc.querySelector('#nav')) throw Error()
+      if (pending !== task) return
+      if (!back) {
+        history.replaceState({ ...history.state, top: scrollY }, '', location.href)
+        history.pushState(null, '', url)
+      }
+      shown = key(url)
+      dialog.close()
+      showNav(false)
+      document.title = doc.title
+      base = document.body.dataset.base = doc.body.dataset.base
+      $('.brand').href = base + 'index.html'
+      nav.replaceChildren(...doc.querySelector('#nav').children)
+      if (doc.querySelector('link[href$="katex.min.css"]') && !$('link[href$="katex.min.css"]')) {
+        const style = document.createElement('link')
+        style.rel = 'stylesheet'
+        style.href = base + 'assets/katex.min.css'
+        document.head.append(style)
+      }
+      $('main').replaceWith(main)
+      main.tabIndex = -1
+      main.focus({ preventScroll: true })
+      setupPage()
+      document.dispatchEvent(new Event('pagechange'))
+      jump(url, back ? history.state?.top : undefined)
+    } catch {
+      if (pending === task) {
+        if (back || url.href === location.href) location.reload()
+        else location.assign(url.href)
+      }
+    } finally {
+      clearTimeout(timer)
+      if (pending === task) pending = null
+    }
+  }
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]')
+    if (
+      !link ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey ||
+      link.target ||
+      link.hasAttribute('download')
+    )
+      return
+    const url = new URL(link.href)
+    if (
+      url.origin !== site.origin ||
+      !url.pathname.startsWith(site.pathname) ||
+      !url.pathname.endsWith('/index.html')
+    )
+      return
+    if (key(url) === shown) {
+      if (dialog.open) dialog.close()
+      if (!location.hash && !url.hash) {
+        event.preventDefault()
+        showNav(false)
+        window.scrollTo(0, 0)
+      }
+      return
+    }
+    event.preventDefault()
+    follow(url)
+  })
+  window.addEventListener('popstate', () => {
+    pending?.abort()
+    pending = null
+    if (key(location) !== shown) follow(new URL(location.href), true)
+  })
 }
