@@ -222,7 +222,7 @@
 <ul>
 <li><strong>Q1 · 正确性</strong>　在 <code>kernels.c</code> 实现 <code>rotate</code> 和 <code>smooth</code>。保留接口和注册函数，读取 <code>src</code>，只写 <code>dst</code>。</li>
 <li><code>rotate</code> 将正方形图像逆时针旋转 90°。<code>smooth</code> 对每个像素及其周围 3 × 3 范围内的有效像素求平均，三个颜色通道分别做整数除法。角点算 4 个，边上算 6 个，内部算 9 个。</li>
-<li><strong>Q2 · 本站补充</strong>　在结果正确的前提下优化两个函数。分别与本机起始实现比较，按 5 种尺寸的每像素周期数取几何平均，3 轮加速比的中位数达到 1.10 倍即通过。</li>
+<li>优化两个函数，对照原课 <code>driver</code> 给出的每像素周期数（CPE）和加速比。保留 <code>naive_rotate</code> 与 <code>naive_smooth</code> 作为参考。</li>
 </ul>
 <h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
@@ -232,7 +232,7 @@
     <aside class="toc"><b>本页目录</b>
     <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CSAPP · Lab</b>
-    <a href="../../courses/csapp-datalab/index.html" >Lab 01 · Data Lab · 整数与浮点数</a><a href="../../courses/csapp-bomblab/index.html" >Lab 02 · Bomb Lab · 读懂机器代码</a><a href="../../courses/csapp-bounds/index.html" >Lab 03 · 内存安全练习 · 缓冲区边界</a><a href="../../courses/csapp-archlab/index.html" >Lab 04 · Architecture Lab · Y86-64 处理器</a><a href="../../courses/csapp-cachelab/index.html" >Lab 05 · Cache Lab · 缓存模拟与矩阵转置</a><a href="../../courses/csapp-perflab/index.html" aria-current="page">Lab 06 · Performance Lab · 图像旋转与平滑</a><a href="../../courses/csapp-shlab/index.html" >Lab 07 · Shell Lab · 作业控制与信号</a><a href="../../courses/csapp-malloclab/index.html" >Lab 08 · Malloc Lab · 动态内存分配</a><a href="../../courses/csapp-proxylab/index.html" >Lab 09 · Proxy Lab · HTTP 代理</a>
+    <a href="../../courses/csapp-datalab/index.html" >Lab 01 · Data Lab · 整数与浮点数</a><a href="../../courses/csapp-bomblab/index.html" >Lab 02 · Bomb Lab · 读懂机器代码</a><a href="../../courses/csapp-attacklab/index.html" >Lab 03 · Attack Lab · 栈与内存安全</a><a href="../../courses/csapp-archlab/index.html" >Lab 04 · Architecture Lab · Y86-64 处理器</a><a href="../../courses/csapp-cachelab/index.html" >Lab 05 · Cache Lab · 缓存模拟与矩阵转置</a><a href="../../courses/csapp-perflab/index.html" aria-current="page">Lab 06 · Performance Lab · 图像旋转与平滑</a><a href="../../courses/csapp-shlab/index.html" >Lab 07 · Shell Lab · 作业控制与信号</a><a href="../../courses/csapp-malloclab/index.html" >Lab 08 · Malloc Lab · 动态内存分配</a><a href="../../courses/csapp-proxylab/index.html" >Lab 09 · Proxy Lab · HTTP 代理</a>
     </aside></div>
     <button class="open-outline" aria-controls="outline" aria-haspopup="dialog" hidden><svg aria-hidden="true"
   class="lucide lucide-list"

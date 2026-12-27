@@ -221,19 +221,20 @@
 <h2 id="任务" tabindex="-1">任务</h2>
 <ul>
 <li><strong>Q1 · 汇编</strong>　在 <code>sim/misc/</code> 新建 <code>sum.ys</code>、<code>rsum.ys</code>、<code>copy.ys</code>，分别实现 <code>examples.c</code> 中的迭代求和、递归求和与块复制。初始化栈，调用函数，把返回值放在 <code>%rax</code>，最后停机。</li>
-<li>链表和源块都用 <code>.quad</code> 依次写入 <code>0x00a</code>、<code>0x0b0</code>、<code>0xc00</code>。复制时返回各字的异或值，目标块标为 <code>dest:</code>，初值依次为 <code>0x111</code>、<code>0x222</code>、<code>0x333</code>。本站会再用 17、19、23 检查一次返回值和复制结果。</li>
+<li>链表和源块都用 <code>.quad</code> 依次写入 <code>0x00a</code>、<code>0x0b0</code>、<code>0xc00</code>。复制时返回各字的异或值，目标块标为 <code>dest:</code>，初值依次为 <code>0x111</code>、<code>0x222</code>、<code>0x333</code>。原课 YIS 提供模拟结果。单独补测会核对返回值和复制结果，再用 17、19、23 复测。</li>
 <li><strong>Q2 · SEQ</strong>　在 <code>sim/seq/seq-full.hcl</code> 增加 <code>iaddq V, rB</code>，把立即数加到寄存器并更新条件码。通过原有样例和带 <code>-i</code> 的回归测试。</li>
 <li><strong>Q3 · PIPE</strong>　优化 <code>sim/pipe/ncopy.ys</code> 和 <code>pipe-full.hcl</code>。复制指定个数的 64 位字，返回正数个数，长度非正时返回 0。保留 <code>ncopy:</code> 和 <code>End:</code>，函数不超过 1000 字节。两套模拟器结果正确后，争取长度 1–64 的平均 CPE 不高于 7.50。</li>
 </ul>
 <h2 id="测评命令" tabindex="-1">测评命令</h2>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>    <span class="hljs-comment"># Q2、Q3 原课公开测评</span>
+python3 mograde.py <span class="hljs-built_in">test</span> 1  <span class="hljs-comment"># Q1 原课 YIS + 本站补判</span>
 </code></pre>
 </div>
-    <div class="adjacent"><a href="../../courses/csapp-bounds/index.html"><small>上一篇</small>Lab 03 · 内存安全练习 · 缓冲区边界</a><a href="../../courses/csapp-cachelab/index.html"><small>下一篇</small>Lab 05 · Cache Lab · 缓存模拟与矩阵转置</a></div></article>
+    <div class="adjacent"><a href="../../courses/csapp-attacklab/index.html"><small>上一篇</small>Lab 03 · Attack Lab · 栈与内存安全</a><a href="../../courses/csapp-cachelab/index.html"><small>下一篇</small>Lab 05 · Cache Lab · 缓存模拟与矩阵转置</a></div></article>
     <aside class="toc"><b>本页目录</b>
     <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CSAPP · Lab</b>
-    <a href="../../courses/csapp-datalab/index.html" >Lab 01 · Data Lab · 整数与浮点数</a><a href="../../courses/csapp-bomblab/index.html" >Lab 02 · Bomb Lab · 读懂机器代码</a><a href="../../courses/csapp-bounds/index.html" >Lab 03 · 内存安全练习 · 缓冲区边界</a><a href="../../courses/csapp-archlab/index.html" aria-current="page">Lab 04 · Architecture Lab · Y86-64 处理器</a><a href="../../courses/csapp-cachelab/index.html" >Lab 05 · Cache Lab · 缓存模拟与矩阵转置</a><a href="../../courses/csapp-perflab/index.html" >Lab 06 · Performance Lab · 图像旋转与平滑</a><a href="../../courses/csapp-shlab/index.html" >Lab 07 · Shell Lab · 作业控制与信号</a><a href="../../courses/csapp-malloclab/index.html" >Lab 08 · Malloc Lab · 动态内存分配</a><a href="../../courses/csapp-proxylab/index.html" >Lab 09 · Proxy Lab · HTTP 代理</a>
+    <a href="../../courses/csapp-datalab/index.html" >Lab 01 · Data Lab · 整数与浮点数</a><a href="../../courses/csapp-bomblab/index.html" >Lab 02 · Bomb Lab · 读懂机器代码</a><a href="../../courses/csapp-attacklab/index.html" >Lab 03 · Attack Lab · 栈与内存安全</a><a href="../../courses/csapp-archlab/index.html" aria-current="page">Lab 04 · Architecture Lab · Y86-64 处理器</a><a href="../../courses/csapp-cachelab/index.html" >Lab 05 · Cache Lab · 缓存模拟与矩阵转置</a><a href="../../courses/csapp-perflab/index.html" >Lab 06 · Performance Lab · 图像旋转与平滑</a><a href="../../courses/csapp-shlab/index.html" >Lab 07 · Shell Lab · 作业控制与信号</a><a href="../../courses/csapp-malloclab/index.html" >Lab 08 · Malloc Lab · 动态内存分配</a><a href="../../courses/csapp-proxylab/index.html" >Lab 09 · Proxy Lab · HTTP 代理</a>
     </aside></div>
     <button class="open-outline" aria-controls="outline" aria-haspopup="dialog" hidden><svg aria-hidden="true"
   class="lucide lucide-list"

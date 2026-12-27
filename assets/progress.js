@@ -15,14 +15,14 @@
     lab: 'CS 61A · Lab',
     project: 'CS 61A · Project',
     cs61b: 'CS 61B · 编程练习',
-    csapp: 'CSAPP · 实验',
+    csapp: 'CSAPP · 自动测评',
     cmu: 'CMU · HW',
   }
   function name(id) {
     if (id.startsWith('csapp-')) {
       const names = { datalab: 'Data', bomblab: 'Bomb', archlab: 'Architecture', cachelab: 'Cache',
         perflab: 'Performance', shlab: 'Shell', malloclab: 'Malloc', proxylab: 'Proxy' }
-      return 'CSAPP · ' + (names[id.slice(6)] ? names[id.slice(6)] + ' Lab' : '内存安全练习')
+      return 'CSAPP · ' + (names[id.slice(6)] ? names[id.slice(6)] + ' Lab' : '旧版练习')
     }
     if (id.startsWith('cs61b-')) return 'CS 61B · ' + id.slice(6).toUpperCase()
     return id.startsWith('cs61a-')

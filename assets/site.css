@@ -1216,3 +1216,10 @@ html:has(dialog[open]) {
   .system-reading { flex-wrap: wrap; }
   .system-reading > div { flex-basis: 100%; padding-left: 62px; }
 }
+
+@media (max-width: 535px) {
+  .reader article:has(.personal-links) h1 {
+    font-size: clamp(20px, 5.45vw, 27px);
+    text-wrap: pretty;
+  }
+}

@@ -174,8 +174,8 @@
 <tr>
 <th>章节</th>
 <th>实验</th>
-<th style="text-align:right">原课公开</th>
-<th style="text-align:right">本站补充</th>
+<th style="text-align:right">测评或记录</th>
+<th style="text-align:right">单独补测</th>
 </tr>
 </thead>
 <tbody>
@@ -193,9 +193,9 @@
 </tr>
 <tr>
 <td>3</td>
-<td><a href="../../courses/csapp-bounds/index.html">内存安全练习</a></td>
+<td><a href="../../courses/csapp-attacklab/index.html">Attack Lab</a></td>
+<td style="text-align:right">5 阶段自记</td>
 <td style="text-align:right">—</td>
-<td style="text-align:right">8</td>
 </tr>
 <tr>
 <td>4</td>
@@ -213,7 +213,7 @@
 <td>5、6</td>
 <td><a href="../../courses/csapp-perflab/index.html">Performance Lab</a></td>
 <td style="text-align:right">2</td>
-<td style="text-align:right">2</td>
+<td style="text-align:right">—</td>
 </tr>
 <tr>
 <td>8</td>
@@ -235,7 +235,8 @@
 </tr>
 </tbody>
 </table>
-<p>内存安全练习是本站为 Attack Lab 对应章节编写的防御练习，单独记录成绩。其余 8 份使用原课公开的自学包。Bomb Lab 使用离线版本，答案留在本机。</p>
+<p>8 份实验使用原课自学包，默认只运行原课公开测评。Bomb Lab 使用离线版，答案留在本机。</p>
+<p><a href="https://csapp.cs.cmu.edu/3e/labs.html">官方说明</a>列出了 Attack Lab 自学版，课程评分服务器不对自学版提供服务。本站保留原实验的位置和五阶段个人记录，不提供运行包或自动判分。<a href="../../courses/csapp-bounds/index.html">旧版内存安全练习</a>独立保留，不计入课程进度。</p>
 <h2 id="第一次跑-Data-Lab" tabindex="-1">第一次跑 Data Lab</h2>
 <p>准备 x86-64 Linux 和 Python 3.10 或更新版本。在 Ubuntu 24.04 下可以一次装好整套实验需要的工具。</p>
 <pre><code class="language-bash"><span class="hljs-built_in">sudo</span> apt update
@@ -247,7 +248,7 @@
 python3 mograde.py <span class="hljs-built_in">test</span>
 </code></pre>
 <p>第一次看到 <code>0/13</code> 很正常。打开 <a href="../../courses/csapp-datalab/index.html">Data Lab</a>，实现 <code>bits.c</code> 里的一道题，再测一次。</p>
-<p>每份实验都在自己的目录里运行一次 <code>setup</code>。它从原站下载并校验起始包，只补缺失的文件。保留 <code>~/.cache/mograde/csapp</code> 就能离线测试。内存安全练习已附起始代码。</p>
+<p>有自动测评的实验，首次使用时在对应目录运行一次 <code>setup</code>。它从原站下载并校验起始包，只补缺失的文件。保留 <code>~/.cache/mograde/csapp</code> 就能离线测试。</p>
 <p>Shell Lab 和 Proxy Lab 需要支持用户、进程和网络命名空间的 Linux。请通过 <code>mograde.py</code> 运行测试，避免原代理脚本清理机器上同名的进程。</p>
 <h2 id="测评与记录" tabindex="-1">测评与记录</h2>
 <table>
@@ -260,7 +261,7 @@ python3 mograde.py <span class="hljs-built_in">test</span>
 <tbody>
 <tr>
 <td><code>python3 mograde.py test</code></td>
-<td>测当前实验，列出没通过的检查点</td>
+<td>运行当前实验的原课公开测评</td>
 </tr>
 <tr>
 <td><code>python3 mograde.py test 1</code></td>
@@ -278,8 +279,9 @@ python3 mograde.py submit
 python3 mograde.py status
 </code></pre>
 <p><code>submit</code> 会重新测评并保存各检查点的通过情况。只交 Q1 可用 <code>python3 mograde.py submit 1</code>。未全过也能提交，缺少工具、编译失败或没有完整报告时不会提交。源码、输入和终端输出留在本机。</p>
-<p>9 份练习合计 <strong>92 个检查点</strong>。71 个来自原课公开工具，21 个为本站补充。一个检查点可能包含整组用例，例如 <code>ncopy</code> 的 68 组输入需要全部正确才算通过。点开题目可看来源，点开提交记录可看当时没通过的项目。进度按每题单次最佳相加，重复提交不会重复计数。</p>
-<p>这些数字只表示自测进度。校内隐藏测试、人工检查和原课分数不计入。Malloc Lab 的公开包只含两条短序列，额外的边界检查单独列出。Performance Lab 的本机提速会随机器负载浮动。</p>
+<p>原课公开测评共 <strong>71 个检查点</strong>。一个检查点可能包含整组用例，例如 <code>ncopy</code> 的 68 组输入需要全部正确才算通过。点开题目可看来源，点开提交记录可看当时没通过的项目。进度按每题单次最佳相加，重复提交不会重复计数。</p>
+<p>只有两处另配补测。Architecture Lab A 部分用原课模拟器执行，本站补判 3 个程序的结果。Malloc Lab 的自学包只含两条短序列，本站另补 8 项边界检查。按题面指定题号即可单独运行或提交。补测的 <strong>11 项</strong>、个人登记和旧版记录都不影响上面的 71 项。</p>
+<p>这里保存的是个人学习进度，无法代替校内隐藏测试、人工检查和正式成绩。</p>
 </div>
     </article>
     <aside class="toc"><b>本页目录</b>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab 03 · 内存安全练习 · 缓冲区边界 · Moxiao 的 CS 手记</title>
+<title>旧版独立练习 · 缓冲区边界 · Moxiao 的 CS 手记</title>
 <meta name="description" content="Moxiao 的校内与自学课程笔记、大学生活、比赛分享和科研经历。">
 <link rel="icon" href="../../assets/plane.svg">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
@@ -111,8 +111,8 @@
 </button>
 </div></div><div class="read-line" aria-hidden="true"></div></header>
 <button class="nav-shade" aria-label="关闭导航菜单" hidden tabindex="-1"></button>
-<main class="wrap" data-page="courses/csapp-bounds"><div class="reader"><article data-course="CSAPP">
-    <div class="crumb"><a href="../../courses/csapp/index.html#lab">CSAPP · 深入理解计算机系统 · Lab</a><svg aria-hidden="true"
+<main class="wrap" data-page="courses/csapp-bounds"><div class="reader"><article data-unlisted data-course="CSAPP">
+    <div class="crumb"><a href="../../courses/csapp/index.html">CSAPP · 深入理解计算机系统</a><svg aria-hidden="true"
   class="lucide lucide-chevron-right"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -127,7 +127,7 @@
   <path d="m9 18 6-6-6-6" />
 </svg>
 </div>
-    <h1>Lab 03 · 内存安全练习 · 缓冲区边界</h1><div class="byline"><div class="meta">Moxiao<i></i>2026-12-27<i></i>自学课程</div>
+    <h1>旧版独立练习 · 缓冲区边界</h1><div class="byline"><div class="meta">Moxiao<i></i>2026-12-27<i></i>自学课程</div>
     <div class="read-actions" hidden>
       <button data-scale aria-label="调整正文字号" title="调整正文字号">A<span>+</span></button>
       <button data-share aria-label="复制文章链接" title="复制文章链接"><svg aria-hidden="true"
@@ -203,7 +203,7 @@
     <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
 <p><a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/07-machine-procedures.pdf">第 3 章 · 过程</a> · <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/08-machine-data.pdf">第 3 章 · 数据布局</a> · <a href="../../courses/csapp-frontend/index.html">测评说明</a></p>
 <h2 id="任务" tabindex="-1">任务</h2>
-<p><strong>Q1 · 本站自编</strong>　在 <code>bounds.c</code> 实现 <code>int copy_text(char *dst, size_t capacity, const char *src)</code>。两个缓冲区互不重叠，非空的 <code>src</code> 指向以 <code>'\0'</code> 结尾的字符串。</p>
+<p><strong>Q1 · 本站自编，不计入 CSAPP 进度</strong>　在 <code>bounds.c</code> 实现 <code>int copy_text(char *dst, size_t capacity, const char *src)</code>。两个缓冲区互不重叠，非空的 <code>src</code> 指向以 <code>'\0'</code> 结尾的字符串。</p>
 <ul>
 <li>容量按字节计算。能放下整串和结尾的 <code>'\0'</code> 时，复制它们并返回 <code>1</code>，保留后面的字节。</li>
 <li>任一指针为空或容量不足时，返回 <code>0</code>，不改动目标缓冲区。不得截断或修改源字符串。</li>
@@ -213,11 +213,11 @@
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
 </code></pre>
 </div>
-    <div class="adjacent"><a href="../../courses/csapp-bomblab/index.html"><small>上一篇</small>Lab 02 · Bomb Lab · 读懂机器代码</a><a href="../../courses/csapp-archlab/index.html"><small>下一篇</small>Lab 04 · Architecture Lab · Y86-64 处理器</a></div></article>
+    </article>
     <aside class="toc"><b>本页目录</b>
     <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
-    <b>CSAPP · Lab</b>
-    <a href="../../courses/csapp-datalab/index.html" >Lab 01 · Data Lab · 整数与浮点数</a><a href="../../courses/csapp-bomblab/index.html" >Lab 02 · Bomb Lab · 读懂机器代码</a><a href="../../courses/csapp-bounds/index.html" aria-current="page">Lab 03 · 内存安全练习 · 缓冲区边界</a><a href="../../courses/csapp-archlab/index.html" >Lab 04 · Architecture Lab · Y86-64 处理器</a><a href="../../courses/csapp-cachelab/index.html" >Lab 05 · Cache Lab · 缓存模拟与矩阵转置</a><a href="../../courses/csapp-perflab/index.html" >Lab 06 · Performance Lab · 图像旋转与平滑</a><a href="../../courses/csapp-shlab/index.html" >Lab 07 · Shell Lab · 作业控制与信号</a><a href="../../courses/csapp-malloclab/index.html" >Lab 08 · Malloc Lab · 动态内存分配</a><a href="../../courses/csapp-proxylab/index.html" >Lab 09 · Proxy Lab · HTTP 代理</a>
+    <b>CSAPP · 深入理解计算机系统</b>
+    
     </aside></div>
     <button class="open-outline" aria-controls="outline" aria-haspopup="dialog" hidden><svg aria-hidden="true"
   class="lucide lucide-list"
