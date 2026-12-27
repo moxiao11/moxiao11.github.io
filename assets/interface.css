@@ -1707,3 +1707,14 @@ html:has(#finder[open], #outline[open]) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Only two tabs in the CSAPP index. Keep both counts visible on narrow screens. */
+.subjects[data-systems] [role='navigation'] {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.subjects[data-systems] [data-topic] small { display: inline; }
+@media (max-width: 535px) {
+  .course-cover[data-systems] .stamp { display: none; }
+  .course-cover[data-systems] h1 { text-wrap: balance; }
+}

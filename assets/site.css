@@ -1206,3 +1206,13 @@ html:has(dialog[open]) {
 @media (max-width: 535px) {
   .study-row small { white-space: nowrap; }
 }
+
+.system-reading > span { white-space: nowrap; }
+.system-reading > div { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.system-reading a { display: inline-flex; align-items: center; color: var(--blue); font-size: 14px; }
+.system-reading a:hover { text-decoration: underline; }
+.system-reading svg { height: 14px; width: 14px; }
+@media (max-width: 680px) {
+  .system-reading { flex-wrap: wrap; }
+  .system-reading > div { flex-basis: 100%; padding-left: 62px; }
+}

@@ -106,7 +106,7 @@ function resume(container) {
   container.hidden = false
 }
 
-export const normalize = (text) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
+export const normalize = (text) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '').replaceAll('cs:app', 'csapp')
 export const keywords = (query) => query.trim().split(/\s+/).map(normalize).filter(Boolean)
 export function searchHits(entries, query, scope, saved) {
   const tokens = keywords(query)

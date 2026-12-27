@@ -15,9 +15,15 @@
     lab: 'CS 61A · Lab',
     project: 'CS 61A · Project',
     cs61b: 'CS 61B · 编程练习',
+    csapp: 'CSAPP · 实验',
     cmu: 'CMU · HW',
   }
   function name(id) {
+    if (id.startsWith('csapp-')) {
+      const names = { datalab: 'Data', bomblab: 'Bomb', archlab: 'Architecture', cachelab: 'Cache',
+        perflab: 'Performance', shlab: 'Shell', malloclab: 'Malloc', proxylab: 'Proxy' }
+      return 'CSAPP · ' + (names[id.slice(6)] ? names[id.slice(6)] + ' Lab' : '内存安全练习')
+    }
     if (id.startsWith('cs61b-')) return 'CS 61B · ' + id.slice(6).toUpperCase()
     return id.startsWith('cs61a-')
       ? 'CS 61A · ' + id.slice(6).replace('-ts', ' (TS)').toUpperCase()
@@ -61,7 +67,7 @@
       last.rel = 'noopener'
       report.append(last)
     }
-    if (data.next && /^(?:cs61[ab]-[a-z0-9-]+|hw[0-4])$/.test(data.next)) {
+    if (data.next && /^(?:(?:cs61[ab]|csapp)-[a-z0-9-]+|hw[0-4])$/.test(data.next)) {
       const link = document.createElement('a')
       link.className = 'resume'
       const slug = data.next.startsWith('hw') ? 'dlsys-' + data.next : data.next
