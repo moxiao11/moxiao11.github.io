@@ -216,45 +216,23 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/proj3</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/projects/proj3/">Project 3 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets">第 15 章 并查集</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/13.-asymptotics-ii">第 13 章 渐近分析（二）</a></p>
-<p>只需先编辑 <code>src/Percolation.java</code>。一张 N×N 网格里，最初每个格子都关闭。逐个打开格子，观察何时出现从顶边到底边的开放路径。只算上下左右，不算对角线。</p>
-<h2 id="Q1-区分开放、充满和渗流" tabindex="-1">Q1 区分开放、充满和渗流</h2>
-<p>坐标从 0 开始，左上是 <code>(0, 0)</code>。构造器接收边长 N。按要求使用原课库里的 <code>WeightedQuickUnionUF</code>，不要为每一次查询重新搜索整个网格。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/projects/proj3/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets">第 15 章 并查集</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/13.-asymptotics-ii">第 13 章 渐近分析（二）</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>在 <code>src/Percolation.java</code> 用 <code>WeightedQuickUnionUF</code> 管理 N×N 网格。坐标从 0 开始，只连通上下左右的开放格。</p>
 <ul>
-<li><code>open(row, col)</code> 打开格子并处理它与相邻开放格子的关系。重复打开同一格不能重复计数。</li>
-<li><code>isOpen</code> 判断这个格子是否已打开。<code>isFull</code> 判断它是否经由开放路径连到顶边。</li>
-<li><code>numberOfOpenSites</code> 返回已打开格子数量。<code>percolates</code> 判断是否已有开放路径联系上下两边。</li>
+<li><strong>Q1</strong> 实现 <code>open</code>、<code>isOpen</code>、<code>isFull</code>、<code>numberOfOpenSites</code> 和 <code>percolates</code>。重复开放不重计，连到顶边才算充满，上下连通才算渗流。构造用时不超过平方级，单次操作只调用常数次并查集方法。</li>
+<li><strong>Q2</strong> 排除回流。3×3 网格第一列全开后再打开右下角，该格应开放但未充满。N 非正抛出 <code>IllegalArgumentException</code>，坐标越界抛出 <code>IndexOutOfBoundsException</code>。</li>
+<li><strong>选做</strong>　运行 <code>PercolationStats</code>，记录不同网格大小和试验次数下的渗流阈值。</li>
 </ul>
-<p>构造允许花平方级时间。其余操作应只做常数次并查集操作和常数额外工作。先跑 1×1 的例子，再选 <code>PercolationPicture</code> 或 <code>InteractivePercolationVisualizer</code> 对照状态。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-排除回流" tabindex="-1">Q2 排除回流</h2>
-<p>在 3×3 网格中打开第一列全部格子，系统已经渗流。再打开右下角，它和第一列之间仍有一个关闭的格子。右下角应当开放但不充满。若它也被标成充满，画出你引入的辅助节点，看哪条连接提供了不存在的捷径。</p>
-<p>当 N 不大于 0 时，构造器抛 <code>IllegalArgumentException</code>。<code>open</code>、<code>isOpen</code>、<code>isFull</code> 收到非法行列时抛 <code>IndexOutOfBoundsException</code>。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="选做-估计渗流阈值" tabindex="-1">选做　估计渗流阈值</h2>
-<p>在 <code>PercolationStats</code> 中重复尝试，在首次渗流时记录开放比例。对比改变网格大小或试验次数后结果的波动。运行时间和统计分析由你记录，不计入自测。补上 <code>PercolationTest</code> 里留给自己的测试，检查第一次渗流前后的差异。</p>
-<h2 id="测试整份项目" tabindex="-1">测试整份项目</h2>
-<p>基础测试包括 2 个原课公开的 JUnit 方法和 2 个本站补充的检查点。测试在本机运行，无需登录。</p>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>检查对角线、重复打开、从底部开始的路径和越界后计数。回流测试会进一步打开缺口，确认孤点能在真正连通时变为充满。共 4 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj3#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj3#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj3&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-proj2-extra/index.html"><small>上一篇</small>Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj4a/index.html"><small>下一篇</small>Project 4A · 历年词频</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E5%8C%BA%E5%88%86%E5%BC%80%E6%94%BE%E3%80%81%E5%85%85%E6%BB%A1%E5%92%8C%E6%B8%97%E6%B5%81">Q1 区分开放、充满和渗流</a><a href="#Q2-%E6%8E%92%E9%99%A4%E5%9B%9E%E6%B5%81">Q2 排除回流</a><a href="#%E9%80%89%E5%81%9A-%E4%BC%B0%E8%AE%A1%E6%B8%97%E6%B5%81%E9%98%88%E5%80%BC">选做　估计渗流阈值</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E9%A1%B9%E7%9B%AE">测试整份项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · Project</b>
     <a href="../../courses/cs61b-proj0/index.html" >Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" >Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" >Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" aria-current="page">Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" >Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" >Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" >Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" >Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" >Project 5C · BYOW 交互、存档与寻路</a>
     </aside></div>

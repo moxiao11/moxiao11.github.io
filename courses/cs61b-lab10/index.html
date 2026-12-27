@@ -216,45 +216,23 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/lab10</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/labs/lab10/">Lab 10 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/26.-hashing-ii">第 26 章 哈希（二）</a></p>
-<p>这次有两个独立部分。先到 <code>src/lab10algorithms</code> 完成最短路径，再回到 <code>src</code> 研究彩色方块作为哈希键时的行为。可视化和自己设计的反例留给手工验收。</p>
-<h2 id="Q1-让路线随着边权变化" tabindex="-1">Q1 让路线随着边权变化</h2>
-<p>在 <code>Lab10Dijkstras.java</code> 补全构造器及三个查询方法。上一份实验做过选做题的同学，先核对包名、图类以及优先队列的类型。</p>
-<p>从源点开始，把目前代价最低的顶点取出，检查经它前往邻居能否缩短已知距离。每次发现更短路线，距离、前驱和队列优先级都要一致。<code>shortestPathTo</code> 的结果包含两个端点。源点到自身的路径只有一个点。向不可达目标询问距离或路径时抛出 <code>IllegalArgumentException</code>。</p>
-<p>运行 <code>lab10main/Main</code>，给同一张图换起点，观察距离与路径的变化。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-同一个颜色应当是同一个键" tabindex="-1">Q2 同一个颜色应当是同一个键</h2>
-<p>在 <code>SimpleOomage</code> 中让 <code>equals</code> 比较三个颜色分量，检查与 <code>null</code>、不同类型及同值不同对象的比较。按题面逐步启用 <code>hashCode</code> 和一致性测试，观察把两个相等的对象加入 <code>HashSet</code> 后集合的大小。</p>
-<p>每个通道都是从 0 到 255 的 5 的倍数，共 52 种取值。补全 <code>TestSimpleOomage.testHashCodePerfect</code>，检查所有合法颜色能否得到互不重复的哈希值。完成自己的散列方法并打开 <code>USE_PERFECT_HASH</code>。空的测试方法不会被 MoGrade 当成一次通过。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="Q3-不冲突就等于分布好吗" tabindex="-1">Q3 不冲突就等于分布好吗</h2>
-<p>完成 <code>OomageTestUtility.haveNiceHashCodeSpread</code>。N 个对象分到 M 个桶，桶号用 <code>Math.floorMod(hashCode, M)</code> 计算。每个桶都要有至少 N/50 个、至多 N/2.5 个对象。用 <code>TestJankyOomage</code> 和 <code>TestNiceSpreadOomage</code> 检查判断，相同代码面对偏斜与均匀输入应给出不同结论。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<h2 id="自行验收-可视化和复杂对象" tabindex="-1">自行验收　可视化和复杂对象</h2>
-<p>运行 <code>HashTableVisualizer</code>，比较 M 为 10 和 9 时的分布。能否解释不同颜色都有不同编码，但它们取余后仍挤在少数几个桶里的现象？</p>
-<p>最后读 <code>ComplexOomage</code> 的组合方式，先用随机参数观察，再构造一批有共同规律的参数填入 <code>testWithDeadlyParams</code>。记录输入规律、桶数和图形变化，尝试改进分布。此处只讨论 Java 集合的桶分配。</p>
-<h2 id="测试整份实验" tabindex="-1">测试整份实验</h2>
-<p>基础测试包括 8 个原课公开的 JUnit 方法和 2 个本站补充的检查点。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/labs/lab10/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/26.-hashing-ii">第 26 章 哈希（二）</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<ul>
+<li><strong>Q1</strong> 补全 <code>src/lab10algorithms/Lab10Dijkstras.java</code>。用优先队列计算可达性、最短距离及包含两端的路径。目标不可达时，距离和路径查询抛出 <code>IllegalArgumentException</code>。</li>
+<li><strong>Q2</strong> 在 <code>SimpleOomage</code> 中按三个颜色分量实现 <code>equals</code> 和 <code>hashCode</code>。启用 <code>USE_PERFECT_HASH</code>，在 <code>testHashCodePerfect</code> 中验证全部 52³ 种合法颜色的散列值互异。</li>
+<li><strong>Q3</strong> 实现 <code>OomageTestUtility.haveNiceHashCodeSpread</code>。用 <code>Math.floorMod(hashCode, M)</code> 分桶，要求每桶数量都在 N/50 至 N/2.5 之间，含端点。</li>
+<li><strong>手动验收</strong>　用 <code>HashTableVisualizer</code> 比较 9 个桶与 10 个桶的分布，为 <code>ComplexOomage</code> 补充一组分布不均的测试数据。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>检查孤立顶点、颜色组合的唯一性以及分桶阈值。以 100 个对象为例，桶里正好有 2 个或 40 个时都应算合格。共 7 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab10#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab10#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab10&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-lab09/index.html"><small>上一篇</small>Lab 09 · 图的遍历</a><a href="../../courses/cs61b-lab11/index.html"><small>下一篇</small>Lab 11 · 图像接缝裁剪</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E8%AE%A9%E8%B7%AF%E7%BA%BF%E9%9A%8F%E7%9D%80%E8%BE%B9%E6%9D%83%E5%8F%98%E5%8C%96">Q1 让路线随着边权变化</a><a href="#Q2-%E5%90%8C%E4%B8%80%E4%B8%AA%E9%A2%9C%E8%89%B2%E5%BA%94%E5%BD%93%E6%98%AF%E5%90%8C%E4%B8%80%E4%B8%AA%E9%94%AE">Q2 同一个颜色应当是同一个键</a><a href="#Q3-%E4%B8%8D%E5%86%B2%E7%AA%81%E5%B0%B1%E7%AD%89%E4%BA%8E%E5%88%86%E5%B8%83%E5%A5%BD%E5%90%97">Q3 不冲突就等于分布好吗</a><a href="#%E8%87%AA%E8%A1%8C%E9%AA%8C%E6%94%B6-%E5%8F%AF%E8%A7%86%E5%8C%96%E5%92%8C%E5%A4%8D%E6%9D%82%E5%AF%B9%E8%B1%A1">自行验收　可视化和复杂对象</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E5%AE%9E%E9%AA%8C">测试整份实验</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · Lab</b>
     <a href="../../courses/cs61b-lab01/index.html" >Lab 01 · 认识 Java</a><a href="../../courses/cs61b-lab02/index.html" >Lab 02 · 语法与调试器</a><a href="../../courses/cs61b-lab03/index.html" >Lab 03 · 链表与引用</a><a href="../../courses/cs61b-lab04/index.html" >Lab 04 · Git 版本与分支</a><a href="../../courses/cs61b-lab05/index.html" >Lab 05 · 自然顺序与比较器</a><a href="../../courses/cs61b-lab06/index.html" >Lab 06 · 并查集</a><a href="../../courses/cs61b-lab07/index.html" >Lab 07 · 计时实验</a><a href="../../courses/cs61b-lab08/index.html" >Lab 08 · 怎样写技术设计文档</a><a href="../../courses/cs61b-lab09/index.html" >Lab 09 · 图的遍历</a><a href="../../courses/cs61b-lab10/index.html" aria-current="page">Lab 10 · 最短路径与哈希分布</a><a href="../../courses/cs61b-lab11/index.html" >Lab 11 · 图像接缝裁剪</a><a href="../../courses/cs61b-lab12/index.html" >Lab 12 · 用图块构建世界</a>
     </aside></div>

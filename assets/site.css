@@ -1203,12 +1203,6 @@ html:has(dialog[open]) {
   .variants a:first-of-type { margin-left: 75px; }
 }
 
-.course-start {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-.course-start a { color: var(--blue); font-weight: 600; }
 @media (max-width: 535px) {
   .study-row small { white-space: nowrap; }
 }

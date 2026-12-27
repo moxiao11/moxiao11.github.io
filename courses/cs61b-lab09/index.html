@@ -216,41 +216,24 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/lab09</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/labs/lab09/">Lab 09 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/20.-tree-traversals-and-graphs">第 20 章 树与图的遍历</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a></p>
-<p>在 <code>src/lab9algorithms</code> 编写算法。<code>lab9lib/Lab9Graph</code> 是用字符串命名顶点的无向带权图，<code>neighbors</code> 按加边顺序返回邻居。用 <code>lab9main/Main</code> 打开可视化，自己先把访问过程写在纸上，再一帧一帧核对。</p>
-<h2 id="Q1-深度优先搜索" tabindex="-1">Q1 深度优先搜索</h2>
-<p>完成 <code>Lab9DFS</code>。只从指定起点搜索，记录第一次进入节点的前序 <code>preOrder</code> 和处理完全部邻居时的后序 <code>postOrder</code>。<code>reachable</code> 应能判断另一个顶点是否被访问过。遇到环时，每个可达点只记录一次。</p>
-<p>按顺序加入 A–B、A–C、B–D。以 A 为起点，前序应该是 A、B、D、C，后序是 D、B、C、A。再加一条 D–A，看看循环如何停止。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-广度优先搜索" tabindex="-1">Q2 广度优先搜索</h2>
-<p>完成 <code>Lab9BFS</code>。按出队顺序生成 <code>order</code>。<code>distTo</code> 返回到达目标所需的最少边数，起点为 0，图中存在但不可达的顶点为 -1。图里根本没有的顶点要按接口抛出 <code>IllegalArgumentException</code>。让两条路径汇合到同一顶点，检查是否重复入队。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="Q3-加上边权（选做）" tabindex="-1">Q3 加上边权（选做）</h2>
-<p>在 <code>Lab9Dijkstras</code> 实现 Dijkstra。使用 <code>ExtrinsicMinPQ</code>，发现更便宜的路线时，已经在队列里的节点需要更新优先级。<code>hasPathTo</code> 判断是否可达，<code>distTo</code> 返回路径权重，<code>shortestPathTo</code> 从起点到终点列出顶点。后两个方法遇到不可达目标应抛 <code>IllegalArgumentException</code>。</p>
-<p>把 A–C 的权重设为 11，A–B 设为 3，B–C 设为 2。比较 BFS 和最短加权路径的选择。这部分会在下一次实验继续。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<h2 id="测试整份实验" tabindex="-1">测试整份实验</h2>
-<p>基础测试运行原课公开的 21 个 JUnit 方法。 默认只跑必做题。加 <code>--all</code> 包含选做题，选做成绩单列。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/labs/lab09/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/20.-tree-traversals-and-graphs">第 20 章 树与图的遍历</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>在 <code>src/lab9algorithms/</code> 中按图的邻居顺序访问顶点。只遍历从起点可达的部分，每个顶点只记录一次。</p>
+<ul>
+<li><strong>Q1</strong> <code>Lab9DFS</code> 实现 <code>preOrder</code>、<code>postOrder</code> 和 <code>reachable</code>，分别给出前序、后序和可达性。</li>
+<li><strong>Q2</strong> <code>Lab9BFS</code> 用 <code>order</code> 返回出队顺序，<code>distTo</code> 返回最少边数。起点距离为 0，不可达点为 −1。顶点不存在时抛出 <code>IllegalArgumentException</code>。</li>
+<li><strong>Q3（选做）</strong> <code>Lab9Dijkstras</code> 使用 <code>ExtrinsicMinPQ</code> 实现 <code>hasPathTo</code>、<code>distTo</code> 和 <code>shortestPathTo</code>。不可达时，距离和路径查询均抛出 <code>IllegalArgumentException</code>。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
+python3 mograde.py <span class="hljs-built_in">test</span> 3  <span class="hljs-comment"># 选做 Q3</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>用含环且有孤点的小图，检查遍历去重、边数距离和带权路径的优先级更新。共 4 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab09#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab09#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab09&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-lab08/index.html"><small>上一篇</small>Lab 08 · 怎样写技术设计文档</a><a href="../../courses/cs61b-lab10/index.html"><small>下一篇</small>Lab 10 · 最短路径与哈希分布</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2">Q1 深度优先搜索</a><a href="#Q2-%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2">Q2 广度优先搜索</a><a href="#Q3-%E5%8A%A0%E4%B8%8A%E8%BE%B9%E6%9D%83%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q3 加上边权（选做）</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E5%AE%9E%E9%AA%8C">测试整份实验</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · Lab</b>
     <a href="../../courses/cs61b-lab01/index.html" >Lab 01 · 认识 Java</a><a href="../../courses/cs61b-lab02/index.html" >Lab 02 · 语法与调试器</a><a href="../../courses/cs61b-lab03/index.html" >Lab 03 · 链表与引用</a><a href="../../courses/cs61b-lab04/index.html" >Lab 04 · Git 版本与分支</a><a href="../../courses/cs61b-lab05/index.html" >Lab 05 · 自然顺序与比较器</a><a href="../../courses/cs61b-lab06/index.html" >Lab 06 · 并查集</a><a href="../../courses/cs61b-lab07/index.html" >Lab 07 · 计时实验</a><a href="../../courses/cs61b-lab08/index.html" >Lab 08 · 怎样写技术设计文档</a><a href="../../courses/cs61b-lab09/index.html" aria-current="page">Lab 09 · 图的遍历</a><a href="../../courses/cs61b-lab10/index.html" >Lab 10 · 最短路径与哈希分布</a><a href="../../courses/cs61b-lab11/index.html" >Lab 11 · 图像接缝裁剪</a><a href="../../courses/cs61b-lab12/index.html" >Lab 12 · 用图块构建世界</a>
     </aside></div>

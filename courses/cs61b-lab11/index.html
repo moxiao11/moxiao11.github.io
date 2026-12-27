@@ -216,42 +216,23 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/lab11</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/labs/lab11/">Lab 11 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/24.-reductions-and-decomposition">第 24 章 有向无环图</a></p>
-<p>打开 <code>src/SeamCarver.java</code>。把照片变窄时，如果直接去掉最右边一列，可能切掉重要细节。这次要找一条从上到下、每行只经过一个像素的低能量路径。</p>
-<h2 id="先算一个像素的能量" tabindex="-1">先算一个像素的能量</h2>
-<p>横向比较左右两个像素，纵向比较上下两个像素。每个方向分别求红、绿、蓝三个通道差值的平方和，再把两个方向相加。图像边界处按环绕规则取邻居。用 <code>PrintEnergy</code> 和 <code>SeamCarverVisualizer</code> 对照你算的结果。</p>
-<p>能量表按 <code>e[x][y]</code> 存放，先列后行。手算一条路径时，每步只能往下一行的左下、正下或右下移动，<strong>接缝本身不能绕到另一边</strong>。尝试让某一步最便宜的选择把你带到下一行特别昂贵的区域。</p>
-<h2 id="Q1-算出到达每个位置的最小累计代价" tabindex="-1">Q1 算出到达每个位置的最小累计代价</h2>
-<p>实现静态方法 <code>computeM(double[][] e)</code>。返回一张同样大小的表。第一行对应的累计值就是原能量。从第二行开始，一个像素只能从上一行至多三个合法位置到达。利用已经算好的那一行更新当前行，按行推进，不使用递归。</p>
-<p>比如把表按行展示为 <code>[7, 6, 1]</code> 和 <code>[1, 2, 3]</code>，第二行累计代价应为 <code>[7, 3, 4]</code>。注意实际 Java 数组第一维是列。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-从底部还原路径" tabindex="-1">Q2 从底部还原路径</h2>
-<p>实现 <code>findSeamFromM(double[][] m)</code>，返回长度为图像高度的整数数组。第 y 个元素记录这一行选择的列号。从最后一行的最小累计代价开始，每次只考虑上一行相邻的合法列。存在平局时任选一条最优接缝。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="用图片验收" tabindex="-1">用图片验收</h2>
-<p>运行 <code>PrintSeams</code> 和可视化工具，比较移除纵向、横向接缝后的内容和尺寸。若正方形图片看起来正常，换成宽高不同的图片再试。检查图像转置与坐标顺序。</p>
-<h2 id="测试整份实验" tabindex="-1">测试整份实验</h2>
-<p>基础测试运行原课公开的 8 个 JUnit 方法。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/labs/lab11/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/24.-reductions-and-decomposition">第 24 章 有向无环图</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>在 <code>src/SeamCarver.java</code> 中处理按 <code>[x][y]</code> 存储的能量表。接缝每行选一列，相邻两行的列号最多相差 1，不能跨越左右边界。</p>
+<ul>
+<li><strong>Q1</strong> <code>computeM(e)</code> 逐行计算到达每个像素的最小累计能量，首行等于原能量，不使用递归。</li>
+<li><strong>Q2</strong> <code>findSeamFromM(m)</code> 返回一条总能量最小的纵向接缝。数组长度等于图像高度，第 y 项是该行列号。并列时任选一条。</li>
+<li><strong>手动验收</strong>　用 <code>PrintSeams</code> 和 <code>SeamCarverVisualizer</code> 检查非方形图片移除横向与纵向接缝后的尺寸。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>覆盖只有一行、一列的图和非方阵，特别检查接缝是否从左边缘非法跳到了右边缘。共 4 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab11#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab11#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-lab11&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-lab10/index.html"><small>上一篇</small>Lab 10 · 最短路径与哈希分布</a><a href="../../courses/cs61b-lab12/index.html"><small>下一篇</small>Lab 12 · 用图块构建世界</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E5%85%88%E7%AE%97%E4%B8%80%E4%B8%AA%E5%83%8F%E7%B4%A0%E7%9A%84%E8%83%BD%E9%87%8F">先算一个像素的能量</a><a href="#Q1-%E7%AE%97%E5%87%BA%E5%88%B0%E8%BE%BE%E6%AF%8F%E4%B8%AA%E4%BD%8D%E7%BD%AE%E7%9A%84%E6%9C%80%E5%B0%8F%E7%B4%AF%E8%AE%A1%E4%BB%A3%E4%BB%B7">Q1 算出到达每个位置的最小累计代价</a><a href="#Q2-%E4%BB%8E%E5%BA%95%E9%83%A8%E8%BF%98%E5%8E%9F%E8%B7%AF%E5%BE%84">Q2 从底部还原路径</a><a href="#%E7%94%A8%E5%9B%BE%E7%89%87%E9%AA%8C%E6%94%B6">用图片验收</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E5%AE%9E%E9%AA%8C">测试整份实验</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · Lab</b>
     <a href="../../courses/cs61b-lab01/index.html" >Lab 01 · 认识 Java</a><a href="../../courses/cs61b-lab02/index.html" >Lab 02 · 语法与调试器</a><a href="../../courses/cs61b-lab03/index.html" >Lab 03 · 链表与引用</a><a href="../../courses/cs61b-lab04/index.html" >Lab 04 · Git 版本与分支</a><a href="../../courses/cs61b-lab05/index.html" >Lab 05 · 自然顺序与比较器</a><a href="../../courses/cs61b-lab06/index.html" >Lab 06 · 并查集</a><a href="../../courses/cs61b-lab07/index.html" >Lab 07 · 计时实验</a><a href="../../courses/cs61b-lab08/index.html" >Lab 08 · 怎样写技术设计文档</a><a href="../../courses/cs61b-lab09/index.html" >Lab 09 · 图的遍历</a><a href="../../courses/cs61b-lab10/index.html" >Lab 10 · 最短路径与哈希分布</a><a href="../../courses/cs61b-lab11/index.html" aria-current="page">Lab 11 · 图像接缝裁剪</a><a href="../../courses/cs61b-lab12/index.html" >Lab 12 · 用图块构建世界</a>
     </aside></div>

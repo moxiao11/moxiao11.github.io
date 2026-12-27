@@ -216,45 +216,23 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/proj1b</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/projects/proj1/proj1b/">Project 1B 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/6.-sllists">第 6 章 单链表、嵌套类与哨兵</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/7.-dllists-and-arrays">第 7 章 双链表与数组</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/9.-inheritance-i-interface-and-implementation-inheritance">第 9 章 接口继承与实现继承</a></p>
-<p>在 <code>src</code> 中新建 <code>LinkedListDeque61B.java</code>，让泛型类实现 <code>Deque61B&lt;T&gt;</code>，只提供无参构造器。把 1A 的测试带过来，在 IDEA 里运行。自学包使用独立的 <code>proj1b</code> 目录，保留 1A 的测试质量记录。</p>
-<h2 id="Q1-用一个哨兵维护两端" tabindex="-1">Q1 用一个哨兵维护两端</h2>
-<p>画一张循环双向链表。空表的哨兵前后都指向自己，非空时可以从哨兵直接到达头尾。实现内部节点类型，决定哪些字段属于节点，哪些属于整个队列。不能用现成的集合来存队列主体。</p>
-<ol>
-<li>完成 <code>addFirst</code> 和 <code>addLast</code>。分别画出空表、单元素和多元素下要维护的双向连接。</li>
-<li><code>toList</code> 从头到尾返回独立的列表副本。允许在这里创建列表。其他操作不能靠调用 <code>toList</code> 绕过链表。</li>
-<li><code>size</code>、<code>isEmpty</code>、<code>getFirst</code> 和 <code>getLast</code> 应在常数时间内完成。空队列读取两端都返回 <code>null</code>。</li>
-<li><code>removeFirst</code> 和 <code>removeLast</code> 返回被删掉的元素。空队列删除返回 <code>null</code>，删除最后一个元素后恢复空表结构，不保留无用引用。</li>
-</ol>
-<p>两端增删不能循环或递归。做完以后把插入、删除反复交错，检查每一步能否沿两个方向回到哨兵。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-用两种方法读同一位置" tabindex="-1">Q2 用两种方法读同一位置</h2>
-<p>从 0 开始编号。<code>get</code> 必须迭代，<code>getRecursive</code> 必须递归，可以使用私有辅助方法。下标为负或超过最后一项时都返回 <code>null</code>。画出访问第三个元素时，递归参数和当前节点各怎么变。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="手工验收" tabindex="-1">手工验收</h2>
-<p>本地行为测试无法证明你使用了循环双向链表和正确的时间复杂度。请再用调试器检查头尾、哨兵、被删除节点的引用，并用 1A 自己写的测试独立验证。</p>
-<h2 id="测试整份项目" tabindex="-1">测试整份项目</h2>
-<p>基础测试的 4 项都由本站按题面编写。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/projects/proj1/proj1b/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/6.-sllists">第 6 章 单链表、嵌套类与哨兵</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/7.-dllists-and-arrays">第 7 章 双链表与数组</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/9.-inheritance-i-interface-and-implementation-inheritance">第 9 章 接口继承与实现继承</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>把 1A 的测试放入 <code>tests/</code>。新建 <code>src/LinkedListDeque61B.java</code>，用单哨兵循环双向链表实现 <code>Deque61B&lt;T&gt;</code>，只提供无参构造器。</p>
+<ul>
+<li><strong>Q1</strong> 两端增删、读取、<code>size</code> 和 <code>isEmpty</code> 必须为常数时间。空队列读删返回 <code>null</code>。删除后清除无用引用，删空后哨兵前后指向自己。<code>toList</code> 按队首到队尾的顺序返回独立副本。</li>
+<li><strong>Q2</strong> <code>get</code> 用迭代，<code>getRecursive</code> 用递归。下标从 0 开始，越界返回 <code>null</code>。</li>
+</ul>
+<p>除 <code>toList</code> 外，禁止用现成集合代替链表。用 1A 的测试验证实现。</p>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>固定种子混合执行 1,500 次两端操作，与标准库逐步比较。还会检查快照、清空重用和两种读取方法。共 4 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj1b#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj1b#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj1b&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-proj1a/index.html"><small>上一篇</small>Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj2/index.html"><small>下一篇</small>Project 2 · 循环数组双端队列</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E7%94%A8%E4%B8%80%E4%B8%AA%E5%93%A8%E5%85%B5%E7%BB%B4%E6%8A%A4%E4%B8%A4%E7%AB%AF">Q1 用一个哨兵维护两端</a><a href="#Q2-%E7%94%A8%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%B3%95%E8%AF%BB%E5%90%8C%E4%B8%80%E4%BD%8D%E7%BD%AE">Q2 用两种方法读同一位置</a><a href="#%E6%89%8B%E5%B7%A5%E9%AA%8C%E6%94%B6">手工验收</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E9%A1%B9%E7%9B%AE">测试整份项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · Project</b>
     <a href="../../courses/cs61b-proj0/index.html" >Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" aria-current="page">Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" >Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" >Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" >Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" >Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" >Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" >Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" >Project 5C · BYOW 交互、存档与寻路</a>
     </aside></div>

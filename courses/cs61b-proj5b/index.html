@@ -180,27 +180,20 @@
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
 </svg>
 查看原文</a></div>
-    <div class="prose"><p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/proj5/proj5b/">Project 5B 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets">第 15 章 并查集</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/28.-software-engineering-i">第 28 章 软件工程与 BYOW</a></p>
-<p>从 <a href="../../courses/cs61b-lab12/index.html">Lab 12</a> 的图块坐标系出发，把 <code>long</code> 类型的种子变成一张二维地图。正式选课使用小组仓库里的 <code>Main.java</code>、<code>TETile[][]</code> 和渲染器。自学时可以先把每种地形打印成不同字符，逐项检查地图，不需要把代码传到网上。</p>
-<h2 id="先验证一张地图" tabindex="-1">先验证一张地图</h2>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/proj5/proj5b/">原课要求</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets">第 15 章 并查集</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/28.-software-engineering-i">第 28 章 软件工程与 BYOW</a> · <a href="../../courses/cs61b-lab12/index.html">Lab 12</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>在 <code>Main.main</code> 中用 <code>long</code> 类型的种子生成并显示 <code>TETile[][]</code> 地图。</p>
 <ol>
-<li>放置能清楚辨认的房间和走廊，至少有一部分矩形房间。生成器要能产生有转弯的走廊。通道应连通房间，避免死胡同和大量平行通道。</li>
-<li>墙体将地板与外部空白分隔。房间不能被边缘裁掉，最外圈不能有地板。不要把多余墙块塞在房间中央。</li>
-<li>从任意一块地板出发，用遍历检查所有地板是否可达。逐个查看未访问区域，找出断路的位置。</li>
-<li>减少大面积空白，原课建议房间和走廊尽量覆盖至少一半的世界。这个比例只是检查布局的参考。</li>
+<li>生成房间与走廊，包含矩形房间和转弯。所有地板互通，外有墙体，最外圈没有地板。避免死胡同和大面积留白，房间与走廊尽量覆盖一半以上地图。</li>
+<li>同一种子逐格复现。更换种子后，房间数量、位置、尺寸和走廊长度应有变化。</li>
+<li>三人组至少一半房间设光源，随距离变暗，至少有三档亮度。</li>
 </ol>
-<h2 id="再验证生成器" tabindex="-1">再验证生成器</h2>
-<p>让 <code>Main.main</code> 启动后显示一张地图。这个阶段可以把种子暂时写在入口里。传给不同组件的随机数来自同一个可重现的过程。固定种子连续运行，逐格比较结果。换种子时，房间数量、位置、宽高和走廊长度等应有实际变化。</p>
-<p>三人组另需把光源纳入生成过程，至少一半房间有光。光线随距离逐级变暗，至少能区分三档明暗，覆盖房间的大部分区域。相同种子的光源也要一致。</p>
-<h2 id="自行验收" tabindex="-1">自行验收</h2>
-<p>取五个不同种子，保存种子、截图及对应的代码版本。逐张标出最窄的通道、靠近边界的房间和最偏远的地板，再试几个没用过的种子。正式选课按原课给小组生成的五个种子提交。地图观感与有效性需要人工评阅。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
+<p><strong>验收</strong>　保存五个种子的截图和代码版本，检查连通性、越界和可复现性。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-proj5a/index.html"><small>上一篇</small>Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5c/index.html"><small>下一篇</small>Project 5C · BYOW 交互、存档与寻路</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E5%85%88%E9%AA%8C%E8%AF%81%E4%B8%80%E5%BC%A0%E5%9C%B0%E5%9B%BE">先验证一张地图</a><a href="#%E5%86%8D%E9%AA%8C%E8%AF%81%E7%94%9F%E6%88%90%E5%99%A8">再验证生成器</a><a href="#%E8%87%AA%E8%A1%8C%E9%AA%8C%E6%94%B6">自行验收</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a>
     <b>CS 61B · Project</b>
     <a href="../../courses/cs61b-proj0/index.html" >Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" >Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" >Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" >Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" >Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" >Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" >Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" aria-current="page">Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" >Project 5C · BYOW 交互、存档与寻路</a>
     </aside></div>

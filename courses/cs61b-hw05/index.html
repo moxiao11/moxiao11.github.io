@@ -216,69 +216,24 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/hw05</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/homeworks/hw05/">HW05 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/16.-bsts">第 16 章 集合与二叉搜索树</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/17.-b-trees">第 17 章 B 树</a></p>
-<p>在 <code>src</code> 下新建 <code>BSTMap.java</code>。接口在 <code>Map61B.java</code>，<code>ULLMap.java</code> 可用来对照行为。起始包没有给你树类，第一次看到找不到 <code>BSTMap</code> 的编译错误属于正常现象。</p>
-<h2 id="Q1-让二叉搜索树支持映射操作" tabindex="-1">Q1 让二叉搜索树支持映射操作</h2>
-<p>让 <code>BSTMap&lt;K extends Comparable&lt;K&gt;, V&gt;</code> 实现 <code>Map61B&lt;K, V&gt;</code>。每个节点存键值对和左右子树。想好比较结果小于、等于、大于零时分别去哪。键的次序由 <code>compareTo</code> 决定。</p>
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th>要求</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>put(k, v)</code></td>
-<td>新键插入树中。重复键只更新值</td>
-</tr>
-<tr>
-<td><code>get(k)</code></td>
-<td>命中返回值，找不到返回 <code>null</code></td>
-</tr>
-<tr>
-<td><code>containsKey(k)</code></td>
-<td>只判断键是否存在，即使该键对应的值为 <code>null</code></td>
-</tr>
-<tr>
-<td><code>size()</code></td>
-<td>返回不同键的数量</td>
-</tr>
-<tr>
-<td><code>clear()</code></td>
-<td>清空之后仍能再次插入</td>
-</tr>
-</tbody>
-</table>
-<p>先插入 5、2、8、3，再把键 2 的值换掉。画出此时的树，检查大小是否仍为 4。选做部分暂时不写时，也得保留接口方法并抛出 <code>UnsupportedOperationException</code>，否则整个类无法编译。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-键集、迭代和删除（选做）" tabindex="-1">Q2 键集、迭代和删除（选做）</h2>
-<p><code>keySet()</code> 返回全部键，<code>iterator()</code> 应按键升序遍历。<code>remove(k)</code> 删除并返回旧值，不存在则返回 <code>null</code>。分别构造叶子、只有一棵子树和左右子树都有的情况。尤其要验证删除根以后，原来能查到的其他键是否仍在。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="速度实验" tabindex="-1">速度实验</h2>
-<p>在 IDEA 运行 <code>tests/InsertRandomSpeedTest.java</code>。对比相同规模随机输入下的 <code>BSTMap</code>、<code>ULLMap</code>、<code>TreeMap</code> 和 <code>HashMap</code>。把输入规模、耗时和你的解释写在 <code>speedTestResults.txt</code>。再预测按升序插入时，树高会怎样改变。这个实验由你自行验收。</p>
-<h2 id="测试整份作业" tabindex="-1">测试整份作业</h2>
-<p>基础测试运行原课公开的 12 个 JUnit 方法。 默认只跑必做题。加 <code>--all</code> 包含选做题，选做成绩单列。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/homeworks/hw05/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/16.-bsts">第 16 章 集合与二叉搜索树</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/17.-b-trees">第 17 章 B 树</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>在 <code>src/BSTMap.java</code> 新建 <code>BSTMap&lt;K extends Comparable&lt;K&gt;, V&gt;</code>，用二叉搜索树实现 <code>Map61B&lt;K, V&gt;</code>。</p>
+<ul>
+<li><strong>Q1</strong> 实现 <code>put</code>、<code>get</code>、<code>containsKey</code>、<code>size</code>、<code>clear</code>。按 <code>compareTo</code> 比较键。重复键只更新值，值为 <code>null</code> 的键仍然存在。</li>
+<li><strong>Q2（选做）</strong> 实现 <code>keySet</code>、升序迭代器和 <code>remove</code>。删除时返回旧值，键不存在时返回 <code>null</code>。未做的接口方法抛出 <code>UnsupportedOperationException</code>。</li>
+<li><strong>手动验收</strong>　运行 <code>InsertRandomSpeedTest</code>，在 <code>speedTestResults.txt</code> 记录四种映射的耗时，比较随机与有序插入对树高的影响。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
+python3 mograde.py <span class="hljs-built_in">test</span> 2  <span class="hljs-comment"># 选做 Q2</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>固定种子生成一串更新操作，用标准库逐次核对。另测空值、清空后重用和选做迭代顺序。共 6 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw05#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw05#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw05&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-hw04/index.html"><small>上一篇</small>HW04 · 渐近分析</a><a href="../../courses/cs61b-hw06/index.html"><small>下一篇</small>HW06 · 期中复习</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E8%AE%A9%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91%E6%94%AF%E6%8C%81%E6%98%A0%E5%B0%84%E6%93%8D%E4%BD%9C">Q1 让二叉搜索树支持映射操作</a><a href="#Q2-%E9%94%AE%E9%9B%86%E3%80%81%E8%BF%AD%E4%BB%A3%E5%92%8C%E5%88%A0%E9%99%A4%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q2 键集、迭代和删除（选做）</a><a href="#%E9%80%9F%E5%BA%A6%E5%AE%9E%E9%AA%8C">速度实验</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E4%BD%9C%E4%B8%9A">测试整份作业</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · HW</b>
     <a href="../../courses/cs61b-hw01/index.html" >HW01 · 环境配置与算术</a><a href="../../courses/cs61b-hw02/index.html" >HW02 · Java 入门</a><a href="../../courses/cs61b-hw03/index.html" >HW03 · 整数链表与断点</a><a href="../../courses/cs61b-hw04/index.html" >HW04 · 渐近分析</a><a href="../../courses/cs61b-hw05/index.html" aria-current="page">HW05 · 二叉搜索树映射</a><a href="../../courses/cs61b-hw06/index.html" >HW06 · 期中复习</a><a href="../../courses/cs61b-hw07/index.html" >HW07 · 哈希表</a><a href="../../courses/cs61b-hw08/index.html" >HW08 · 排序与稳定性</a><a href="../../courses/cs61b-hw09/index.html" >HW09 · 期末综合复习</a>
     </aside></div>

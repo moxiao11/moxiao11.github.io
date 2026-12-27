@@ -216,41 +216,22 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/hw03</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/homeworks/hw03/">HW03 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/3.-references-recursion-and-lists">第 3 章 列表、数组、映射与引用</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/4.-intlists">第 4 章 包、递归与 IntList</a></p>
-<p>这次编辑 <code>src/IntList.java</code> 和 <code>src/IntListMystery.java</code>。链表里的 <code>first</code> 是当前节点存的整数，<code>rest</code> 是下一个节点的引用，末尾用 <code>null</code> 表示。先在纸上画出三个节点，再开始改代码。</p>
-<h2 id="Q1-在原节点上递归加数" tabindex="-1">Q1 在原节点上递归加数</h2>
-<p>完成 <code>IntList.incrRecursiveDestructive(IntList L, int x)</code>。给每个节点里的数都加上 x，返回原来的头节点。必须用递归，方法里不能用 <code>new</code> 创建替代节点。</p>
-<p>例如原来是 <code>3 → 0 → 3</code>，增量是 -2，调用之后应为 <code>1 → -2 → 1</code>。如果另一个变量原先指向第二个节点，它现在也应能读到 -2。先想清楚在哪个位置停下，再想清楚每层递归负责修改什么。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-用调试器读前五次插入" tabindex="-1">Q2 用调试器读前五次插入</h2>
-<p>在 <code>IntListMystery.mystery()</code> 循环中设置断点，调试 <code>main</code>。单步执行生成随机数和插入节点的语句。按<strong>实际插入的时间顺序</strong>记下前五个数，写进 <code>firstFiveNumbers()</code> 的返回数组。</p>
-<p>每次都把新节点放到表头。如果你最后才展开整条链，眼前的顺序和插入顺序有什么关系？原课公开测试只比较和与乘积，还要自己核对顺序。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="Q3-只在第-500-次插入暂停" tabindex="-1">Q3 只在第 500 次插入暂停</h2>
-<p>在断点设置里加入条件，让程序在第 500 个数加入时暂停。判断代码是在更新计数器之前还是之后停下。可以在 Evaluate Expression 中计算 <code>L.iterativeSize()</code> 交叉验证。把该次生成的值填入 <code>middleNumber()</code>。保留随机数种子和循环本身。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<h2 id="测试整份作业" tabindex="-1">测试整份作业</h2>
-<p>基础测试运行原课公开的 3 个 JUnit 方法。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/homeworks/hw03/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/3.-references-recursion-and-lists">第 3 章 列表、数组、映射与引用</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/4.-intlists">第 4 章 包、递归与 IntList</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<ul>
+<li><strong>Q1</strong> 补全 <code>src/IntList.java</code> 的 <code>incrRecursiveDestructive(L, x)</code>。递归地给每个节点的值加 x，返回原头节点，不新建节点。</li>
+<li><strong>Q2</strong> 调试 <code>src/IntListMystery.java</code> 的 <code>mystery()</code>，按插入时间顺序把前 5 个数填入 <code>firstFiveNumbers()</code>。</li>
+<li><strong>Q3</strong> 用条件断点找出第 500 次插入的值，填入 <code>middleNumber()</code>。保留原随机种子和循环。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>  <span class="hljs-comment"># 只测 Q1</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>只加测 Q1，检查头尾节点身份、负增量和单节点。Q2 和 Q3 请用原课公开测试并自行核对断点。共 3 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw03#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw03#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw03&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-hw02/index.html"><small>上一篇</small>HW02 · Java 入门</a><a href="../../courses/cs61b-hw04/index.html"><small>下一篇</small>HW04 · 渐近分析</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E5%9C%A8%E5%8E%9F%E8%8A%82%E7%82%B9%E4%B8%8A%E9%80%92%E5%BD%92%E5%8A%A0%E6%95%B0">Q1 在原节点上递归加数</a><a href="#Q2-%E7%94%A8%E8%B0%83%E8%AF%95%E5%99%A8%E8%AF%BB%E5%89%8D%E4%BA%94%E6%AC%A1%E6%8F%92%E5%85%A5">Q2 用调试器读前五次插入</a><a href="#Q3-%E5%8F%AA%E5%9C%A8%E7%AC%AC-500-%E6%AC%A1%E6%8F%92%E5%85%A5%E6%9A%82%E5%81%9C">Q3 只在第 500 次插入暂停</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E4%BD%9C%E4%B8%9A">测试整份作业</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · HW</b>
     <a href="../../courses/cs61b-hw01/index.html" >HW01 · 环境配置与算术</a><a href="../../courses/cs61b-hw02/index.html" >HW02 · Java 入门</a><a href="../../courses/cs61b-hw03/index.html" aria-current="page">HW03 · 整数链表与断点</a><a href="../../courses/cs61b-hw04/index.html" >HW04 · 渐近分析</a><a href="../../courses/cs61b-hw05/index.html" >HW05 · 二叉搜索树映射</a><a href="../../courses/cs61b-hw06/index.html" >HW06 · 期中复习</a><a href="../../courses/cs61b-hw07/index.html" >HW07 · 哈希表</a><a href="../../courses/cs61b-hw08/index.html" >HW08 · 排序与稳定性</a><a href="../../courses/cs61b-hw09/index.html" >HW09 · 期末综合复习</a>
     </aside></div>

@@ -180,33 +180,25 @@
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
 </svg>
 查看原文</a></div>
-    <div class="prose"><p>原课把这份理论作业放在 Gradescope，查看完整题目需要课程权限。下面是按本周主题另编的自学练习，供你对照思路，不计入 MoGrade。</p>
-<p><strong>参考资料</strong>　<a href="https://www.gradescope.com/courses/1361389/assignments/9174768">HW09 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets">第 15 章 并查集</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/23.-minimum-spanning-trees">第 23 章 最小生成树</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/33.-sorting-and-algorithmic-bounds">第 33 章 排序与算法下界</a></p>
-<h2 id="第一组-为操作挑数据结构" tabindex="-1">第一组　为操作挑数据结构</h2>
-<p>一个活动报名系统要按学号快速查人、按成绩区间列人、按到场顺序取人、随时取出优先级最高的人。分别选一个合适的结构。为每种结构写出查询、插入和删除的代价，并注明哪些结论依赖输入分布或树高。</p>
-<details><summary>自查</summary>
-<p>散列表适合按学号查找，区间检索适合有序映射，队列维护先后顺序，堆支持频繁取极值。解释散列表平均代价时要说清楚负载和散列分布。比较树操作时要区分普通 BST 与平衡树。</p>
-</details>
-<h2 id="第二组-两种看起来很像的树" tabindex="-1">第二组　两种看起来很像的树</h2>
-<p>三角形的边权分别为 AB = 2、AC = 3、BC = 2。从 A 出发，画一棵最短路径树，再画一棵最小生成树。两棵树各自优化的量是什么？</p>
-<details><summary>自查</summary>
-<p>最短路径树选 AB、AC，从 A 到 C 的距离为 3。最小生成树选 AB、BC，总权为 4，但这时从 A 到 C 要走 4。两种贪心选择的依据不同。</p>
-</details>
-<h2 id="第三组-用反例找漏洞" tabindex="-1">第三组　用反例找漏洞</h2>
-<p>给下面每句话构造一个最小反例，并把原句改成成立的命题。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://www.gradescope.com/courses/1361389/assignments/9174768">原题（需课程权限）</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets">第 15 章 并查集</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/23.-minimum-spanning-trees">第 23 章 最小生成树</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/33.-sorting-and-algorithmic-bounds">第 33 章 排序与算法下界</a> · <a href="https://fa26.datastructur.es/resources/exam-archive/">历年试题</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p><strong>本站自编练习</strong></p>
 <ol>
-<li>两个对象的 <code>hashCode</code> 相同，<code>equals</code> 必为真。</li>
-<li>BFS 在任意加权图上都能找到代价最低的路。</li>
-<li>比较排序的下界也约束所有整数排序算法。</li>
+<li>分别为按学号查人、按成绩区间检索、按到场顺序取人和取最高优先级者选择数据结构。列出查询、插入、删除的代价及适用前提。</li>
+<li>已知无向图的边权为 AB = 2、AC = 3、BC = 2。画出以 A 为根的最短路径树和一棵最小生成树，分别计算 A 到 C 的距离及树的总权重。</li>
+<li>为下列说法各给一个反例，再补上成立的条件。
+<ul>
+<li>两个对象的 <code>hashCode</code> 相同，<code>equals</code> 就为真。</li>
+<li>BFS 能在任意加权图上找到代价最低的路径。</li>
+<li>比较排序的下界也适用于所有整数排序算法。</li>
+</ul>
+</li>
 </ol>
-<p>回看<a href="https://fa26.datastructur.es/resources/exam-archive/">历年试题</a>，给错题标明是漏掉前提、复杂度算错还是手算过程出错。隔天把错题重新做一遍。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-hw08/index.html"><small>上一篇</small>HW08 · 排序与稳定性</a><span></span></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E7%AC%AC%E4%B8%80%E7%BB%84-%E4%B8%BA%E6%93%8D%E4%BD%9C%E6%8C%91%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">第一组　为操作挑数据结构</a><a href="#%E7%AC%AC%E4%BA%8C%E7%BB%84-%E4%B8%A4%E7%A7%8D%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%BE%88%E5%83%8F%E7%9A%84%E6%A0%91">第二组　两种看起来很像的树</a><a href="#%E7%AC%AC%E4%B8%89%E7%BB%84-%E7%94%A8%E5%8F%8D%E4%BE%8B%E6%89%BE%E6%BC%8F%E6%B4%9E">第三组　用反例找漏洞</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a>
     <b>CS 61B · HW</b>
     <a href="../../courses/cs61b-hw01/index.html" >HW01 · 环境配置与算术</a><a href="../../courses/cs61b-hw02/index.html" >HW02 · Java 入门</a><a href="../../courses/cs61b-hw03/index.html" >HW03 · 整数链表与断点</a><a href="../../courses/cs61b-hw04/index.html" >HW04 · 渐近分析</a><a href="../../courses/cs61b-hw05/index.html" >HW05 · 二叉搜索树映射</a><a href="../../courses/cs61b-hw06/index.html" >HW06 · 期中复习</a><a href="../../courses/cs61b-hw07/index.html" >HW07 · 哈希表</a><a href="../../courses/cs61b-hw08/index.html" >HW08 · 排序与稳定性</a><a href="../../courses/cs61b-hw09/index.html" aria-current="page">HW09 · 期末综合复习</a>
     </aside></div>

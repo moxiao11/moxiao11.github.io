@@ -216,40 +216,24 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/proj2</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/projects/proj2/">Project 2 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/8.-resizing-arraylist">第 8 章 扩容与循环数组</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/11.-inheritance-iv-iterators-object-methods">第 11 章 迭代器与相等性</a></p>
-<p>在 <code>src</code> 新建 <code>ArrayDeque61B.java</code>，实现本次起始包中的 <code>Deque61B&lt;T&gt;</code>。这次底层存储换成数组。先给每个索引写一句定义，比如它指的是实际队首，还是队首之前的空槽。整份项目都要遵守同一组定义。</p>
-<h2 id="Q1-把数组接成一个环" tabindex="-1">Q1 把数组接成一个环</h2>
-<p>初始容量为 8。实现两端插入、两端读取、两个删除方法、<code>size</code>、<code>isEmpty</code>、<code>get</code> 和 <code>toList</code>。逻辑下标从队头算起，访问越界和空队列读删都返回 <code>null</code>。<code>get</code> 要在常数时间内完成。接口仍保留 <code>getRecursive</code>，此版本按原课要求抛 <code>UnsupportedOperationException</code>。</p>
-<p>试着先加入 0 到 7，再从头部删去 5 个，最后继续从尾部加入 8 到 12。此时逻辑顺序应为 5 到 12，底层可能跨越数组尾部。<code>toList</code> 必须按逻辑顺序给出副本。</p>
-<p>数组满了按倍数扩容。容量大于 8 且使用率降到四分之一或更低时考虑缩容。搬家时保留顺序，重设边界索引。删除后清除无用引用。除了调整容量，两端操作应为常数时间。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-迭代、比较和打印" tabindex="-1">Q2 迭代、比较和打印</h2>
-<p>让 <code>Deque61B&lt;T&gt;</code> 扩展 <code>Iterable&lt;T&gt;</code>，实现从队首到队尾的迭代器，验证增强 <code>for</code> 循环。<code>equals</code> 按元素个数、顺序和值比较，不能依赖数组长度或起始位置。<code>toString</code> 使用与列表相同的格式，例如 <code>[5, 6, 7]</code> 和 <code>[]</code>。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="自己写覆盖测试" tabindex="-1">自己写覆盖测试</h2>
-<p>在 <code>tests/ArrayDeque61BTest.java</code> 中验证空表、首尾混用、无效索引、删空后再添加、扩容前已回绕和连续缩容。测试只通过接口观察结果。再用调试器观察容量变化，确认大量删除后不会长期保留巨大数组。自动检查行为不代表内存和速度已经达标。</p>
-<h2 id="测试整份项目" tabindex="-1">测试整份项目</h2>
-<p>基础测试的 5 项都由本站按题面编写。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/projects/proj2/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/8.-resizing-arraylist">第 8 章 扩容与循环数组</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/11.-inheritance-iv-iterators-object-methods">第 11 章 迭代器与相等性</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>新建 <code>src/ArrayDeque61B.java</code>，用初始容量为 8 的循环数组实现 <code>Deque61B&lt;T&gt;</code>。</p>
+<ul>
+<li><strong>Q1</strong> 实现两端增删和读取、<code>size</code>、<code>isEmpty</code>、<code>get</code> 与 <code>toList</code>。空队列读删和越界访问返回 <code>null</code>。<code>get</code> 为常数时间，<code>getRecursive</code> 抛出 <code>UnsupportedOperationException</code>。</li>
+<li><strong>扩缩容</strong>　满时成倍扩容，容量大于 8 且使用率降至四分之一或更低时缩容。保持逻辑顺序，删除后清除引用。除调整容量外，两端操作为常数时间。</li>
+<li><strong>Q2</strong> 让 <code>Deque61B&lt;T&gt;</code> 扩展 <code>Iterable&lt;T&gt;</code>。按逻辑顺序迭代，<code>equals</code> 比较长度及各项，<code>toString</code> 输出形如 <code>[5, 6, 7]</code> 的字符串。</li>
+<li><strong>手动验收</strong>　在 <code>tests/ArrayDeque61BTest.java</code> 覆盖首尾回绕、连续缩容和删空后复用。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>反复清空后重新增长，用 1,500 次混合操作核对标准库，并比较底层存放位置不同但内容相同的队列。共 5 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj2#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj2#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj2&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-proj1b/index.html"><small>上一篇</small>Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html"><small>下一篇</small>Project 2+ · 声音合成（选做）</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E6%8A%8A%E6%95%B0%E7%BB%84%E6%8E%A5%E6%88%90%E4%B8%80%E4%B8%AA%E7%8E%AF">Q1 把数组接成一个环</a><a href="#Q2-%E8%BF%AD%E4%BB%A3%E3%80%81%E6%AF%94%E8%BE%83%E5%92%8C%E6%89%93%E5%8D%B0">Q2 迭代、比较和打印</a><a href="#%E8%87%AA%E5%B7%B1%E5%86%99%E8%A6%86%E7%9B%96%E6%B5%8B%E8%AF%95">自己写覆盖测试</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E9%A1%B9%E7%9B%AE">测试整份项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · Project</b>
     <a href="../../courses/cs61b-proj0/index.html" >Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" >Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" aria-current="page">Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" >Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" >Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" >Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" >Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" >Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" >Project 5C · BYOW 交互、存档与寻路</a>
     </aside></div>

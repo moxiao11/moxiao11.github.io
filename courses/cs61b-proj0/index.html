@@ -216,45 +216,25 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/proj0</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/projects/proj0/">Project 0 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/1.-introduction">第 1 章 Java 入门</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/2.-defining-and-using-classes">第 2 章 类的定义与使用</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/5.-testing">第 5 章 如何写测试</a></p>
-<p>打开 <code>src/Particle.java</code> 和 <code>src/ParticleSimulator.java</code>。主循环每走一帧，就让网格中的粒子根据邻居行动。先启动 <code>ParticleSimulator</code> 看原始效果，再用小场景一次只验证一条规则。</p>
-<h2 id="Q1-识别粒子，移动状态" tabindex="-1">Q1 识别粒子，移动状态</h2>
-<p>对应原课任务 1–4。补全 <code>color()</code>，先让每种类型各有自己的颜色。空格为黑色，沙子黄色，障碍灰色，水蓝色，喷泉青色，植物绿色，火红色，花为 RGB(255, 141, 161)。在模拟器里切换笔刷，画出一排不同类型，再运行 <code>TestParticle</code>。</p>
-<p><code>moveInto(other)</code> 应让目标接收当前粒子的类型和剩余寿命。原位置变成 <code>EMPTY</code>，寿命重置为 -1。外部仍可能握着这两个对象的引用，要观察对象内部的字段是否真的变了。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-沙子下落，水向两边流" tabindex="-1">Q2 沙子下落，水向两边流</h2>
-<p>对应任务 5–7。<code>fall</code> 先看 <code>Direction.DOWN</code>，只有下方为空才移动。边界外由模拟器当作障碍。<code>action</code> 对空粒子直接结束，障碍不下落。每做完一步都重新检查当前类型，避免已经落下的水在原地再次流动。</p>
-<p><code>flow</code> 在原地、向左、向右之间等概率选一个方向。选中的邻居非空时留在原处，不重新抽签。画一个有底的容器，分别放入沙和水，比较它们的行为。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="Q3-生长、衰老与燃烧" tabindex="-1">Q3 生长、衰老与燃烧</h2>
-<p>对应任务 8–11。植物和花在一次 <code>grow</code> 中各有 10% 的概率尝试向上、向左或向右生长，其余 70% 不动。只能占用空位。新位置获得完整寿命，沿用已有格子的对象。</p>
-<p>在构造器中按 <code>LIFESPANS</code> 初始化植物、花和火的寿命，其余为 -1。实现 <code>decrementLifespan()</code>，在 <code>tick()</code> 中紧跟每次 <code>action</code> 调用它。正值减一，刚好到 0 的粒子当帧清空。按原题任务 10 的配色规则显示剩余寿命。</p>
-<p><code>burn</code> 逐一检查邻居，每个相邻植物或花都有 40% 的概率独立起火，寿命更新为火的完整寿命。确认 <code>action</code> 在正确时机调用了生长和燃烧方法。</p>
-<p>单题测试　<code>python3 mograde.py test 3</code></p>
-<h2 id="手工观察与选做" tabindex="-1">手工观察与选做</h2>
-<p>从同一个场景反复运行，观察从下到上的更新次序对生长、坠落的影响。随机行为用多次试验判断。任务 12、13 的自选扩展和演示视频不计入自测。包内采用常规版本，挑战版可在<a href="https://github.com/Berkeley-CS61B/skeleton-fa26/tree/c373ed274ae54939aeee37ac68e6844d8fe3ef20/proj0_hardmode">官方代码库</a>另行查看。</p>
-<h2 id="测试整份项目" tabindex="-1">测试整份项目</h2>
-<p>基础测试运行原课公开的 14 个 JUnit 方法。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/projects/proj0/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/1.-introduction">第 1 章 Java 入门</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/2.-defining-and-using-classes">第 2 章 类的定义与使用</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/5.-testing">第 5 章 如何写测试</a> · <a href="https://github.com/Berkeley-CS61B/skeleton-fa26/tree/c373ed274ae54939aeee37ac68e6844d8fe3ef20/proj0_hardmode">官方代码库</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>补全 <code>src/Particle.java</code> 和 <code>src/ParticleSimulator.java</code>。</p>
+<ul>
+<li><strong>Q1</strong> 实现 <code>color</code> 和 <code>moveInto</code>。空格、沙、障碍、水、喷泉、植物、火分别用黑、黄、灰、蓝、青、绿、红，花用 RGB(255, 141, 161)。移动时转移类型与寿命，原位置清空并将寿命设为 −1。</li>
+<li><strong>Q2</strong> 实现 <code>fall</code>、<code>flow</code>、<code>action</code>。沙和水只落入下方空格。未下落的水等概率选择原地、左、右，遇阻停留。障碍不动。</li>
+<li><strong>Q3</strong> 实现 <code>grow</code> 和 <code>burn</code>。植物和花向上、左、右的生长概率各为 10%，只占空格。每个相邻植物或花独立以 40% 的概率着火。</li>
+<li><strong>寿命</strong>　按 <code>LIFESPANS</code> 初始化，其他类型取 −1。在 <code>tick</code> 中每次 <code>action</code> 后调用 <code>decrementLifespan</code>，正值减一，到零清空。按原题任务 10 调整配色。</li>
+<li><strong>选做</strong>　完成原题任务 12、13 的扩展和演示。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>检查移动后剩余寿命、空位与障碍两种下落结果，以及新粒子的寿命。共 4 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj0#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj0#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj0&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><span></span><a href="../../courses/cs61b-proj1a/index.html"><small>下一篇</small>Project 1A · 给双端队列写测试</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E8%AF%86%E5%88%AB%E7%B2%92%E5%AD%90%EF%BC%8C%E7%A7%BB%E5%8A%A8%E7%8A%B6%E6%80%81">Q1 识别粒子，移动状态</a><a href="#Q2-%E6%B2%99%E5%AD%90%E4%B8%8B%E8%90%BD%EF%BC%8C%E6%B0%B4%E5%90%91%E4%B8%A4%E8%BE%B9%E6%B5%81">Q2 沙子下落，水向两边流</a><a href="#Q3-%E7%94%9F%E9%95%BF%E3%80%81%E8%A1%B0%E8%80%81%E4%B8%8E%E7%87%83%E7%83%A7">Q3 生长、衰老与燃烧</a><a href="#%E6%89%8B%E5%B7%A5%E8%A7%82%E5%AF%9F%E4%B8%8E%E9%80%89%E5%81%9A">手工观察与选做</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E9%A1%B9%E7%9B%AE">测试整份项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · Project</b>
     <a href="../../courses/cs61b-proj0/index.html" aria-current="page">Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" >Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" >Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" >Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" >Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" >Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" >Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" >Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" >Project 5C · BYOW 交互、存档与寻路</a>
     </aside></div>

@@ -180,57 +180,51 @@
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
 </svg>
 查看原文</a></div>
-    <div class="prose"><p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/proj5/proj5a/">Project 5A 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/28.-software-engineering-i">第 28 章 软件工程与 BYOW</a></p>
-<p>BYOW（Build Your Own World）要求你设计一个可以生成、探索和保存的二维世界。原课用小组专属仓库。自学时可以在自己的项目中用二维数组、字符画或图块表示世界，先交一份能推演的设计。这里不代替课程分组、提交或现场验收。</p>
-<h2 id="从一次完整操作倒推状态" tabindex="-1">从一次完整操作倒推状态</h2>
-<p>设想读者启动程序、创建世界、输入种子、走两步、保存，第二次启动后载入。逐行写出每一步需要读写的数据。画出主菜单、输入种子、探索和退出之间的状态转换。把“世界发生了变化”和“把当前世界画到屏幕上”分开考虑。</p>
-<h2 id="设计文档清单" tabindex="-1">设计文档清单</h2>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/proj5/proj5a/">原课要求</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/28.-software-engineering-i">第 28 章 软件工程与 BYOW</a> · <a href="../../courses/cs61b-proj5b/index.html">5B</a> · <a href="../../courses/cs61b-proj5c/index.html">5C</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>为 BYOW 写一份设计文档。</p>
 <table>
 <thead>
 <tr>
-<th>章节</th>
-<th style="text-align:right">原课占比</th>
-<th>内容</th>
+<th>部分</th>
+<th style="text-align:right">占比</th>
+<th>交付内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>概述</td>
 <td style="text-align:right">5%</td>
-<td>玩法与拟实现的扩展</td>
+<td>玩法和扩展目标</td>
 </tr>
 <tr>
 <td>数据结构</td>
 <td style="text-align:right">30%</td>
-<td>地图、房间、道路、角色、随机状态和存档</td>
+<td>地图、房间、道路、角色、随机状态、存档</td>
 </tr>
 <tr>
 <td>算法</td>
 <td style="text-align:right">40%</td>
-<td>地图生成、菜单、移动、状态栏、保存载入、寻路与扩展</td>
+<td>生成、菜单、移动、状态栏、读写存档、寻路和扩展</td>
 </tr>
 <tr>
 <td>图示</td>
 <td style="text-align:right">20%</td>
-<td>画出界面转换或主循环每轮做什么</td>
+<td>界面状态转换或主循环</td>
 </tr>
 <tr>
 <td>复杂度</td>
 <td style="text-align:right">5%</td>
-<td>用宽高和房间数说明生成与寻路成本</td>
+<td>生成和寻路的时间与空间</td>
 </tr>
 </tbody>
 </table>
-<p>三人组还需规划光源与开关。把不确定的设计单列，例如房间重叠时怎么办、最后一间房无法放下时如何结束、读档后怎样保证后续随机事件一致。</p>
-<h2 id="自行验收" tabindex="-1">自行验收</h2>
-<p>用两个种子在纸上推演生成过程。挑一处断路，让同伴指出该由哪个组件检测。读完 <a href="../../courses/cs61b-proj5b/index.html">5B</a> 和 <a href="../../courses/cs61b-proj5c/index.html">5C</a> 再确定扩展目标。设计可以随实现更新。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
+<p><strong>验收</strong>　用两个种子推演地图生成，再走一遍新建、移动、保存、重启和读档。三人组另需说明光源与开关的设计。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-proj4d/index.html"><small>上一篇</small>Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5b/index.html"><small>下一篇</small>Project 5B · BYOW 世界生成</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E4%BB%8E%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E6%93%8D%E4%BD%9C%E5%80%92%E6%8E%A8%E7%8A%B6%E6%80%81">从一次完整操作倒推状态</a><a href="#%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E6%B8%85%E5%8D%95">设计文档清单</a><a href="#%E8%87%AA%E8%A1%8C%E9%AA%8C%E6%94%B6">自行验收</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a>
     <b>CS 61B · Project</b>
     <a href="../../courses/cs61b-proj0/index.html" >Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" >Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" >Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" >Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" >Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" >Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" aria-current="page">Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" >Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" >Project 5C · BYOW 交互、存档与寻路</a>
     </aside></div>

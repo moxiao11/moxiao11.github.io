@@ -216,41 +216,23 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/proj4c</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/proj4/proj4c/">Project 4C 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/20.-tree-traversals-and-graphs">第 20 章 树与图的遍历</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a></p>
-<p>原课 4C、4D 共用 <code>proj4cd</code>。本站分成两个目录记录成绩。这一步在 <code>proj4c</code> 工作，保留起始包自带的 <code>NGramMap</code>。完整数据请按 <a href="https://fa26.datastructur.es/proj4/proj4-data/#wordnet">WordNet 数据指南</a> 放到 <code>data</code> 下。先用 <code>mograde/synsets.txt</code> 和 <code>mograde/hyponyms.txt</code> 手画小图，自动测评使用这两份小样本。</p>
-<h2 id="Q1-查一个词的全部下位词" tabindex="-1">Q1 查一个词的全部下位词</h2>
-<p>在 <code>src/main/HyponymsHandler.java</code> 里继承 <code>NgordnetQueryHandler</code>，先返回一条固定的问候，确认 <code>Main</code> 用 <code>hyponyms</code> 注册成功。启动 <code>main.Main</code>，在 <code>http://localhost:4567/ngordnet.html</code> 试一下按钮。</p>
-<p>把有向图和词典解析分别封装。每条同义词记录含编号、空格分开的词和释义。一个词可以对应多个编号。下位词关系文件每行先列父编号，再列直接下位编号。<strong>同一个父编号可能分几行出现</strong>，不能让后面一行覆盖前面的边。</p>
-<p>当 k 为 0 时，从这个词所属的全部节点出发，收集这些节点自身和所有可达后代中的词，按大小写敏感的字典序排序并去重。返回列表格式的字符串。不要沿着查到的另一个词重新跳去它的其他含义。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-多个起点如何取交集" tabindex="-1">Q2 多个起点如何取交集</h2>
-<p>每个查询词先产生一组结果，再求这些<strong>词的集合</strong>的交集。不同节点里可能有相同的词。小样本里 <code>fruit</code> 与 <code>green</code> 对应的两条分支都能到达含 <code>lime</code> 的节点，虽然编号不同，结果仍应包含这个词。</p>
-<p>实现 <code>AutograderBuddy.getHyponymsHandler</code>，按传入的四个文件路径建立可工作的处理器。不要把某组数据的路径固定在查询方法里。自动测试经过这个入口，不会启动浏览器。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="手工验收" tabindex="-1">手工验收</h2>
-<p>对照原课的小文件跑单词、多词两个 JUnit 测试。空交集显示 <code>[]</code>。连续发起两个不同查询，确认上一次的访问标记没有污染下一次。把完成的 <code>src</code> 保留下来，下一阶段继续用。</p>
-<h2 id="测试整份项目" tabindex="-1">测试整份项目</h2>
-<p>基础测试的 3 项都由本站按题面编写。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/proj4/proj4c/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/20.-tree-traversals-and-graphs">第 20 章 树与图的遍历</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a> · <a href="https://fa26.datastructur.es/proj4/proj4-data/#wordnet">WordNet 数据指南</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>在 <code>src/main/</code> 中实现 <code>HyponymsHandler</code>，继承 <code>NgordnetQueryHandler</code>，在 <code>Main</code> 注册 <code>hyponyms</code>。保留随包提供的 <code>NGramMap</code>。</p>
+<ul>
+<li><strong>Q1</strong> 分别封装图和词典解析，合并同一父编号的多行边。k 为 0 时，从查询词的所有词义出发，收集自身与全部后代的词。去重后按区分大小写的字典序返回列表字符串。</li>
+<li><strong>Q2</strong> 对每个查询词的结果按<strong>词</strong>取交集，空结果返回 <code>[]</code>。实现 <code>AutograderBuddy.getHyponymsHandler</code>，使用传入的四个文件路径。</li>
+<li><strong>手动验收</strong>　用 <code>mograde/</code> 中的小样本核对 <code>fruit</code> 与 <code>green</code> 的交集中含 <code>lime</code>。完整演示使用 WordNet 数据和 <code>ngordnet.html</code>。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>检查重复父行、同形词、不同节点的同一个单词以及没有共同结果的情况。共 4 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj4c#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj4c#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-proj4c&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-proj4b/index.html"><small>上一篇</small>Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4d/index.html"><small>下一篇</small>Project 4D · 按词频筛选下位词</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E6%9F%A5%E4%B8%80%E4%B8%AA%E8%AF%8D%E7%9A%84%E5%85%A8%E9%83%A8%E4%B8%8B%E4%BD%8D%E8%AF%8D">Q1 查一个词的全部下位词</a><a href="#Q2-%E5%A4%9A%E4%B8%AA%E8%B5%B7%E7%82%B9%E5%A6%82%E4%BD%95%E5%8F%96%E4%BA%A4%E9%9B%86">Q2 多个起点如何取交集</a><a href="#%E6%89%8B%E5%B7%A5%E9%AA%8C%E6%94%B6">手工验收</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E9%A1%B9%E7%9B%AE">测试整份项目</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · Project</b>
     <a href="../../courses/cs61b-proj0/index.html" >Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" >Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" >Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" >Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" >Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" aria-current="page">Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" >Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" >Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" >Project 5C · BYOW 交互、存档与寻路</a>
     </aside></div>

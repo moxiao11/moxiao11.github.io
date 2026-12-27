@@ -180,44 +180,21 @@
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
 </svg>
 查看原文</a></div>
-    <div class="prose"><p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/proj5/proj5c/">Project 5C 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/28.-software-engineering-i">第 28 章 软件工程与 BYOW</a></p>
-<p>在 5B 的地图上加入交互。使用小组仓库时先确认双方都能运行相同版本。本站提供验收清单和操作序列，不收集存档，也不把程序成功启动当成项目通过。</p>
-<h2 id="菜单、种子与移动" tabindex="-1">菜单、种子与移动</h2>
-<p>在主菜单让 N 新建、L 读档、Q 退出，大小写都可用。选择新建后，每输入一位数字就更新屏幕上的种子。按 S 进入对应世界。角色出生在可行走的地板上，W、A、S、D 分别向上、左、下、右移动。撞墙要停在当前格。</p>
-<p>同一初始状态和输入序列应产生相同结果。用不同速度敲相同按键，检查角色是否走到同一格。状态栏要有独立空间，实时显示鼠标所在图块的说明，移动鼠标而不按键时仍能更新，不遮挡地图或闪烁。</p>
-<h2 id="保存和恢复" tabindex="-1">保存和恢复</h2>
-<p>在探索中输入 <code>:Q</code> 或 <code>:q</code> 立即保存并退出。单独按 Q 不能触发同样的效果。为了检查保存是否完整，可做两次实验。</p>
-<table>
-<thead>
-<tr>
-<th>运行</th>
-<th>键盘操作</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>连续运行</td>
-<td><code>N314SDDWWA</code></td>
-</tr>
-<tr>
-<td>中断再继续</td>
-<td><code>N314SDD:Q</code>，重启后 <code>LWWA</code></td>
-</tr>
-</tbody>
-</table>
-<p>比较最终地图、角色、光源、计分和其他扩展状态。只记下当前坐标可能不足以恢复后续行为。</p>
-<h2 id="鼠标寻路与扩展" tabindex="-1">鼠标寻路与扩展</h2>
-<p>第一次点击可达目标时，画出只穿过可行走格子的最短路径。存在多条同长路径时任选一条。再次点同一个目标，角色应沿路径逐格移动。验证目标就在脚下、隔一堵墙和需要绕路三个场景。三人组还要支持按键切换光源。</p>
-<p>根据<a href="https://fa26.datastructur.es/proj5/ambition/">扩展功能清单</a>选取目标。两人组选两项主要功能，或一主一次。三人组选三项主要功能，或两主一次。扩展状态也应能保存和恢复。</p>
-<h2 id="现场验收演练" tabindex="-1">现场验收演练</h2>
-<p>按<a href="https://fa26.datastructur.es/proj5/checkoff/">原课验收说明</a>从一次全新启动开始。让同伴随机给出种子，演示新建、读档、移动、状态栏、寻路和扩展。留一份失败操作序列，修好后从头重放。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/proj5/proj5c/">原课要求</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">第 21 章 图的遍历与表示</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">第 22 章 最短路径</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/28.-software-engineering-i">第 28 章 软件工程与 BYOW</a> · <a href="https://fa26.datastructur.es/proj5/ambition/">扩展功能清单</a> · <a href="https://fa26.datastructur.es/proj5/checkoff/">原课验收说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>在 5B 的地图上实现交互。</p>
+<ul>
+<li><strong>菜单</strong>　<code>N</code> 新建，<code>L</code> 读档，<code>Q</code> 退出，不区分大小写。实时显示输入的种子，<code>S</code> 确认。</li>
+<li><strong>探索</strong>　用 <code>WASD</code> 移动，不能穿墙。状态栏随鼠标更新图块说明。单独按 Q 不退出，输入 <code>:Q</code> 或 <code>:q</code> 保存并退出。</li>
+<li><strong>寻路</strong>　第一次点击可达目标显示最短路径，再点同一位置逐格移动。</li>
+<li><strong>扩展</strong>　两人组选两项主要功能或一主一次。三人组选三项主要功能或两主一次，另需支持灯光开关。</li>
+</ul>
+<p><strong>验收</strong>　比较连续输入 <code>N314SDDWWA</code> 与输入 <code>N314SDD:Q</code> 后重启再输入 <code>LWWA</code> 的结果。地图、角色、光源和扩展状态应一致。</p>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-proj5b/index.html"><small>上一篇</small>Project 5B · BYOW 世界生成</a><span></span></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#%E8%8F%9C%E5%8D%95%E3%80%81%E7%A7%8D%E5%AD%90%E4%B8%8E%E7%A7%BB%E5%8A%A8">菜单、种子与移动</a><a href="#%E4%BF%9D%E5%AD%98%E5%92%8C%E6%81%A2%E5%A4%8D">保存和恢复</a><a href="#%E9%BC%A0%E6%A0%87%E5%AF%BB%E8%B7%AF%E4%B8%8E%E6%89%A9%E5%B1%95">鼠标寻路与扩展</a><a href="#%E7%8E%B0%E5%9C%BA%E9%AA%8C%E6%94%B6%E6%BC%94%E7%BB%83">现场验收演练</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a>
     <b>CS 61B · Project</b>
     <a href="../../courses/cs61b-proj0/index.html" >Project 0 · 粒子模拟器</a><a href="../../courses/cs61b-proj1a/index.html" >Project 1A · 给双端队列写测试</a><a href="../../courses/cs61b-proj1b/index.html" >Project 1B · 链表双端队列</a><a href="../../courses/cs61b-proj2/index.html" >Project 2 · 循环数组双端队列</a><a href="../../courses/cs61b-proj2-extra/index.html" >Project 2+ · 声音合成（选做）</a><a href="../../courses/cs61b-proj3/index.html" >Project 3 · 渗流模型</a><a href="../../courses/cs61b-proj4a/index.html" >Project 4A · 历年词频</a><a href="../../courses/cs61b-proj4b/index.html" >Project 4B · WordNet 设计文档</a><a href="../../courses/cs61b-proj4c/index.html" >Project 4C · WordNet 下位词</a><a href="../../courses/cs61b-proj4d/index.html" >Project 4D · 按词频筛选下位词</a><a href="../../courses/cs61b-proj5a/index.html" >Project 5A · BYOW 世界设计</a><a href="../../courses/cs61b-proj5b/index.html" >Project 5B · BYOW 世界生成</a><a href="../../courses/cs61b-proj5c/index.html" aria-current="page">Project 5C · BYOW 交互、存档与寻路</a>
     </aside></div>

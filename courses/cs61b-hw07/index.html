@@ -216,41 +216,24 @@
 </svg>
 查看原文</a>
   </div><div class="notebook-files"><span data-download-status role="status"></span></div>
-    <div class="prose"><p>解压后进入 <code>CSer/Lectures/CS61B/hw07</code>。第一次在这里运行 <code>python3 mograde.py setup</code>，从 Berkeley 官方仓库获取起始代码和依赖。使用 JDK 25 和 Python 3.11 或更新版本。</p>
-<p><strong>参考资料</strong>　<a href="https://fa26.datastructur.es/homeworks/hw07/">HW07 原课入口</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/26.-hashing-ii">第 26 章 哈希（二）</a></p>
-<p>打开 <code>src/hashmap/MyHashMap.java</code>，保留包名、内部类 <code>Node</code>、<code>buckets</code> 数组和工厂方法。先按同目录的 <code>Map61B</code> 补齐所有签名。只写了部分方法就运行时，Java 会在测试前报告接口未实现。</p>
-<h2 id="Q1-用分离链接处理冲突" tabindex="-1">Q1 用分离链接处理冲突</h2>
-<p>支持无参、指定初始容量、同时指定容量和最大负载因子的三个构造器。默认 16 个桶，负载阈值为 0.75。每个桶是 <code>Collection&lt;Node&gt;</code>，通过 <code>createBucket()</code> 构造。切换桶的集合实现后，映射的行为应保持一致。</p>
-<p>键不会为 <code>null</code>。判断是否同一个键要比较内容。哈希值可能为负，计算数组位置时要覆盖 <code>Integer.MIN_VALUE</code>。同一个桶里能放多个不同的键。更新已有键时只替换值，不增加条目数。实现 <code>put</code>、<code>get</code>、<code>containsKey</code>、<code>size</code> 和 <code>clear</code>。</p>
-<p>负载是条目数除以桶数。<strong>超过</strong>阈值时按倍数增加桶数，按新容量重新分配旧条目。记录一次小容量表从第一个键到首次扩容的过程，核对扩容前后的键值与大小。无需缩容。</p>
-<p>原课限制使用的集合类型。不要直接拿现成的 Map 作为底层存储。除了基本测试，也可在 IDEA 按题面试验另一种桶类型。</p>
-<p>单题测试　<code>python3 mograde.py test 1</code></p>
-<h2 id="Q2-删除与遍历（选做）" tabindex="-1">Q2 删除与遍历（选做）</h2>
-<p>实现 <code>remove(K key)</code>，返回被删掉的值，找不到键时返回 <code>null</code>。让 <code>keySet()</code> 和迭代器都能访问每个键一次。哈希表不承诺按键排序。继续挑战时可以为删除增加一个要求值也匹配的重载。暂时不做的接口方法用 <code>UnsupportedOperationException</code> 标明。</p>
-<p>单题测试　<code>python3 mograde.py test 2</code></p>
-<h2 id="速度实验" tabindex="-1">速度实验</h2>
-<p>进入 <code>tests/speed</code>，先后运行 <code>InsertRandomSpeedTest</code>、<code>InsertInOrderSpeedTest</code> 和 <code>BucketsSpeedTest</code>。让数据量相同，只改变插入顺序或桶的类型。把表格和分析写入 <code>src/results.txt</code>。解释为什么桶本身换成哈希集合后，遍历桶查键仍可能慢。报告由你自行验收。</p>
-<h2 id="测试整份作业" tabindex="-1">测试整份作业</h2>
-<p>基础测试运行原课公开的 12 个 JUnit 方法。 默认只跑必做题。加 <code>--all</code> 包含选做题，选做成绩单列。测试在本机运行，无需登录。</p>
+    <div class="prose"><h2 id="参考阅读" tabindex="-1">参考阅读</h2>
+<p><a href="https://fa26.datastructur.es/homeworks/hw07/">原题</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">第 25 章 哈希（一）</a> · <a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/26.-hashing-ii">第 26 章 哈希（二）</a> · <a href="../../courses/cs61b-frontend/index.html">测评说明</a></p>
+<h2 id="任务" tabindex="-1">任务</h2>
+<p>在 <code>src/hashmap/MyHashMap.java</code> 实现 <code>Map61B</code>。保留 <code>Node</code> 和 <code>buckets</code>，用 <code>createBucket()</code> 创建每个桶。</p>
+<ul>
+<li><strong>Q1</strong> 实现三个构造器和 <code>put</code>、<code>get</code>、<code>containsKey</code>、<code>size</code>、<code>clear</code>。默认 16 个桶，负载上限 0.75。处理冲突及负哈希值，重复键只更新值。超过上限后成倍扩容并重新分桶，禁用现成的 Map 存储数据。</li>
+<li><strong>Q2（选做）</strong> 实现 <code>remove</code>、<code>keySet</code> 和迭代器。删除返回旧值或 <code>null</code>，遍历每个键恰好一次。未做的接口方法抛出 <code>UnsupportedOperationException</code>。</li>
+<li><strong>手动验收</strong>　运行 <code>tests/speed/</code> 下的三组速度测试，把插入顺序和桶类型对耗时的影响写入 <code>src/results.txt</code>。</li>
+</ul>
+<h2 id="测评命令" tabindex="-1">测评命令</h2>
 <pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span>
+python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
+python3 mograde.py <span class="hljs-built_in">test</span> 2  <span class="hljs-comment"># 选做 Q2</span>
 </code></pre>
-<h2 id="MoGrade-加测" tabindex="-1">MoGrade 加测</h2>
-<p>强制多个不同键落入同一桶，并在多轮扩容后逐个查回。再用固定种子的操作和标准容器对照。共 6 项。加 <code>--verbose</code> 可以查看详细报错。</p>
-<pre><code class="language-bash">python3 mograde.py <span class="hljs-built_in">test</span> <span class="hljs-attr">--extra</span>
-</code></pre>
-<h3 id="保存成绩" tabindex="-1">保存成绩</h3>
-<p>第一次提交先运行 <code>python3 mograde.py login</code>，在 <a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw07#key">MoGrade</a> 用 GitHub 登录，生成 CS 61B 专用密钥。把密钥粘贴到终端的隐藏输入框。</p>
-<pre><code class="language-bash">python3 mograde.py submit
-python3 mograde.py submit <span class="hljs-attr">--extra</span>
-</code></pre>
-<p>提交时会重跑所选测试，只上报版本、题号和各项通过情况。<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw07#history">基础记录</a>与<a href="https://mograde-hw0.mograde-hw0.workers.dev/?hw=cs61b-hw07&amp;track=extra#history">加测记录</a>分开保存。成绩只供自测。</p>
-<blockquote>
-<p>依据 <a href="https://fa26.datastructur.es/">UC Berkeley CS 61B · Fall 2026</a> 公开资料整理。中文讲解和本站练习供个人自学，正式选课请遵守<a href="https://fa26.datastructur.es/policies/">原课规定</a>。</p>
-</blockquote>
 </div>
     <div class="adjacent"><a href="../../courses/cs61b-hw06/index.html"><small>上一篇</small>HW06 · 期中复习</a><a href="../../courses/cs61b-hw08/index.html"><small>下一篇</small>HW08 · 排序与稳定性</a></div></article>
     <aside class="toc"><b>本页目录</b>
-    <a href="#Q1-%E7%94%A8%E5%88%86%E7%A6%BB%E9%93%BE%E6%8E%A5%E5%A4%84%E7%90%86%E5%86%B2%E7%AA%81">Q1 用分离链接处理冲突</a><a href="#Q2-%E5%88%A0%E9%99%A4%E4%B8%8E%E9%81%8D%E5%8E%86%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">Q2 删除与遍历（选做）</a><a href="#%E9%80%9F%E5%BA%A6%E5%AE%9E%E9%AA%8C">速度实验</a><a href="#%E6%B5%8B%E8%AF%95%E6%95%B4%E4%BB%BD%E4%BD%9C%E4%B8%9A">测试整份作业</a><a href="#MoGrade-%E5%8A%A0%E6%B5%8B">MoGrade 加测</a>
+    <a href="#%E5%8F%82%E8%80%83%E9%98%85%E8%AF%BB">参考阅读</a><a href="#%E4%BB%BB%E5%8A%A1">任务</a><a href="#%E6%B5%8B%E8%AF%84%E5%91%BD%E4%BB%A4">测评命令</a>
     <b>CS 61B · HW</b>
     <a href="../../courses/cs61b-hw01/index.html" >HW01 · 环境配置与算术</a><a href="../../courses/cs61b-hw02/index.html" >HW02 · Java 入门</a><a href="../../courses/cs61b-hw03/index.html" >HW03 · 整数链表与断点</a><a href="../../courses/cs61b-hw04/index.html" >HW04 · 渐近分析</a><a href="../../courses/cs61b-hw05/index.html" >HW05 · 二叉搜索树映射</a><a href="../../courses/cs61b-hw06/index.html" >HW06 · 期中复习</a><a href="../../courses/cs61b-hw07/index.html" aria-current="page">HW07 · 哈希表</a><a href="../../courses/cs61b-hw08/index.html" >HW08 · 排序与稳定性</a><a href="../../courses/cs61b-hw09/index.html" >HW09 · 期末综合复习</a>
     </aside></div>
