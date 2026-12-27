@@ -15,6 +15,9 @@
     lab: 'CS 61A · Lab',
     project: 'CS 61A · Project',
     cs61b: 'CS 61B · 编程练习',
+    cs61c: 'CS 61C · 公开测评',
+    cs61cPractice: 'CS 61C · 独立自测',
+    '6s081': 'MIT 6.S081 · 实验',
     csapp: 'CSAPP · 自动测评',
     cmu: 'CMU · HW',
   }
@@ -24,6 +27,8 @@
         perflab: 'Performance', shlab: 'Shell', malloclab: 'Malloc', proxylab: 'Proxy' }
       return 'CSAPP · ' + (names[id.slice(6)] ? names[id.slice(6)] + ' Lab' : '旧版练习')
     }
+    if (id.startsWith('6s081-')) return 'MIT 6.S081 · ' + id.slice(6)
+    if (id.startsWith('cs61c-')) return 'CS 61C · ' + id.slice(6).toUpperCase()
     if (id.startsWith('cs61b-')) return 'CS 61B · ' + id.slice(6).toUpperCase()
     return id.startsWith('cs61a-')
       ? 'CS 61A · ' + id.slice(6).replace('-ts', ' (TS)').toUpperCase()
@@ -67,7 +72,7 @@
       last.rel = 'noopener'
       report.append(last)
     }
-    if (data.next && /^(?:(?:cs61[ab]|csapp)-[a-z0-9-]+|hw[0-4])$/.test(data.next)) {
+    if (data.next && /^(?:(?:cs61[abc]|6s081|csapp)-[a-z0-9-]+|hw[0-4])$/.test(data.next)) {
       const link = document.createElement('a')
       link.className = 'resume'
       const slug = data.next.startsWith('hw') ? 'dlsys-' + data.next : data.next
