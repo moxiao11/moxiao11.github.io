@@ -12,10 +12,11 @@
 <link rel="stylesheet" href="../assets/writer.css?v=2">
 <link rel="stylesheet" href="../assets/campus.css?v=2">
 
-<script type="module" src="../assets/radio.js?v=5"></script>
+<script type="module" src="../assets/radio.js?v=6"></script>
 <script defer src="../assets/progress.js"></script>
-<script defer src="../assets/site.js?v=3"></script>
-<script type="module" src="../assets/writer.js?v=2"></script>
+<link rel="stylesheet" href="../assets/interface.css">
+<script type="module" src="../assets/site.js?v=4"></script>
+<script type="module" src="../assets/writer.js?v=3"></script>
 </head>
 <body data-base="../">
 <header class="top"><div class="wrap bar">
@@ -92,9 +93,25 @@
   <path d="M4 12h16" />
   <path d="M4 19h16" />
 </svg>
+<svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
 </button>
-</div></div></header>
-<main class="wrap"><section class="single"><div class="crumb"><a href="../index.html">首页</a><svg aria-hidden="true"
+</div></div><div class="read-line" aria-hidden="true"></div></header>
+<button class="nav-shade" aria-label="关闭导航菜单" hidden tabindex="-1"></button>
+<main class="wrap" data-page="archive"><section class="single archive"><div class="crumb"><a href="../index.html">首页</a><svg aria-hidden="true"
   class="lucide lucide-chevron-right"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -108,7 +125,41 @@
 >
   <path d="m9 18 6-6-6-6" />
 </svg>
-</div><h1>全部文章</h1><a class="row" data-year-group="" href="../courses/cs61a-frontend/index.html">
+</div><h1>全部文章</h1>
+  <div class="archive-tools" hidden>
+    <label><svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" aria-label="筛选文章" placeholder="输入课程或标题" autocomplete="off"></label>
+    <button data-only-saved aria-pressed="false"><svg aria-hidden="true"
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+收藏</button><span data-total role="status"></span>
+  </div>
+  <div class="archive-list"><a class="row" data-post="courses/cs61a-frontend" data-year-group="" href="../courses/cs61a-frontend/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -126,7 +177,7 @@
 </svg>
 </span><div><strong>CS 61A · 前言 · 写在开始 CS 61A 之前</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw01/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw01" data-year-group="" href="../courses/cs61b-hw01/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -147,7 +198,7 @@
 </svg>
 </span><div><strong>CS 61B · HW01 · 环境配置与算术</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw02/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw02" data-year-group="" href="../courses/cs61b-hw02/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -168,7 +219,7 @@
 </svg>
 </span><div><strong>CS 61B · HW02 · Java 入门</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw03/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw03" data-year-group="" href="../courses/cs61b-hw03/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -189,7 +240,7 @@
 </svg>
 </span><div><strong>CS 61B · HW03 · 整数链表与断点</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw04/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw04" data-year-group="" href="../courses/cs61b-hw04/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -210,7 +261,7 @@
 </svg>
 </span><div><strong>CS 61B · HW04 · 渐近分析</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw05/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw05" data-year-group="" href="../courses/cs61b-hw05/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -231,7 +282,7 @@
 </svg>
 </span><div><strong>CS 61B · HW05 · 二叉搜索树映射</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw06/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw06" data-year-group="" href="../courses/cs61b-hw06/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -252,7 +303,7 @@
 </svg>
 </span><div><strong>CS 61B · HW06 · 期中复习</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw07/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw07" data-year-group="" href="../courses/cs61b-hw07/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -273,7 +324,7 @@
 </svg>
 </span><div><strong>CS 61B · HW07 · 哈希表</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw08/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw08" data-year-group="" href="../courses/cs61b-hw08/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -294,7 +345,7 @@
 </svg>
 </span><div><strong>CS 61B · HW08 · 排序与稳定性</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-hw09/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-hw09" data-year-group="" href="../courses/cs61b-hw09/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -315,7 +366,7 @@
 </svg>
 </span><div><strong>CS 61B · HW09 · 期末综合复习</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab01/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab01" data-year-group="" href="../courses/cs61b-lab01/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -336,7 +387,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 01 · 认识 Java</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab02/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab02" data-year-group="" href="../courses/cs61b-lab02/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -357,7 +408,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 02 · 语法与调试器</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab03/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab03" data-year-group="" href="../courses/cs61b-lab03/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -378,7 +429,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 03 · 链表与引用</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab04/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab04" data-year-group="" href="../courses/cs61b-lab04/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -399,7 +450,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 04 · Git 版本与分支</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab05/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab05" data-year-group="" href="../courses/cs61b-lab05/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -420,7 +471,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 05 · 自然顺序与比较器</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab06/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab06" data-year-group="" href="../courses/cs61b-lab06/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -441,7 +492,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 06 · 并查集</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab07/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab07" data-year-group="" href="../courses/cs61b-lab07/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -462,7 +513,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 07 · 计时实验</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab08/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab08" data-year-group="" href="../courses/cs61b-lab08/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -483,7 +534,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 08 · 怎样写技术设计文档</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab09/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab09" data-year-group="" href="../courses/cs61b-lab09/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -504,7 +555,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 09 · 图的遍历</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab10/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab10" data-year-group="" href="../courses/cs61b-lab10/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -525,7 +576,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 10 · 最短路径与哈希分布</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab11/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab11" data-year-group="" href="../courses/cs61b-lab11/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -546,7 +597,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 11 · 图像接缝裁剪</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-lab12/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-lab12" data-year-group="" href="../courses/cs61b-lab12/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -567,7 +618,7 @@
 </svg>
 </span><div><strong>CS 61B · Lab 12 · 用图块构建世界</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj0/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj0" data-year-group="" href="../courses/cs61b-proj0/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -588,7 +639,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 0 · 粒子模拟器</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj1a/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj1a" data-year-group="" href="../courses/cs61b-proj1a/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -609,7 +660,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 1A · 给双端队列写测试</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj1b/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj1b" data-year-group="" href="../courses/cs61b-proj1b/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -630,7 +681,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 1B · 链表双端队列</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj2-extra/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj2-extra" data-year-group="" href="../courses/cs61b-proj2-extra/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -651,7 +702,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 2+ · 声音合成（选做）</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj2/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj2" data-year-group="" href="../courses/cs61b-proj2/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -672,7 +723,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 2 · 循环数组双端队列</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj3/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj3" data-year-group="" href="../courses/cs61b-proj3/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -693,7 +744,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 3 · 渗流模型</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj4a/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj4a" data-year-group="" href="../courses/cs61b-proj4a/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -714,7 +765,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 4A · 历年词频</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj4b/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj4b" data-year-group="" href="../courses/cs61b-proj4b/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -735,7 +786,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 4B · WordNet 设计文档</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj4c/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj4c" data-year-group="" href="../courses/cs61b-proj4c/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -756,7 +807,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 4C · WordNet 下位词</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj4d/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj4d" data-year-group="" href="../courses/cs61b-proj4d/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -777,7 +828,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 4D · 按词频筛选下位词</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj5a/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj5a" data-year-group="" href="../courses/cs61b-proj5a/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -798,7 +849,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 5A · BYOW 世界设计</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj5b/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj5b" data-year-group="" href="../courses/cs61b-proj5b/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -819,7 +870,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 5B · BYOW 世界生成</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61b-proj5c/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61b-proj5c" data-year-group="" href="../courses/cs61b-proj5c/index.html">
     <span class="badge green"><svg aria-hidden="true"
   class="lucide lucide-network"
   xmlns="http://www.w3.org/2000/svg"
@@ -840,7 +891,7 @@
 </svg>
 </span><div><strong>CS 61B · Project 5C · BYOW 交互、存档与寻路</strong>
     <div class="meta">自学课程<i></i>数据结构与算法</div></div>
-    <time>2026-12-26</time></a><a class="row" data-year-group="" href="../courses/cs61a-animator-ts/index.html">
+    <time>2026-12-26</time></a><a class="row" data-post="courses/cs61a-animator-ts" data-year-group="" href="../courses/cs61a-animator-ts/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -858,7 +909,7 @@
 </svg>
 </span><div><strong>CS 61A · Project 4 · Animator · TypeScript</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-animator/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-animator" data-year-group="" href="../courses/cs61a-animator/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -876,7 +927,7 @@
 </svg>
 </span><div><strong>CS 61A · Project 4 · Animator · Gleam</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-ants/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-ants" data-year-group="" href="../courses/cs61a-ants/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -894,7 +945,7 @@
 </svg>
 </span><div><strong>CS 61A · Project 3 · Ants</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-cats/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-cats" data-year-group="" href="../courses/cs61a-cats/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -912,7 +963,7 @@
 </svg>
 </span><div><strong>CS 61A · Project 2 · Cats</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hog-contest/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hog-contest" data-year-group="" href="../courses/cs61a-hog-contest/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -930,7 +981,7 @@
 </svg>
 </span><div><strong>CS 61A · Contest · Hog 策略赛</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hog/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hog" data-year-group="" href="../courses/cs61a-hog/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -948,7 +999,7 @@
 </svg>
 </span><div><strong>CS 61A · Project 1 · Hog</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw01/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw01" data-year-group="" href="../courses/cs61a-hw01/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -966,7 +1017,7 @@
 </svg>
 </span><div><strong>CS 61A · HW01 · 函数</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw02/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw02" data-year-group="" href="../courses/cs61a-hw02/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -984,7 +1035,7 @@
 </svg>
 </span><div><strong>CS 61A · HW02 · 高阶函数</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw03/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw03" data-year-group="" href="../courses/cs61a-hw03/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1002,7 +1053,7 @@
 </svg>
 </span><div><strong>CS 61A · HW03 · 递归</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw04/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw04" data-year-group="" href="../courses/cs61a-hw04/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1020,7 +1071,7 @@
 </svg>
 </span><div><strong>CS 61A · HW04 · 递归数据</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw05/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw05" data-year-group="" href="../courses/cs61a-hw05/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1038,7 +1089,7 @@
 </svg>
 </span><div><strong>CS 61A · HW05 · 列表的原地修改</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw06/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw06" data-year-group="" href="../courses/cs61a-hw06/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1056,7 +1107,7 @@
 </svg>
 </span><div><strong>CS 61A · HW06 · 类与对象</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw07/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw07" data-year-group="" href="../courses/cs61a-hw07/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1074,7 +1125,7 @@
 </svg>
 </span><div><strong>CS 61A · HW07 · Gleam 编程</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw08/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw08" data-year-group="" href="../courses/cs61a-hw08/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1092,7 +1143,7 @@
 </svg>
 </span><div><strong>CS 61A · HW08 · 解释器</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw09/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw09" data-year-group="" href="../courses/cs61a-hw09/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1110,7 +1161,7 @@
 </svg>
 </span><div><strong>CS 61A · HW09 · SQL 查询</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-hw10/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-hw10" data-year-group="" href="../courses/cs61a-hw10/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1128,7 +1179,7 @@
 </svg>
 </span><div><strong>CS 61A · HW10 · 期末反馈</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab00/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab00" data-year-group="" href="../courses/cs61a-lab00/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1146,7 +1197,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 00 · 环境配置与第一次测试</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab01/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab01" data-year-group="" href="../courses/cs61a-lab01/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1164,7 +1215,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 01 · 函数与控制流</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab02/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab02" data-year-group="" href="../courses/cs61a-lab02/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1182,7 +1233,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 02 · 高阶函数</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab03/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab03" data-year-group="" href="../courses/cs61a-lab03/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1200,7 +1251,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 03 · 列表与递归</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab04/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab04" data-year-group="" href="../courses/cs61a-lab04/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1218,7 +1269,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 04 · 链表</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab05/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab05" data-year-group="" href="../courses/cs61a-lab05/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1236,7 +1287,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 05 · 树</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab06/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab06" data-year-group="" href="../courses/cs61a-lab06/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1254,7 +1305,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 06 · 可变数据与类</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab07/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab07" data-year-group="" href="../courses/cs61a-lab07/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1272,7 +1323,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 07 · 迭代器与生成器</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab08/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab08" data-year-group="" href="../courses/cs61a-lab08/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1290,7 +1341,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 08 · Gleam 列表</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab09/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab09" data-year-group="" href="../courses/cs61a-lab09/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1308,7 +1359,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 09 · Web 应用 · 石头剪刀布</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab10/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab10" data-year-group="" href="../courses/cs61a-lab10/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1326,7 +1377,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 10 · SQL 查询</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/cs61a-lab11/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/cs61a-lab11" data-year-group="" href="../courses/cs61a-lab11/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-terminal"
   xmlns="http://www.w3.org/2000/svg"
@@ -1344,7 +1395,7 @@
 </svg>
 </span><div><strong>CS 61A · Lab 11 · SQL 聚合</strong>
     <div class="meta">自学课程<i></i>程序设计入门</div></div>
-    <time>2026-12-24</time></a><a class="row" data-year-group="" href="../courses/dlsys-hw0/index.html">
+    <time>2026-12-24</time></a><a class="row" data-post="courses/dlsys-hw0" data-year-group="" href="../courses/dlsys-hw0/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-brain-circuit"
   xmlns="http://www.w3.org/2000/svg"
@@ -1372,7 +1423,7 @@
 </svg>
 </span><div><strong>10-414/714 · HW0 · 深度学习系统</strong>
     <div class="meta">自学课程<i></i>深度学习系统</div></div>
-    <time>2026-12-21</time></a><a class="row" data-year-group="" href="../courses/dlsys-hw1/index.html">
+    <time>2026-12-21</time></a><a class="row" data-post="courses/dlsys-hw1" data-year-group="" href="../courses/dlsys-hw1/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-brain-circuit"
   xmlns="http://www.w3.org/2000/svg"
@@ -1400,7 +1451,7 @@
 </svg>
 </span><div><strong>10-414/714 · HW1 · 自动微分</strong>
     <div class="meta">自学课程<i></i>深度学习系统</div></div>
-    <time>2026-12-21</time></a><a class="row" data-year-group="" href="../courses/dlsys-hw2/index.html">
+    <time>2026-12-21</time></a><a class="row" data-post="courses/dlsys-hw2" data-year-group="" href="../courses/dlsys-hw2/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-brain-circuit"
   xmlns="http://www.w3.org/2000/svg"
@@ -1428,7 +1479,7 @@
 </svg>
 </span><div><strong>10-414/714 · HW2 · 神经网络库</strong>
     <div class="meta">自学课程<i></i>深度学习系统</div></div>
-    <time>2026-12-21</time></a><a class="row" data-year-group="" href="../courses/dlsys-hw3/index.html">
+    <time>2026-12-21</time></a><a class="row" data-post="courses/dlsys-hw3" data-year-group="" href="../courses/dlsys-hw3/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-brain-circuit"
   xmlns="http://www.w3.org/2000/svg"
@@ -1456,7 +1507,7 @@
 </svg>
 </span><div><strong>10-414/714 · HW3 · NDArray 与 CUDA</strong>
     <div class="meta">自学课程<i></i>深度学习系统</div></div>
-    <time>2026-12-21</time></a><a class="row" data-year-group="" href="../courses/dlsys-hw4/index.html">
+    <time>2026-12-21</time></a><a class="row" data-post="courses/dlsys-hw4" data-year-group="" href="../courses/dlsys-hw4/index.html">
     <span class="badge blue"><svg aria-hidden="true"
   class="lucide lucide-brain-circuit"
   xmlns="http://www.w3.org/2000/svg"
@@ -1484,7 +1535,7 @@
 </svg>
 </span><div><strong>10-414/714 · HW4 · 卷积与序列模型</strong>
     <div class="meta">自学课程<i></i>深度学习系统</div></div>
-    <time>2026-12-21</time></a><a class="row" data-year-group="" href="../courses/pipe/index.html">
+    <time>2026-12-21</time></a><a class="row" data-post="courses/pipe" data-year-group="" href="../courses/pipe/index.html">
     <span class="badge violet"><svg aria-hidden="true"
   class="lucide lucide-cpu"
   xmlns="http://www.w3.org/2000/svg"
@@ -1514,7 +1565,7 @@
 </svg>
 </span><div><strong>6.S081 · 管道里的数据读完了，为什么还在等？</strong>
     <div class="meta">自学课程<i></i>操作系统</div></div>
-    <time>2026-12-14</time></a><a class="row" data-year-group="" href="../courses/routing/index.html">
+    <time>2026-12-14</time></a><a class="row" data-post="courses/routing" data-year-group="" href="../courses/routing/index.html">
     <span class="badge cyan"><svg aria-hidden="true"
   class="lucide lucide-globe"
   xmlns="http://www.w3.org/2000/svg"
@@ -1533,7 +1584,7 @@
 </svg>
 </span><div><strong>CS 168 · 一个数据包如何找到下一跳</strong>
     <div class="meta">自学课程<i></i>计算机网络</div></div>
-    <time>2026-12-12</time></a><a class="row" data-year-group="" href="../courses/buffer/index.html">
+    <time>2026-12-12</time></a><a class="row" data-post="courses/buffer" data-year-group="" href="../courses/buffer/index.html">
     <span class="badge orange"><svg aria-hidden="true"
   class="lucide lucide-database"
   xmlns="http://www.w3.org/2000/svg"
@@ -1552,7 +1603,8 @@
 </svg>
 </span><div><strong>15-445 · 从一次读页理解缓冲池</strong>
     <div class="meta">自学课程<i></i>数据库系统</div></div>
-    <time>2026-12-10</time></a></section></main>
+    <time>2026-12-10</time></a></div>
+  <p class="empty" hidden data-absent></p></section></main>
 <footer class="wrap">© 2026 Moxiao<a href="#" aria-label="返回顶部">回到顶部 <svg aria-hidden="true"
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"
@@ -1608,7 +1660,8 @@
 </svg>
 </span>
     </button>
-    <section id="playlist" hidden>
+    <button data-dismiss-player aria-label="关闭随身听" tabindex="-1"></button>
+    <section id="playlist" aria-label="随身听" hidden>
       <div class="radio-head"><strong><svg aria-hidden="true"
   class="lucide lucide-headphones"
   xmlns="http://www.w3.org/2000/svg"
@@ -1641,7 +1694,8 @@
   <path d="m6 6 12 12" />
 </svg>
 </button></div>
-      <div class="song"><span class="record"></span><div><b data-song></b><small data-artist></small></div></div>
+      <div class="song"><span class="record"></span><div><b data-song></b><small data-artist></small></div>
+        <span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
       <input type="range" min="0" max="100" step=".1" value="0" data-seek aria-label="播放进度">
       <div class="clock"><span>0:00</span><span>0:00</span></div>
       <div class="controls">
@@ -1848,7 +1902,379 @@
         <p class="pair-tip" hidden></p>
       </div>
     </section></aside>
-<dialog aria-label="搜索文章"><form method="dialog"><svg aria-hidden="true"
+<template id="ui-icons"><svg aria-hidden="true"
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-link-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+  <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+  <line x1="8" x2="16" y1="12" y2="12" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-list"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-search-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m13.5 8.5-5 5" />
+  <path d="m8.5 8.5 5 5" />
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-corner-down-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+  <path d="m9 10-5 5 5 5" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-pen-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 21h8" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-trophy"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+  <path d="M4 22h16" />
+  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-flask-conical"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-graduation-cap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-user-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-coffee"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 2v2" />
+  <path d="M14 2v2" />
+  <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+  <path d="M6 2v2" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-terminal"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-network"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-cpu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-globe"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-database"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+<svg aria-hidden="true"
+  class="lucide lucide-brain-circuit"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 13h4" />
+  <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+  <path d="M12 8h8" />
+  <path d="M12 9a4.17 4.17 0 0 1-3 4" />
+  <path d="M16 8V5a2 2 0 0 1 2-2" />
+  <path d="M6 18a4 4 0 0 1-2-7.465" />
+  <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" />
+  <path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518" />
+  <circle cx="16" cy="13" r=".5" fill="currentColor" />
+  <circle cx="18" cy="3" r=".5" fill="currentColor" />
+  <circle cx="20" cy="21" r=".5" fill="currentColor" />
+  <circle cx="20" cy="8" r=".5" fill="currentColor" />
+</svg>
+</template>
+<dialog id="finder" aria-label="搜索文章">
+  <form method="dialog"><svg aria-hidden="true"
   class="lucide lucide-search"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -1863,7 +2289,7 @@
   <path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" />
 </svg>
-<input type="search" placeholder="搜索栏目、文章或正文…" aria-label="搜索内容" autocomplete="off"><button aria-label="关闭搜索"><svg aria-hidden="true"
+<input type="search" placeholder="搜索课程、文章或正文…" aria-label="搜索内容" autocomplete="off" spellcheck="false" role="combobox" aria-controls="results" aria-expanded="true" aria-autocomplete="list"><button aria-label="关闭搜索" value="close"><svg aria-hidden="true"
   class="lucide lucide-x"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -1879,5 +2305,26 @@
   <path d="m6 6 12 12" />
 </svg>
 </button></form>
-<div id="results"></div></dialog>
+  <div class="find-tabs"><button data-scope="all" aria-pressed="true">全部</button><button data-scope="course">课程</button><button data-scope="post">文章</button><button data-scope="saved"><svg aria-hidden="true"
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+收藏</button>
+    <small data-count role="status"></small>
+  </div>
+  <div id="results" role="listbox" aria-label="搜索结果"></div>
+  <div class="find-keys"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<script id="course-entries" type="application/json">[{"title":"CS 61A · 程序设计入门","slug":"courses/cs61a","category":"UC Berkeley","icon":"terminal","color":"blue","course":true},{"title":"CS 61B · 数据结构与算法","slug":"courses/cs61b","category":"UC Berkeley","icon":"network","color":"green","course":true},{"title":"6.S081 · 操作系统","slug":"courses/6s081","category":"MIT","icon":"cpu","color":"violet","course":true},{"title":"CS 168 · 计算机网络","slug":"courses/cs168","category":"UC Berkeley","icon":"globe","color":"cyan","course":true},{"title":"15-445 · 数据库系统","slug":"courses/15445","category":"CMU","icon":"database","color":"orange","course":true},{"title":"10-414/714 · 深度学习系统","slug":"courses/dlsys","category":"CMU","icon":"brain-circuit","color":"blue","course":true}]</script>
+<div class="feedback" role="status" aria-live="polite"></div>
 </body></html>

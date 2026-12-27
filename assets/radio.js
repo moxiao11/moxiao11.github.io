@@ -42,11 +42,17 @@ import { chartEntries, pairSongs } from './chart-library.js'
       localStorage.setItem('moxiao-radio', JSON.stringify(state))
     } catch {}
   }
+  function fill(control) {
+    const filled = Number(control.value) / (Number(control.max) || 1)
+    control.style.setProperty('--filled', (filled * 100).toFixed(2) + '%')
+  }
+  fill(volume)
   function time() {
     const duration = tracks[index].duration || 0
     seek.disabled = !duration
     seek.max = duration
     seek.value = position
+    fill(seek)
     seek.setAttribute('aria-valuetext', clock(position))
     find('.clock span').textContent = clock(position)
     find('.clock span:last-child').textContent = clock(duration)
@@ -93,6 +99,7 @@ import { chartEntries, pairSongs } from './chart-library.js'
     panel.hidden = !open
     document.querySelector('[data-chart]')?.setAttribute('aria-expanded', String(open))
     if (open) {
+      panel.scrollTop = 0
       revealTrack()
       refreshLibrary()
       loadCharts()
@@ -157,6 +164,7 @@ import { chartEntries, pairSongs } from './chart-library.js'
     save()
   }
   volume.oninput = () => {
+    fill(volume)
     audio.volume = Number(volume.value)
     save()
   }
@@ -209,6 +217,23 @@ import { chartEntries, pairSongs } from './chart-library.js'
     opener?.focus({ preventScroll: true })
   }
   find('[data-close]').onclick = close
+  find('[data-dismiss-player]').onclick = close
+  document.addEventListener('closeplayer', () => toggle(false))
+  panel.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !matchMedia('(max-width:760px)').matches) return
+    const buttons = [...panel.querySelectorAll('button:not(:disabled), input:not(:disabled)')].filter(
+      (el) => el.offsetWidth,
+    )
+    const first = buttons[0],
+      last = buttons.at(-1)
+    if (
+      (event.shiftKey && document.activeElement === first) ||
+      (!event.shiftKey && document.activeElement === last)
+    ) {
+      event.preventDefault()
+      ;(event.shiftKey ? last : first).focus()
+    }
+  })
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden) close()
   })

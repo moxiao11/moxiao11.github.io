@@ -241,6 +241,7 @@ import { musicPane, songEditor } from './song-editor.js'
   }
   async function init() {
     active?.abort()
+    active = null
     snapshot = null
     if (editor?.open) editor.close()
     controls()

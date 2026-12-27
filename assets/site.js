@@ -1,10 +1,13 @@
+import { installBookmarks, icon, setupLibrary } from './library.js'
+import { installFinder } from './finder.js'
+import { restoreReading, setupReading } from './reading.js'
+
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => [...document.querySelectorAll(selector)]
 const root = document.documentElement
 const menu = $('#menu')
 const nav = $('#nav')
-const dialog = $('dialog')
-const input = $('dialog input')
+const dialog = $('#finder')
 let base = document.body.dataset.base
 
 function setupDownloads() {
@@ -88,88 +91,33 @@ $('#theme').onclick = () => {
     localStorage.setItem('theme', root.dataset.theme)
   } catch {}
 }
+const shade = $('.nav-shade')
 function showNav(open) {
   menu.setAttribute('aria-expanded', String(open))
   nav.classList.toggle('open', open)
+  shade.hidden = !open
+}
+function setupNav() {
+  const names = ['book-open', 'graduation-cap', 'coffee', 'trophy', 'flask-conical', 'user-round']
+  for (const [i, link] of [...nav.children].entries()) link.prepend(icon(names[i]))
 }
 menu.onclick = () => showNav(!nav.classList.contains('open'))
 document.addEventListener('click', (e) => {
-  if (!menu.contains(e.target) && !nav.contains(e.target)) showNav(false)
+  if (!menu.contains(e.target)) showNav(false)
 })
-
-const normalize = (value) => value.toLowerCase().replace(/\s/g, '')
-function results() {
-  const q = normalize(input.value)
-  const items = $('#results')
-  items.replaceChildren()
-  for (const entry of window.entries) {
-    const title = entry.category + ' · ' + entry.title
-    if (!normalize(title + ' ' + entry.text).includes(q)) continue
-    const a = document.createElement('a')
-    const excerpt = document.createElement('small')
-    a.href = base + entry.slug + '/index.html'
-    a.textContent = entry.title
-    const start = Math.max(0, entry.text.toLowerCase().indexOf(input.value.toLowerCase()) - 18)
-    excerpt.textContent = entry.category + (q ? ' · …' + entry.text.slice(start, start + 60) + '…' : '')
-    a.append(excerpt)
-    items.append(a)
-  }
-  if (!items.children.length) items.innerHTML = '<p>没有找到相关文章，换个关键词试试。</p>'
-}
-function openSearch() {
-  showNav(false)
-  dialog.showModal()
-  input.focus()
-  input.select()
-  if (window.entries) return results()
-  const script = document.createElement('script')
-  script.src = base + 'assets/search.js'
-  $('#results').innerHTML = '<p>读取文章中…</p>'
-  script.onload = results
-  script.onerror = () => {
-    $('#results').innerHTML = '<p>搜索索引读取失败，请重新打开搜索。</p>'
-  }
-  document.head.append(script)
-}
-$('#search').onclick = openSearch
-if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd').textContent = '⌘ K'
-window.addEventListener('keydown', (e) => {
-  if ($('#writer[open]')) return
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault()
-    if (dialog.open) dialog.close()
-    else openSearch()
-  }
-  if (e.key === 'Escape' && !e.isComposing) {
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !shade.hidden) {
     showNav(false)
-    if (dialog.open) {
-      e.preventDefault()
-      dialog.close()
-    }
-  }
-  if (dialog.open && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
-    const list = [input, ...all('#results a')]
-    const next = list.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)
-    e.preventDefault()
-    list[(next + list.length) % list.length].focus()
+    menu.focus()
   }
 })
-input.oninput = () => {
-  if (window.entries) results()
-}
-input.onkeydown = (e) => {
-  if (e.key === 'Enter' && !e.isComposing) {
-    e.preventDefault()
-    $('#results a')?.click()
-  }
-}
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close()
-}
+matchMedia('(max-width:760px)').addEventListener('change', () => showNav(false))
 window.onpageshow = () => {
   dialog.close()
   showNav(false)
 }
+installBookmarks()
+const setupFinder = installFinder(() => showNav(false))
 
 function setupArticle(signal) {
   for (const code of all('pre code')) {
@@ -213,8 +161,28 @@ function setupArticle(signal) {
         event.preventDefault()
         if (location.hash !== tab.hash) history.pushState(null, '', tab.hash)
         showTopic()
+        if (subjects.getBoundingClientRect().top < $('.top').offsetHeight - 1)
+          subjects.scrollIntoView({ block: 'start' })
       })
     }
+    subjects.addEventListener(
+      'keydown',
+      (event) => {
+        const tab = event.target.closest('[data-topic]')
+        if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+        event.preventDefault()
+        const shift = event.key === 'ArrowRight' ? 1 : -1
+        const next =
+          event.key === 'Home'
+            ? tabs[0]
+            : event.key === 'End'
+              ? tabs.at(-1)
+              : tabs[(tabs.indexOf(tab) + shift + tabs.length) % tabs.length]
+        next.focus({ preventScroll: true })
+        next.click()
+      },
+      { signal },
+    )
     subjects.classList.add('enhanced')
     window.addEventListener('hashchange', showTopic, { signal })
     window.addEventListener('popstate', showTopic, { signal })
@@ -318,13 +286,16 @@ function setupTimeline(signal) {
 
 let page
 function setupPage() {
-  page?.abort()
   page = new AbortController()
+  setupNav()
   setupDownloads()
   setupArticle(page.signal)
   campusLight()
   setupNow(page.signal)
   setupTimeline(page.signal)
+  setupLibrary(page.signal)
+  setupFinder(page.signal)
+  setupReading(page.signal)
 }
 setupPage()
 
@@ -340,20 +311,22 @@ if (location.protocol.startsWith('http')) {
   const logo = $('.brand img')
   logo.src = logo.src
   const key = (url) => url.pathname + url.search
-  function jump(url, top) {
+  function jump(url, top, resumeOffset) {
     if (typeof top === 'number') return window.scrollTo(0, top)
     let anchor
     try {
       anchor = document.getElementById(decodeURIComponent(url.hash.slice(1)))
     } catch {}
+    if (resumeOffset !== undefined && restoreReading(anchor, Number(resumeOffset))) return
     if (anchor && !anchor.matches('[data-topic],[data-stage]')) anchor.scrollIntoView()
     else window.scrollTo(0, 0)
   }
-  async function follow(url, back = false) {
+  async function follow(url, back = false, resumeOffset) {
     pending?.abort()
     const task = new AbortController()
     const timer = setTimeout(() => task.abort(), 12000)
     pending = task
+    const delay = setTimeout(() => root.classList.add('navigating'), 160)
     try {
       const res = await fetch(url, { signal: task.signal, redirect: 'error' })
       if (!res.ok || !res.headers.get('content-type')?.includes('text/html')) throw Error()
@@ -378,12 +351,15 @@ if (location.protocol.startsWith('http')) {
         style.href = base + 'assets/katex.min.css'
         document.head.append(style)
       }
+      page.abort()
       $('main').replaceWith(main)
       main.tabIndex = -1
       main.focus({ preventScroll: true })
+      if (!back && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        main.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 170, easing: 'ease-out' })
       setupPage()
       document.dispatchEvent(new Event('pagechange'))
-      jump(url, back ? history.state?.top : undefined)
+      jump(url, back ? history.state?.top : undefined, resumeOffset)
     } catch {
       if (pending === task) {
         if (back || url.href === location.href) location.reload()
@@ -391,6 +367,8 @@ if (location.protocol.startsWith('http')) {
       }
     } finally {
       clearTimeout(timer)
+      clearTimeout(delay)
+      if (!pending || pending === task) root.classList.remove('navigating')
       if (pending === task) pending = null
     }
   }
@@ -425,7 +403,7 @@ if (location.protocol.startsWith('http')) {
       return
     }
     event.preventDefault()
-    follow(url)
+    follow(url, false, link.dataset.resumeOffset)
   })
   window.addEventListener('popstate', () => {
     pending?.abort()
