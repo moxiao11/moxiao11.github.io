@@ -13,13 +13,19 @@
 <link rel="stylesheet" href="../../assets/writer.css?v=2">
 <link rel="stylesheet" href="../../assets/campus.css?v=2">
 
-<script type="module" src="../../assets/radio.js?v=6"></script>
-<script defer src="../../assets/progress.js"></script>
 <link rel="stylesheet" href="../../assets/interface.css">
 <link rel="stylesheet" href="../../assets/journal.css">
 
-<script type="module" src="../../assets/site.js?v=5"></script>
+<link rel="modulepreload" href="../../assets/library.js?v=2">
+<link rel="modulepreload" href="../../assets/topics.js">
+<link rel="modulepreload" href="../../assets/journal.js">
+<link rel="modulepreload" href="../../assets/posts.js">
+<link rel="modulepreload" href="../../assets/finder.js?v=2">
+<link rel="modulepreload" href="../../assets/reading.js?v=2">
+<script type="module" src="../../assets/site.js?v=6"></script>
 <script type="module" src="../../assets/writer.js?v=4"></script>
+<script type="module" src="../../assets/radio.js?v=6"></script>
+<script defer src="../../assets/progress.js"></script>
 </head>
 <body data-base="../../">
 <a href="#main" class="skip">跳到正文</a>
@@ -1021,6 +1027,51 @@ MoGrade 测评</a>
 </a>
         </section>
     </div></section></main>
+<script>(function enableTopics(subjects) {
+  if (subjects.refreshTopic) return subjects.refreshTopic
+  const tabs = Array.from(subjects.querySelectorAll('[data-topic]'))
+  const grades = document.querySelector('[data-course-grade]')
+  function showTopic() {
+    const selected = tabs.find((tab) => tab.hash === location.hash) || tabs[0]
+    for (const tab of tabs) {
+      if (tab === selected) tab.setAttribute('aria-current', 'location')
+      else tab.removeAttribute('aria-current')
+    }
+    const url = new URL(grades.href)
+    url.searchParams.set('hw', selected.dataset.grade)
+    grades.href = url.href
+    for (const list of subjects.querySelectorAll('[data-list]'))
+      list.hidden = list.dataset.list !== selected.dataset.topic
+    subjects.dispatchEvent(new Event('topicchange'))
+  }
+  for (const tab of tabs) {
+    tab.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (location.hash !== tab.hash) history.pushState(null, '', tab.hash)
+      showTopic()
+      if (subjects.getBoundingClientRect().top < document.querySelector('.top').offsetHeight - 1)
+        subjects.scrollIntoView({ block: 'start' })
+    })
+  }
+  subjects.addEventListener('keydown', (event) => {
+    const tab = event.target.closest('[data-topic]')
+    if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+    event.preventDefault()
+    const shift = event.key === 'ArrowRight' ? 1 : -1
+    const next =
+      event.key === 'Home'
+        ? tabs[0]
+        : event.key === 'End'
+          ? tabs.at(-1)
+          : tabs[(tabs.indexOf(tab) + shift + tabs.length) % tabs.length]
+    next.focus({ preventScroll: true })
+    next.click()
+  })
+  subjects.classList.add('enhanced')
+  subjects.refreshTopic = showTopic
+  return showTopic
+})(document.querySelector('.subjects'))()</script>
 <footer class="wrap"><span><svg aria-hidden="true"
   class="lucide lucide-send"
   xmlns="http://www.w3.org/2000/svg"

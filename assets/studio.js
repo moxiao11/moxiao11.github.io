@@ -1055,6 +1055,7 @@ export async function openStudio(signal) {
   )
   document.addEventListener('authorchange', safe(onAuth), { signal })
   lock(true)
+  root.inert = false
   const initial = initialId && !waitForId ? await localArticle(initialId).catch(() => null) : null
   if (signal.aborted) return
   if (waitForId) awaiting(waitForId)

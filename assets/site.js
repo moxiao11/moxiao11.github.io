@@ -1,3 +1,4 @@
+import { enableTopics } from './topics.js'
 import { attachPosts, showPost } from './posts.js'
 import { setupJournal } from './journal.js'
 import { installBookmarks, icon, setupLibrary, read, write, make } from './library.js?v=2'
@@ -183,49 +184,7 @@ function setupArticle(signal) {
   // Keep course links shareable and preserve the selected list on back navigation.
   const subjects = $('.subjects')
   if (subjects) {
-    const tabs = all('[data-topic]')
-    const grades = $('[data-course-grade]')
-    function showTopic() {
-      const selected = tabs.find((tab) => tab.hash === location.hash) || tabs[0]
-      for (const tab of tabs) {
-        if (tab === selected) tab.setAttribute('aria-current', 'location')
-        else tab.removeAttribute('aria-current')
-      }
-      const url = new URL(grades.href)
-      url.searchParams.set('hw', selected.dataset.grade)
-      grades.href = url.href
-      for (const list of all('[data-list]')) list.hidden = list.dataset.list !== selected.dataset.topic
-      subjects.dispatchEvent(new Event('topicchange'))
-    }
-    for (const tab of tabs) {
-      tab.addEventListener('click', (event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-        event.preventDefault()
-        if (location.hash !== tab.hash) history.pushState(null, '', tab.hash)
-        showTopic()
-        if (subjects.getBoundingClientRect().top < $('.top').offsetHeight - 1)
-          subjects.scrollIntoView({ block: 'start' })
-      })
-    }
-    subjects.addEventListener(
-      'keydown',
-      (event) => {
-        const tab = event.target.closest('[data-topic]')
-        if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
-        event.preventDefault()
-        const shift = event.key === 'ArrowRight' ? 1 : -1
-        const next =
-          event.key === 'Home'
-            ? tabs[0]
-            : event.key === 'End'
-              ? tabs.at(-1)
-              : tabs[(tabs.indexOf(tab) + shift + tabs.length) % tabs.length]
-        next.focus({ preventScroll: true })
-        next.click()
-      },
-      { signal },
-    )
-    subjects.classList.add('enhanced')
+    const showTopic = enableTopics(subjects)
     window.addEventListener('hashchange', showTopic, { signal })
     window.addEventListener('popstate', showTopic, { signal })
     showTopic()
@@ -363,16 +322,23 @@ function setupPage(afterArticle) {
   }
   ready()
   if ($('[data-studio]')) {
-    import('./studio.js')
+    import('./studio.js?v=2')
       .then((module) => {
         if (!signal.aborted) return module.openStudio(signal)
       })
       .catch((error) => {
         if (signal.aborted) return
         console.error(error)
+        const studio = $('[data-studio]')
+        studio.inert = false
+        studio.setAttribute('aria-busy', 'false')
+        for (const section of studio.querySelectorAll('.studio-layout,.studio-bar,.studio-wait'))
+          section.inert = true
         const status = $('.studio-status')
         status.hidden = false
-        status.textContent = '写作台加载失败，请刷新重试。'
+        const retry = make('button', '重试')
+        retry.onclick = () => location.reload()
+        status.replaceChildren('写作台加载失败。', retry)
       })
   }
 }

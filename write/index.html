@@ -13,13 +13,23 @@
 <link rel="stylesheet" href="../assets/writer.css?v=2">
 <link rel="stylesheet" href="../assets/campus.css?v=2">
 <link rel="stylesheet" href="../assets/katex.min.css">
-<script type="module" src="../assets/radio.js?v=6"></script>
-<script defer src="../assets/progress.js"></script>
 <link rel="stylesheet" href="../assets/interface.css">
 <link rel="stylesheet" href="../assets/journal.css">
 <link rel="stylesheet" href="../assets/studio.css">
-<script type="module" src="../assets/site.js?v=5"></script>
+<link rel="modulepreload" href="../assets/library.js?v=2">
+<link rel="modulepreload" href="../assets/topics.js">
+<link rel="modulepreload" href="../assets/journal.js">
+<link rel="modulepreload" href="../assets/posts.js">
+<link rel="modulepreload" href="../assets/finder.js?v=2">
+<link rel="modulepreload" href="../assets/reading.js?v=2">
+<link rel="modulepreload" href="../assets/studio.js?v=2">
+<link rel="modulepreload" href="../assets/format.js">
+<link rel="modulepreload" href="../assets/drafts.js">
+<link rel="modulepreload" href="../assets/rich-pad.js">
+<script type="module" src="../assets/site.js?v=6"></script>
 <script type="module" src="../assets/writer.js?v=4"></script>
+<script type="module" src="../assets/radio.js?v=6"></script>
+<script defer src="../assets/progress.js"></script>
 </head>
 <body data-base="../">
 <a href="#main" class="skip">跳到正文</a>
@@ -131,7 +141,7 @@
 </button>
 </div></div><div class="read-line" aria-hidden="true"></div></header>
 <button class="nav-shade" aria-label="关闭导航菜单" hidden tabindex="-1"></button>
-<main class="wrap" id="main" tabindex="-1" data-page="write"><section class="studio" data-studio><h1 class="writing-label">写文章</h1>
+<main class="wrap" id="main" tabindex="-1" data-page="write"><section class="studio" data-studio inert aria-busy="true"><h1 class="writing-label">写文章</h1>
     <div class="studio-bar">
       <button data-library type="button" title="我的文章" aria-label="我的文章" aria-haspopup="dialog"><svg aria-hidden="true"
   class="lucide lucide-notebook-tabs"
@@ -172,7 +182,7 @@
   <path d="M12 5v14" />
 </svg>
 </button>
-      <span data-save-state role="status" aria-live="polite">本机草稿</span>
+      <span data-save-state role="status" aria-live="polite">正在打开…</span>
       <div class="studio-buttons">
         <button data-login type="button" aria-label="作者登录"><svg aria-hidden="true"
   class="lucide lucide-user-round"
@@ -1064,6 +1074,7 @@ Markdown</button>
     <p class="studio-status" aria-live="polite" role="status" hidden></p>
     <noscript>写文章需要启用 JavaScript。</noscript>
   </section></main>
+
 <footer class="wrap"><span><svg aria-hidden="true"
   class="lucide lucide-send"
   xmlns="http://www.w3.org/2000/svg"
