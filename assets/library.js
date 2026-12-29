@@ -20,6 +20,12 @@ export function write(name, value) {
     return false
   }
 }
+export function pageHref(slug) {
+  const path = slug.startsWith('post/')
+    ? 'post/index.html?id=' + encodeURIComponent(slug.slice(5))
+    : slug + '/index.html'
+  return document.body.dataset.base + path
+}
 export function icon(name) {
   const icons = document.querySelector('#ui-icons').content
   return (icons.querySelector('.lucide-' + name) || icons.querySelector('.lucide-book-open')).cloneNode(
@@ -41,6 +47,10 @@ export function toast(message) {
 }
 export function favorites() {
   const stored = read('bookmarks', [])
+  return new Set(Array.isArray(stored) ? stored : [])
+}
+export function finished() {
+  const stored = read('finished', [])
   return new Set(Array.isArray(stored) ? stored : [])
 }
 function mark(button, saved) {
@@ -83,11 +93,7 @@ function resume(container) {
   )
     return
   const link = make('a')
-  link.href =
-    document.body.dataset.base +
-    saved.slug +
-    '/index.html' +
-    (saved.heading ? '#' + encodeURIComponent(saved.heading) : '')
+  link.href = pageHref(saved.slug) + (saved.heading ? '#' + encodeURIComponent(saved.heading) : '')
   if (Number.isFinite(saved.offset)) link.dataset.resumeOffset = saved.offset
   const title = make('span', saved.title)
   title.title = saved.title
@@ -106,7 +112,8 @@ function resume(container) {
   container.hidden = false
 }
 
-export const normalize = (text) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '').replaceAll('cs:app', 'csapp')
+export const normalize = (text) =>
+  text.normalize('NFKC').toLowerCase().replace(/\s+/g, '').replaceAll('cs:app', 'csapp')
 export const keywords = (query) => query.trim().split(/\s+/).map(normalize).filter(Boolean)
 export function searchHits(entries, query, scope, saved) {
   const tokens = keywords(query)
@@ -162,40 +169,61 @@ export function setupLibrary(signal) {
     layout.hidden = false
   }
   const archive = document.querySelector('.archive-tools')
-  const saved = favorites()
-  for (const row of document.querySelectorAll(
-    '.archive-list > a, .subject-page a.study-row:not([target]), .subject-page a.row',
-  )) {
-    const slug = row.dataset.post || row.pathname.match(/(courses\/[a-z0-9-]+)\/index\.html$/)?.[1]
-    if (!slug) continue
-    const item = make('div')
-    item.className = 'shelf-item'
-    const button = make('button')
-    button.dataset.save = slug
-    button.append(icon('bookmark'))
-    row.replaceWith(item)
-    item.append(row, button)
+  function wrapRows() {
+    for (const row of document.querySelectorAll(
+      '.archive-list > a, .subject-page a.study-row:not([target]), .subject-page a.row',
+    )) {
+      if (row.closest('.shelf-item')) continue
+      const slug = row.dataset.post || row.pathname.match(/(courses\/[a-z0-9-]+)\/index\.html$/)?.[1]
+      if (!slug) continue
+      row.dataset.post = slug
+      const item = make('div')
+      item.className = 'shelf-item'
+      const button = make('button')
+      button.dataset.save = slug
+      button.append(icon('bookmark'))
+      row.replaceWith(item)
+      item.append(row, button)
+    }
+    refreshMarks(favorites())
   }
-  refreshMarks(saved)
+  wrapRows()
+  document.addEventListener('articleschange', wrapRows, { signal })
   if (!archive) return
   archive.hidden = false
   const filter = archive.querySelector('input')
-  const only = archive.querySelector('button')
-  const lines = Array.from(document.querySelectorAll('.archive-list .shelf-item'), (item) => {
-    const row = item.querySelector('a')
-    return { item, slug: row.dataset.post, text: normalize(row.textContent + row.dataset.post) }
-  })
+  const only = archive.querySelector('[data-only-saved]')
+  const completed = archive.querySelector('[data-only-read]')
+  const section = archive.querySelector('select')
+  const lines = () =>
+    Array.from(document.querySelectorAll('.archive-list .shelf-item'), (item) => {
+      const row = item.querySelector('a')
+      return {
+        item,
+        group: row.dataset.group,
+        slug: row.dataset.post,
+        text: normalize(row.textContent + row.dataset.post),
+      }
+    })
   // Keep the filter with this history entry so Back restores the same list.
   const state = history.state?.archive
+  section.value = state?.section || ''
   filter.value = state?.query || ''
   only.setAttribute('aria-pressed', String(!!state?.onlySaved))
+  completed.setAttribute('aria-pressed', String(!!state?.onlyRead))
   function apply() {
     const saved = favorites()
+    const checked = finished()
+    const reads = completed.getAttribute('aria-pressed') === 'true'
     const tokens = keywords(filter.value)
     const onlySaved = only.getAttribute('aria-pressed') === 'true'
     let n = 0
-    for (const { item, slug, text } of lines) {
-      item.hidden = (onlySaved && !saved.has(slug)) || !tokens.every((token) => text.includes(token))
+    for (const { item, group, slug, text } of lines()) {
+      item.hidden =
+        (reads && !checked.has(slug)) ||
+        (section.value && group !== section.value) ||
+        (onlySaved && !saved.has(slug)) ||
+        !tokens.every((token) => text.includes(token))
       if (!item.hidden) n++
     }
     archive.querySelector('[data-total]').textContent = n + ' 篇'
@@ -203,18 +231,31 @@ export function setupLibrary(signal) {
     absent.hidden = n > 0
     if (!n)
       absent.textContent =
-        onlySaved && !saved.size ? '还没有收藏。点文章旁的书签就能存下它。' : '没有匹配的文章。'
+        reads && !checked.size
+          ? '还没有标记为已读的文章。'
+          : onlySaved && !saved.size
+            ? '还没有收藏。点文章旁的书签就能存下它。'
+            : '没有匹配的文章。'
   }
   function updateFilter() {
     apply()
-    const archive = { query: filter.value, onlySaved: only.getAttribute('aria-pressed') === 'true' }
+    const archive = {
+      section: section.value,
+      query: filter.value,
+      onlyRead: completed.getAttribute('aria-pressed') === 'true',
+      onlySaved: only.getAttribute('aria-pressed') === 'true',
+    }
     history.replaceState({ ...history.state, archive }, '')
   }
+  section.onchange = updateFilter
+  document.addEventListener('articleschange', apply, { signal })
   filter.oninput = updateFilter
-  only.onclick = () => {
-    only.setAttribute('aria-pressed', String(only.getAttribute('aria-pressed') !== 'true'))
-    updateFilter()
-  }
+  for (const button of [only, completed])
+    button.onclick = () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'))
+      updateFilter()
+    }
   document.addEventListener('bookmarkschange', apply, { signal })
+  document.addEventListener('readingmarks', apply, { signal })
   apply()
 }

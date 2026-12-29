@@ -1,4 +1,5 @@
-import { favorites, icon, make, read, searchHits, write } from './library.js'
+import { searchPosts, loadSearchPosts } from './posts.js'
+import { pageHref, favorites, icon, make, read, searchHits, write } from './library.js?v=2'
 
 function markedText(text, query) {
   const fragment = document.createDocumentFragment()
@@ -58,7 +59,7 @@ export function installFinder(closeNav) {
     if (!window.entries) return
     const q = input.value.slice(0, 120)
     const saved = favorites()
-    const hits = searchHits([...courses, ...window.entries], q, scope, saved)
+    const hits = searchHits([...courses, ...searchPosts(), ...window.entries], q, scope, saved)
     const content = document.createDocumentFragment()
     input.removeAttribute('aria-activedescendant')
     count.textContent = hits.length + ' 项'
@@ -66,7 +67,7 @@ export function installFinder(closeNav) {
       const result = make('a')
       result.id = 'hit-' + i
       result.role = 'option'
-      result.href = base() + entry.slug + '/index.html'
+      result.href = pageHref(entry.slug)
       result.tabIndex = -1
       const badge = make('span')
       badge.className = 'badge ' + entry.color
@@ -119,6 +120,7 @@ export function installFinder(closeNav) {
     document.dispatchEvent(new Event('closeplayer'))
     scope = mode
     if (mode === 'saved') input.value = ''
+    loadSearchPosts().catch(() => {})
     dialog.showModal()
     fitKeyboard()
     input.focus()
@@ -154,10 +156,18 @@ export function installFinder(closeNav) {
     if (e.target === dialog) dialog.close()
   }
   document.querySelector('#search').onclick = () => open()
-  if (/Mac|iPhone|iPad/.test(navigator.platform))
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     document.querySelector('#search kbd').textContent = '⌘ K'
+    document.querySelector('#search').setAttribute('aria-label', '搜索文章 ⌘ K')
+  }
   window.addEventListener('keydown', (e) => {
-    if (e.isComposing || document.querySelector('dialog[open]:not(#finder)')) return
+    if (
+      e.defaultPrevented ||
+      e.isComposing ||
+      e.target.closest?.('[data-studio] [contenteditable]') ||
+      document.querySelector('dialog[open]:not(#finder)')
+    )
+      return
     const shortcut = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'
     const slash =
       e.key === '/' &&
@@ -175,6 +185,9 @@ export function installFinder(closeNav) {
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-saved]')) open('saved')
   })
+  document.addEventListener('articleindex', () => {
+    if (dialog.open) render()
+  })
   document.addEventListener('bookmarkschange', () => {
     if (dialog.open) render()
   })
@@ -184,19 +197,18 @@ export function installFinder(closeNav) {
     const surprise = document.querySelector('[data-surprise]')
     if (!surprise) return
     surprise.onclick = async (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || surprise.dataset.ready)
-        return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || surprise.dataset.ready) return
       event.preventDefault()
       if (surprise.hasAttribute('aria-busy')) return
       surprise.setAttribute('aria-busy', 'true')
       try {
-        const articles = await load()
+        const articles = [...searchPosts(), ...(await load())]
         if (signal.aborted) return
         const choices = articles.filter((p) => p.slug !== read('last-pick'))
         const entry = choices[Math.floor(Math.random() * choices.length)] || articles[0]
         if (entry) {
           write('last-pick', entry.slug)
-          surprise.href = base() + entry.slug + '/index.html'
+          surprise.href = pageHref(entry.slug)
         }
         surprise.dataset.ready = 'true'
         surprise.click()

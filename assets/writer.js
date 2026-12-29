@@ -1,6 +1,6 @@
 import { musicPane, songEditor } from './song-editor.js'
 
-;(() => {
+export const author = (() => {
   const local = location.origin === 'http://127.0.0.1:4378'
   const worker = local ? 'http://127.0.0.1:8797' : 'https://mograde-hw0.mograde-hw0.workers.dev'
   const api = worker + '/api/blog/'
@@ -57,6 +57,7 @@ import { musicPane, songEditor } from './song-editor.js'
         err.status = res.status
         throw err
       }
+      if (res.headers.get('Content-Type')?.startsWith('image/webp')) return await res.blob()
       if (res.status !== 204) return await res.json()
     } finally {
       clearTimeout(timer)
@@ -75,8 +76,11 @@ import { musicPane, songEditor } from './song-editor.js'
       else sessionStorage.removeItem(storage)
     } catch {}
     controls()
+    document.dispatchEvent(new Event('authorchange'))
   }
   function controls() {
+    const article = $('[data-edit-post]')
+    if (article) article.hidden = !signedIn
     const manage = $('[data-music-admin]')
     if (manage) {
       manage.hidden = !signedIn || !snapshot || !$('[data-notes]')
@@ -98,9 +102,14 @@ import { musicPane, songEditor } from './song-editor.js'
     for (const node of document.querySelectorAll('.jot-edit')) node.hidden = !signedIn
   }
   function login() {
-    if (popup && !popup.closed) return popup.focus()
+    if (!canLogin) return false
+    if (popup && !popup.closed) {
+      popup.focus()
+      return true
+    }
     popup = window.open(api + 'connect?mode=editor', '_blank', 'popup,width=490,height=600')
     if (!popup) notify('登录窗口被拦住了，允许弹窗后再试一次。')
+    return !!popup
   }
   window.addEventListener('message', async (event) => {
     if (!popup || event.source !== popup || event.origin !== worker) return
@@ -119,7 +128,7 @@ import { musicPane, songEditor } from './song-editor.js'
   async function logout() {
     const key = token
     setLogin(null)
-    editor.close()
+    editor?.close()
     try {
       await request('editor', 'DELETE', null, key)
       notify('已退出编辑。')
@@ -234,7 +243,15 @@ import { musicPane, songEditor } from './song-editor.js'
         const retry = button('重新加载', load)
         retry.className = 'jot-retry'
         $('[data-notes]').replaceChildren('手记暂时没能加载。', retry)
-        if (home) $('[data-activities]').textContent = '暂时无法读取'
+        if (home) {
+          const reload = button('近况加载失败，点此重试', () => {
+            reload.disabled = true
+            reload.textContent = '正在重试…'
+            load()
+          })
+          reload.className = 'now-retry'
+          $('[data-activities]').replaceChildren(reload)
+        }
       }
       return false
     }
@@ -245,8 +262,8 @@ import { musicPane, songEditor } from './song-editor.js'
     snapshot = null
     if (editor?.open) editor.close()
     controls()
-    if (!$('[data-notes]')) return
-    load()
+    if ($('[data-notes]')) load()
+    else if (!$('[data-studio],[data-story]')) return
     if (!token) return
     const key = token
     try {
@@ -256,6 +273,7 @@ import { musicPane, songEditor } from './song-editor.js'
       if (key === token && error.status === 401) setLogin(null)
     }
   }
+  document.addEventListener('postready', controls)
   document.addEventListener('pagechange', init)
   function refresh() {
     if (!document.hidden && !editor?.open && Date.now() - lastRead > 30000) load()
@@ -579,4 +597,26 @@ import { musicPane, songEditor } from './song-editor.js'
       ).focus()
   }
   init()
+  return {
+    get signedIn() {
+      return signedIn
+    },
+    canLogin,
+    login,
+    logout,
+    async request(path, payload, signal) {
+      if (
+        !token ||
+        !/^studio\/(?:list(?:\?after=[a-z0-9-]+)?|[a-f0-9-]{36}(?:\/image\/[a-f0-9-]{36})?)$/.test(path)
+      )
+        throw Error('请先登录。')
+      const key = token
+      try {
+        return await request(path, payload ? 'PATCH' : 'GET', payload, key, signal)
+      } catch (error) {
+        if (error.status === 401 && token === key) setLogin(null)
+        throw error
+      }
+    },
+  }
 })()

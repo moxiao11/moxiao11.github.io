@@ -1,6 +1,8 @@
-import { installBookmarks, icon, setupLibrary } from './library.js'
-import { installFinder } from './finder.js'
-import { restoreReading, setupReading } from './reading.js'
+import { attachPosts, showPost } from './posts.js'
+import { setupJournal } from './journal.js'
+import { installBookmarks, icon, setupLibrary, read, write, make } from './library.js?v=2'
+import { installFinder } from './finder.js?v=2'
+import { restoreReading, setupReading } from './reading.js?v=2'
 
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => [...document.querySelectorAll(selector)]
@@ -77,15 +79,21 @@ function setupDownloads() {
 
 function campusLight() {
   const art = $('.hero-art')
-  if (!art) return
   const dark = root.dataset.theme === 'dark'
+  $('#theme').setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式')
+  $('meta[name="theme-color"]').content = dark ? '#15233a' : '#ffffff'
+  if (!art) return
+  const toggle = $('[data-view-sky]')
+  toggle?.setAttribute('aria-pressed', String(dark))
+  toggle?.setAttribute('title', dark ? '回到白天' : '看看夜景')
   art.src = base + 'assets/' + (dark ? 'twilight.webp' : 'summer.webp')
   art.alt = dark
     ? '月牙挂在校园钟楼旁，少年骑车经过亮着灯的教学楼'
     : '树影斑驳，骑车的少年经过校园钟楼，一架纸飞机划过蓝天'
 }
 $('#theme').onclick = () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  root.dataset.theme = next
   campusLight()
   try {
     localStorage.setItem('theme', root.dataset.theme)
@@ -120,6 +128,15 @@ installBookmarks()
 const setupFinder = installFinder(() => showNav(false))
 
 function setupArticle(signal) {
+  // Let keyboard users scroll long lines without adding a tab stop to every snippet.
+  function updateScrollTarget(code) {
+    if (code.clientWidth && code.scrollWidth > code.clientWidth) code.tabIndex = 0
+    else code.removeAttribute('tabindex')
+  }
+  const codeSize = new ResizeObserver((entries) =>
+    entries.forEach(({ target }) => updateScrollTarget(target)),
+  )
+  signal.addEventListener('abort', () => codeSize.disconnect(), { once: true })
   for (const code of all('pre code')) {
     const button = document.createElement('button')
     const label = code.parentElement.classList.contains('example') ? '复制写法' : '复制代码'
@@ -136,7 +153,31 @@ function setupArticle(signal) {
         button.textContent = label
       }, 2000)
     }
-    code.before(button)
+    const toolbar = make('div')
+    const pre = code.parentElement
+    toolbar.className = 'codebar'
+    const lang =
+      code.className.match(/language-([^ ]+)/)?.[1] || (pre.classList.contains('example') ? 'markdown' : '')
+    const type = make('span', lang)
+    const wrap = make('button')
+    wrap.title = '自动换行'
+    wrap.setAttribute('aria-label', wrap.title)
+    wrap.dataset.wrap = ''
+    wrap.append(icon('wrap-text'))
+    function wrapOn(node, on) {
+      node.closest('pre').classList.toggle('line-wrapped', on)
+      node.setAttribute('aria-pressed', String(on))
+    }
+    wrap.onclick = () => {
+      const enabled = wrap.getAttribute('aria-pressed') !== 'true'
+      write('line-wrap', enabled)
+      for (const item of all('pre [data-wrap]')) wrapOn(item, enabled)
+      for (const item of all('pre code')) updateScrollTarget(item)
+    }
+    toolbar.append(type, wrap, button)
+    code.before(toolbar)
+    wrapOn(wrap, read('line-wrap', false))
+    codeSize.observe(code)
   }
 
   // Keep course links shareable and preserve the selected list on back navigation.
@@ -154,6 +195,7 @@ function setupArticle(signal) {
       url.searchParams.set('hw', selected.dataset.grade)
       grades.href = url.href
       for (const list of all('[data-list]')) list.hidden = list.dataset.list !== selected.dataset.topic
+      subjects.dispatchEvent(new Event('topicchange'))
     }
     for (const tab of tabs) {
       tab.addEventListener('click', (event) => {
@@ -226,8 +268,7 @@ function setupTimeline(signal) {
     if (!buttons.length) return
     const wanted = stages.find((s) => '#' + s.id === location.hash)
     const selected = wanted?.dataset.stage || (location.hash ? '全部' : labels[current] || '全部')
-    for (const item of buttons)
-      item.setAttribute('aria-pressed', String(item.dataset.stage === selected))
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item.dataset.stage === selected))
     for (const item of all('.life [data-period], .life [data-year-group]')) {
       item.hidden = selected !== '全部' && selected !== (item.dataset.period || item.dataset.yearGroup)
     }
@@ -245,7 +286,11 @@ function setupTimeline(signal) {
       const date = new Date(today)
       $('[data-month]').textContent = date.getUTCMonth() + 1 + ' 月'
       $('[data-date]').textContent = String(date.getUTCDate()).padStart(2, '0')
-      $('[data-week]').textContent = '星期' + '日一二三四五六'[date.getUTCDay()]
+      const weekday = '日一二三四五六'[date.getUTCDay()]
+      $('[data-week]').textContent = '星期' + weekday
+      $('[data-little-date]').textContent = date.getUTCMonth() + 1 + ' 月 ' + date.getUTCDate() + ' 日'
+      $('[data-little-week]').textContent = '周' + weekday
+      $('.day-tab').hidden = false
       $('[data-since]').textContent =
         elapsed > 0 && today < start(4) ? '入学第 ' + elapsed + ' 天' : '大学四年'
       sheet.hidden = false
@@ -285,17 +330,51 @@ function setupTimeline(signal) {
 }
 
 let page
-function setupPage() {
+function setupPage(afterArticle) {
   page = new AbortController()
   setupNav()
-  setupDownloads()
-  setupArticle(page.signal)
-  campusLight()
-  setupNow(page.signal)
-  setupTimeline(page.signal)
-  setupLibrary(page.signal)
-  setupFinder(page.signal)
-  setupReading(page.signal)
+  const { signal } = page
+  setupFinder(signal)
+  $('.read-line').style.transform = 'scaleX(0)'
+  function ready() {
+    if (signal.aborted) return
+    setupDownloads()
+    setupArticle(signal)
+    campusLight()
+    setupNow(signal)
+    setupTimeline(signal)
+    setupLibrary(signal)
+    setupReading(signal)
+    setupJournal(signal)
+    attachPosts(signal)
+  }
+  if ($('[data-story]')) {
+    showPost(signal).then((ok) => {
+      if (signal.aborted || !ok) return
+      ready()
+      if (afterArticle) afterArticle()
+      else {
+        try {
+          document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+        } catch {}
+      }
+    })
+    return
+  }
+  ready()
+  if ($('[data-studio]')) {
+    import('./studio.js')
+      .then((module) => {
+        if (!signal.aborted) return module.openStudio(signal)
+      })
+      .catch((error) => {
+        if (signal.aborted) return
+        console.error(error)
+        const status = $('.studio-status')
+        status.hidden = false
+        status.textContent = '写作台加载失败，请刷新重试。'
+      })
+  }
 }
 setupPage()
 
@@ -308,9 +387,13 @@ if (location.protocol.startsWith('http')) {
   // The favicon can be requested again after pushState changes directory depth.
   const favicon = $('link[rel=icon]')
   favicon.href = favicon.href
+  for (const a of all('.compose-link,footer a:not([href="#"])')) a.href = a.href
   const logo = $('.brand img')
   logo.src = logo.src
   const key = (url) => url.pathname + url.search
+  document.addEventListener('studiochange', () => {
+    shown = key(location)
+  })
   function jump(url, top, resumeOffset) {
     if (typeof top === 'number') return window.scrollTo(0, top)
     let anchor
@@ -351,15 +434,24 @@ if (location.protocol.startsWith('http')) {
         style.href = base + 'assets/katex.min.css'
         document.head.append(style)
       }
+      if (doc.querySelector('link[href$="studio.css"]') && !$('link[href$="studio.css"]')) {
+        const style = document.createElement('link')
+        style.rel = 'stylesheet'
+        style.href = base + 'assets/studio.css'
+        document.head.append(style)
+      }
       page.abort()
       $('main').replaceWith(main)
       main.tabIndex = -1
       main.focus({ preventScroll: true })
       if (!back && !matchMedia('(prefers-reduced-motion: reduce)').matches)
         main.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 170, easing: 'ease-out' })
-      setupPage()
+      const scroll = () => jump(url, back ? history.state?.top : undefined, resumeOffset)
+      const story = !!$('[data-story]')
+      setupPage(scroll)
       document.dispatchEvent(new Event('pagechange'))
-      jump(url, back ? history.state?.top : undefined, resumeOffset)
+      if (story) window.scrollTo(0, 0)
+      else scroll()
     } catch {
       if (pending === task) {
         if (back || url.href === location.href) location.reload()
@@ -382,6 +474,7 @@ if (location.protocol.startsWith('http')) {
       event.ctrlKey ||
       event.altKey ||
       event.shiftKey ||
+      link.closest('[contenteditable]') ||
       link.target ||
       link.hasAttribute('download')
     )
@@ -403,6 +496,7 @@ if (location.protocol.startsWith('http')) {
       return
     }
     event.preventDefault()
+    if (!document.dispatchEvent(new Event('beforepagechange', { cancelable: true }))) return
     follow(url, false, link.dataset.resumeOffset)
   })
   window.addEventListener('popstate', () => {

@@ -1,4 +1,4 @@
-import { icon, make, read, write, toast } from './library.js'
+import { icon, make, read, write, toast, finished } from './library.js?v=2'
 
 // Keep the relative position inside a chapter when the screen or font size changes.
 function chapterBounds(article, heading) {
@@ -49,6 +49,7 @@ export function setupReading(signal) {
     article.dataset.size = sizes[size]
     scale.title = '正文字号 · ' + sizeLabels[size]
     scale.querySelector('span').textContent = size === 2 ? '−' : '+'
+    scale.setAttribute('aria-label', scale.textContent + ' 调整正文字号')
   }
   applySize()
   scale.onclick = () => {
@@ -59,8 +60,55 @@ export function setupReading(signal) {
     sync()
   }
   const copy = tools.querySelector('[data-share]')
-  copy.onclick = () => share(new URL(location.pathname, location.origin), copy)
+  copy.onclick = () =>
+    share(
+      new URL(location.pathname + (slug.startsWith('post/') ? location.search : ''), location.origin),
+      copy,
+    )
   const toc = document.querySelector('.toc')
+  const reader = article.closest('.reader')
+  const leave = make('button')
+  leave.className = 'leave-reading'
+  leave.append(icon('shrink'), make('span', '退出专注'))
+  leave.title = '退出专注阅读'
+  leave.setAttribute('aria-label', leave.title)
+  const focus = make('button')
+  focus.dataset.zenReading = ''
+  focus.title = '专注阅读'
+  focus.setAttribute('aria-label', focus.title)
+  focus.setAttribute('aria-pressed', 'false')
+  focus.append(icon('expand'))
+  tools.append(focus)
+  reader.append(leave)
+  function enter(active) {
+    const nearTop = scrollY < 120
+    const at = current?.heading
+    const { distance, length } = chapterBounds(article, at)
+    reader.classList.toggle('focus-reading', active)
+    const label = active ? '退出专注阅读' : '专注阅读'
+    focus.title = label
+    focus.setAttribute('aria-label', label)
+    focus.setAttribute('aria-pressed', String(active))
+    focus.replaceChildren(icon(active ? 'shrink' : 'expand'))
+    if (!nearTop) restoreReading(at, Math.min(1, Math.max(0, -distance / length)))
+    else scrollTo(0, 0)
+    if (!active) focus.focus({ preventScroll: true })
+    paint()
+  }
+  focus.onclick = () => enter(!reader.classList.contains('focus-reading'))
+  leave.onclick = () => enter(false)
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (
+        e.key === 'Escape' &&
+        reader.classList.contains('focus-reading') &&
+        !document.querySelector('dialog[open],#playlist:not([hidden]),.nav-shade:not([hidden])')
+      )
+        enter(false)
+    },
+    { signal },
+  )
   const drawer = document.querySelector('#outline')
   const open = document.querySelector('.open-outline')
   const body = drawer.querySelector('.outline-content')
@@ -106,7 +154,7 @@ export function setupReading(signal) {
     timer
   function save() {
     if (!touched) return
-    if (lastPercent > 8 && lastPercent < 99) {
+    if (lastPercent > 8 && lastPercent < 99 && !finished().has(slug)) {
       const { distance, length } = chapterBounds(article, current?.heading)
       const offset = Math.max(0, Math.min(1, -distance / length))
       write('resume', { slug, title, progress: lastPercent, heading: current?.heading.id || '', offset })
